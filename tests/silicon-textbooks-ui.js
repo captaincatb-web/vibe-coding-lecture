@@ -63,8 +63,8 @@ function ok(name, condition) {
     await page.goto(url + "#textbooks");
     await page.locator(".textbook-card").first().waitFor();
     ok(
-      "textbook library contains eleven readable covers",
-      (await page.locator(".textbook-card").count()) === 11,
+      "textbook library contains fourteen readable covers",
+      (await page.locator(".textbook-card").count()) === 14,
     );
     const shortcuts = await page
       .getByRole("navigation", { name: "계산 예제 바로가기" })
@@ -233,7 +233,7 @@ function ok(name, condition) {
       await page.locator(".textbook-card").first().waitFor();
       ok(
         "unknown textbook falls back to the catalog: " + id,
-        (await page.locator(".textbook-card").count()) === 11 &&
+        (await page.locator(".textbook-card").count()) === 14 &&
           /찾지 못했습니다/.test(
             await page
               .locator('#textbook-root [role="status"]')

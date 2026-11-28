@@ -6,7 +6,7 @@ const fs = require("node:fs"),
 const { loadData } = require("../scripts/load-silicon-library");
 const core = require("../silicon-library/src/textbook-core");
 const data = loadData();
-test("eleven original textbooks contain fifty-five complete lessons and all existing products are covered", () => {
+test("fourteen original textbooks contain seventy complete lessons and all existing products are covered", () => {
   assert.deepEqual(
     core.books.map((book) => book.id).sort(),
     [
@@ -21,11 +21,14 @@ test("eleven original textbooks contain fifty-five complete lessons and all exis
       "TST",
       "MEM",
       "FAB",
+      "MET",
+      "PWR",
+      "FIN",
     ].sort(),
   );
   assert.equal(
     core.books.reduce((n, book) => n + book.chapters.length, 0),
-    55,
+    70,
   );
   assert.deepEqual(
     [...new Set(core.books.flatMap((book) => book.products))].sort(),
@@ -57,7 +60,7 @@ test("lesson links resolve to existing processes, products, labs and company rec
     assert.ok(book.products.every((id) => data.TX[id]));
     const reference = new URL(book.reference);
     assert.equal(reference.protocol, "https:");
-    assert.equal(reference.hostname, "semi.euiyun.com");
+    assert.ok(["semi.euiyun.com", "www.nist.gov", "www.energy.gov", "opendart.fss.or.kr"].includes(reference.hostname));
     for (const chapter of book.chapters)
       for (const [label, href] of chapter.links) {
         assert.ok(label.length > 0);
@@ -72,7 +75,10 @@ test("lesson links resolve to existing processes, products, labs and company rec
             labs.has(new URLSearchParams(href.split("?")[1]).get("lab")),
             href,
           );
-        else assert.ok(href === "#map" || href.startsWith("#explore"), href);
+        else if (href.startsWith("https://")) {
+          const url = new URL(href);
+          assert.ok(url.origin === "https://captaincatb-web.github.io" && /^\/Sangsaengnews\/[\w-]+\.html$/.test(url.pathname), href);
+        } else assert.ok(href === "#map" || href.startsWith("#explore"), href);
       }
   }
 });
@@ -113,7 +119,7 @@ test("invalid and inherited book names never become textbook records", () => {
   assert.throws(() => core.route("FIL", "constructor"), RangeError);
 });
 test("textbook search handles bilingual, spaced, width-normalized and empty queries", () => {
-  assert.equal(core.search("").length, 11);
+  assert.equal(core.search("").length, 14);
   assert.deepEqual(
     core.search("지연시간").map((book) => book.id),
     ["MEM"],
@@ -124,6 +130,13 @@ test("textbook search handles bilingual, spaced, width-normalized and empty quer
 });
 test("textbook module exports in a browser without a CommonJS runtime", () => {
   const context = { URLSearchParams };
+  vm.runInNewContext(
+    fs.readFileSync(
+      require.resolve("../silicon-library/src/textbook-expansion"),
+      "utf8",
+    ),
+    context,
+  );
   vm.runInNewContext(
     fs.readFileSync(
       require.resolve("../silicon-library/src/textbook-advanced"),
@@ -143,7 +156,7 @@ test("textbook module exports in a browser without a CommonJS runtime", () => {
       .chapter.id,
     "interfaces",
   );
-  assert.equal(context.SiliconTextbookCore.stats.chapters, 55);
+  assert.equal(context.SiliconTextbookCore.stats.chapters, 70);
   assert.equal(
     context.SiliconTextbookCore.get("MEM").chapters[3].worked.hypothetical,
     true,
@@ -151,10 +164,10 @@ test("textbook module exports in a browser without a CommonJS runtime", () => {
 });
 test("every book has a bounded worked example, a synthesis lesson and six substantive terms", () => {
   assert.deepEqual(core.stats, {
-    books: 11,
-    chapters: 55,
-    terms: 66,
-    worked: 11,
+    books: 14,
+    chapters: 70,
+    terms: 84,
+    worked: 14,
   });
   for (const book of core.books) {
     assert.equal(book.chapters.filter((c) => c.worked).length, 1);

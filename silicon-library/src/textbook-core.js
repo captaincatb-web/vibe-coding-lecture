@@ -1,9 +1,9 @@
 (function (root, factory) {
   "use strict";
   if (typeof module === "object" && module.exports)
-    module.exports = factory(require("./textbook-advanced"));
-  else root.SiliconTextbookCore = factory(root.SiliconTextbookAdvanced);
-})(typeof globalThis !== "undefined" ? globalThis : this, function (advanced) {
+    module.exports = factory(require("./textbook-advanced"), require("./textbook-expansion"));
+  else root.SiliconTextbookCore = factory(root.SiliconTextbookAdvanced, root.SiliconTextbookExpansion);
+})(typeof globalThis !== "undefined" ? globalThis : this, function (advanced, expansion) {
   "use strict";
   function chapter(id, title, paragraphs, example, question, answer, links) {
     return {
@@ -908,6 +908,7 @@
     if (extra) book.chapters = book.chapters.concat(extra.chapters);
     book.reference = "https://semi.euiyun.com/" + referencePaths[book.id];
   });
+  books = books.concat(expansion || []);
   freeze(books);
   function get(id) {
     return (
@@ -997,7 +998,7 @@
     search: search,
     route: route,
     resolve: resolve,
-    editedAt: "2026-11-10",
+    editedAt: "2026-11-28",
     scope: "서재에서 직접 작성한 개념 교과서 · 교육용 일반 원리",
   };
 });

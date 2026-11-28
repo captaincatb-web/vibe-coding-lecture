@@ -79,6 +79,9 @@
       ["박막 두께와 초기 성장", "FIL", "growth-budget"],
       ["검사 판정과 실제 불량", "TST", "classification-counts"],
       ["이동 속도와 전체 대기", "FAB", "waiting-budget"],
+      ["웨이퍼 시험과 최종 수율", "MET", "yield"],
+      ["스위칭 배선과 전압 변화", "PWR", "module"],
+      ["설비투자와 장부 잔액", "FIN", "investment"],
     ].forEach(function (entry) {
       shortcuts.append(link(entry[0] + " →", core.route(entry[1], entry[2])));
     });
@@ -115,7 +118,7 @@
           String(index + 1).padStart(2, "0") + " · 교과서",
           "textbook-edition",
         ),
-        el("h3", book.title),
+        el("h3", book.spineTitle || book.title),
         symbol,
         el(
           "span",
@@ -348,11 +351,11 @@
       el("summary", "집필 범위와 참고자료"),
       el(
         "p",
-        "이 교과서는 기존 서재의 공정·품목·심화 해설을 바탕으로 직접 작성한 교육용 설명입니다. 외부 교과서의 본문·그림을 옮긴 자료가 아닙니다. 연결한 기업의 사양·고객 채택이나 실제 양산 성능을 새로 검증했다는 뜻은 아닙니다.",
+        "서재에서 직접 작성한 교육용 교과서입니다. 원리와 개념을 학습하고, 기업별 사양이나 채택 여부는 해당 기업의 공시와 기술 자료에서 확인할 수 있습니다.",
       ),
     );
     var reference = link(
-      "기존 외부 참고 교과서 (새 탭 · 이번 재열람 전)",
+      book.referenceLabel ? book.referenceLabel + " (새 탭)" : "기존 외부 참고 교과서 (새 탭 · 이번 재열람 전)",
       book.reference,
     );
     reference.target = "_blank";
@@ -363,7 +366,7 @@
         "p",
         "편집일: " +
           core.editedAt +
-          " · 기존 출처의 열람 상태와 확인일은 해당 심화 해설에서 확인하세요.",
+          (book.referenceLabel ? "" : " · 기존 출처의 열람 상태와 확인일은 해당 심화 해설에서 확인하세요."),
         "cap",
       ),
     );

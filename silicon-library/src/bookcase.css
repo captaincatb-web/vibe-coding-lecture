@@ -250,7 +250,7 @@
   box-shadow: 0 10px 15px #0004;
 }
 
-/* 교과서 11종 역시 표지 격자 대신 책등을 꽂은 서가로 보여 준다. */
+/* 교과서는 책등을 꽂은 서가로 보여 준다. */
 .textbook-grid {
   display: flex;
   flex-wrap: wrap;
