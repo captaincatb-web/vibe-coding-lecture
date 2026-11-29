@@ -323,6 +323,13 @@ function ok(name, condition) {
     const navigation = header.getByRole("navigation", { name: "주 메뉴" });
     await page.goto(url + "#b0");
     await page.locator(".cover h1").waitFor();
+    const siteHome = header.getByRole("link", { name: "상생뉴스 홈", exact: true });
+    ok(
+      "a company book exposes the Sangsaeng home link with the mobile menu closed",
+      (await siteHome.isVisible()) &&
+        (await menu.getAttribute("aria-expanded")) === "false" &&
+        (await siteHome.getAttribute("href")) === "https://captaincatb-web.github.io/Sangsaengnews/",
+    );
     await menu.focus();
     await page.keyboard.press("Enter");
     const learning = navigation.locator("summary");

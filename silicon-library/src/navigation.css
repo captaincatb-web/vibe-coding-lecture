@@ -74,6 +74,13 @@
 .library-header-actions .library-menu {
   display: none;
 }
+.library-header-actions .library-return {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.library-header-actions .library-return:hover {
+  text-decoration: underline;
+}
 .library-nav {
   grid-column: 2;
   grid-row: 1;
