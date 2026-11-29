@@ -12,8 +12,14 @@
   const dart = "https://dart.fss.or.kr/";
   const pageSize = 24;
   const normalize = value => String(value || "").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+  const searchable = companies.map(company => ({
+    company,
+    fields: [company.name, company.ticker, company.legal, company.english, company.corp, company.category, company.specialty].map(normalize),
+  }));
+  let lastOpened;
   const related = {
     "증착·열처리": ["dep", "FIL"],
+    "전구체": ["dep", "FIL"],
     "식각·세정": ["etch", "ETC"],
     "세정·CMP": ["cmp", "CMP"],
     "CMP 슬러리": ["cmp", "CMP"],
@@ -22,10 +28,12 @@
     "클린룸·유틸리티": ["infra", "FAB"],
     "온도제어·가스처리": ["infra", "FAB"],
     "진공·펌프": ["infra", "FAB"],
+    "가스": ["infra", "FAB"],
     "웨이퍼": ["wafer", "PRC"],
     "펠리클·마스크": ["photo", "LIT"],
     "검사·테스트": ["test", "MET"],
     "프로브카드·소켓": ["test", "TST"],
+    "테스트 소켓": ["test", "TST"],
     "레이저·후공정": ["pkg", "PKG"],
     "패키지 기판·PCB": ["pkg", "PKG"],
     "패키징 소재": ["pkg", "PKG"],
@@ -79,17 +87,19 @@
   function index(host, currentGroup, query, missing) {
     const header = element("header", null, "profile-catalog-head");
     const heading = element("h2", currentGroup ? groups.get(currentGroup).label + " 기업 서가" : "기업 서가");
-    header.append(heading, element("p", "소부장 분석의 1~6그룹에서 기업명, 종목코드, 세부 업종으로 찾을 수 있습니다."));
+    header.append(heading);
     if (missing) header.append(element("p", "요청한 기업을 찾지 못했습니다. 이름이나 그룹으로 찾아보세요.", "profile-notice"));
     const tabs = element("nav", null, "profile-index-tabs");
     tabs.setAttribute("aria-label", "기업 그룹");
     const choices = [{id: "", label: "전체", companies}, ...data.groups];
     const links = choices.map(group => {
-      const anchor = link(group.label + " " + number.format(group.companies.length), path({group: group.id, q: query}));
+      const anchor = link("", path({group: group.id, q: query}));
+      const total = element("span", null, "profile-tab-count");
+      anchor.append(element("span", group.label.replace(/^(\d)그룹 · /, "$1 · ")), total);
       anchor.dataset.profileGroup = group.id;
       if (group.id === currentGroup) anchor.setAttribute("aria-current", "page");
       tabs.append(anchor);
-      return anchor;
+      return {anchor, total};
     });
     const label = element("label", "기업 찾기", "profile-filter");
     const search = element("input");
@@ -97,52 +107,78 @@
     search.placeholder = "회사명, 종목코드 또는 세부 업종";
     search.maxLength = 120;
     search.value = query;
+    const controls = element("div", null, "profile-search-controls");
     label.append(search);
+    const clear = element("button", "검색어 지우기", "btn profile-search-clear");
+    clear.type = "button";
+    clear.addEventListener("click", () => {
+      search.value = "";
+      apply(true);
+      search.focus();
+    });
+    controls.append(label, clear);
     const status = element("p", null, "profile-result-status");
     status.setAttribute("role", "status");
     const list = element("ul", null, "profile-index-list");
     const more = element("button", "기업 더 보기", "btn profile-show-more");
     more.type = "button";
+    const allGroups = link("전체 그룹에서 다시 검색", path({q: query}), "profile-more-link profile-empty-scope");
+    allGroups.hidden = true;
     const source = element("p", null, "profile-source");
     source.append("수록 자료 ", link("소부장 분석 기업 프로필", sangsaeng + "companies.html"),
-      " · " + data.source.date.replace(/-/g, ".") + " 공개본");
-    host.append(header, tabs, label, status, list, more, source);
-    const groupItems = currentGroup ? companies.filter(company => company.group === currentGroup) : companies;
-    const searchable = groupItems.map(company => [
-      company,
-      [company.name, company.ticker, company.legal, company.english, company.corp, company.category, company.specialty].map(normalize),
-    ]);
+      " · " + data.source.date.replace(/-/g, ".") + " 게시본 · ",
+      link("재무와 공시 읽는 법", "#textbook?book=FIN"));
+    host.append(header, tabs, controls, status, allGroups, list, more, source);
     let found = [];
     let shown = 0;
 
-    function addPage() {
-      const next = found.slice(shown, shown + pageSize);
+    function addPage(amount = pageSize) {
+      const next = found.slice(shown, shown + amount);
       for (const company of next) {
         const li = element("li");
         const card = link("", path({corp: company.corp, group: currentGroup || "all", q: search.value.trim()}), "profile-book-card");
         card.dataset.profileGroup = company.group;
-        card.append(element("span", groups.get(company.group).label, "profile-book-group"),
-          element("strong", company.name));
-        const metadata = [company.specialty || company.category, company.ticker].filter(Boolean).join(" · ");
+        card.dataset.corp = company.corp;
+        card.addEventListener("click", event => {
+          if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+            lastOpened = {corp: company.corp, group: currentGroup, query: search.value.trim(), shown};
+          }
+        });
+        if (!currentGroup) card.append(element("span", groups.get(company.group).label, "profile-book-group"));
+        card.append(element("strong", company.name));
+        const category = groups.get(company.group).label.includes(" · ") ? "" : company.category;
+        const metadata = [company.specialty || category, company.ticker].filter(Boolean).join(" · ");
         if (metadata) card.append(element("span", metadata, "profile-book-meta"));
         li.append(card);
         list.append(li);
       }
       shown += next.length;
       more.hidden = shown >= found.length;
+      if (!more.hidden) more.textContent = "기업 " + Math.min(pageSize, found.length - shown) + "곳 더 보기";
+      if (found.length) status.textContent = "총 " + number.format(found.length) + "곳 중 " + number.format(shown) + "곳 표시";
     }
-    function apply(writeUrl) {
+    function apply(writeUrl, amount = pageSize) {
       const q = search.value.trim();
       const parts = q.split(/\s+/).map(normalize).filter(Boolean);
-      found = searchable.filter(([, fields]) => parts.every(part => fields.some(field => field.includes(part)))).map(([company]) => company);
-      links.forEach(anchor => {
-        anchor.href = path({group: anchor.dataset.profileGroup, q});
-      });
+      const normalized = normalize(q);
+      const matches = searchable.filter(({fields}) => parts.every(part => fields.some(field => field.includes(part))));
+      if (normalized) matches.sort((a, b) => Number(b.fields.includes(normalized)) - Number(a.fields.includes(normalized)));
+      const totals = new Map();
+      for (const {company} of matches) totals.set(company.group, (totals.get(company.group) || 0) + 1);
+      found = matches.filter(({company}) => !currentGroup || company.group === currentGroup).map(({company}) => company);
+      for (const {anchor, total} of links) {
+        const key = anchor.dataset.profileGroup;
+        anchor.href = path({group: key, q});
+        total.textContent = number.format(key ? totals.get(key) || 0 : matches.length) + "곳";
+      }
+      clear.hidden = !search.value;
+      allGroups.hidden = !currentGroup || found.length > 0 || matches.length === 0;
+      allGroups.href = path({q});
       if (writeUrl) history.replaceState(null, "", path({group: currentGroup, q}));
-      status.textContent = found.length ? number.format(found.length) + "곳" : "조건에 맞는 기업이 없습니다.";
+      if (!found.length) status.textContent = "조건에 맞는 기업이 없습니다.";
       list.replaceChildren();
       shown = 0;
-      addPage();
+      addPage(amount);
     }
     search.addEventListener("input", () => apply(true));
     more.addEventListener("click", () => {
@@ -150,7 +186,10 @@
       addPage();
       list.children[first]?.querySelector("a").focus();
     });
-    apply(false);
+    const restore = lastOpened?.group === currentGroup && lastOpened.query === query ? lastOpened : null;
+    apply(false, restore?.shown || pageSize);
+    if (restore) lastOpened = null;
+    return restore ? list.querySelector('[data-corp="' + restore.corp + '"]') : null;
   }
 
   function section(title) {
@@ -160,11 +199,12 @@
   }
   function facts(company) {
     const block = section("기업 개요");
+    const groupCategory = groups.get(company.group).label.split(" · ")[1];
     const rows = [
       ["법인명", company.legal],
       ["영문 법인명", company.english],
-      ["분류", company.category],
-      ["세부 업종", company.specialty],
+      ["소부장 분석 분류", company.category === groupCategory ? "" : company.category],
+      ["세부 업종", company.specialty === company.category ? "" : company.specialty],
       ["종목코드", company.ticker],
       ["DART 고유번호", company.corp],
       ["설립일", formatDate(company.founded)],
@@ -187,7 +227,7 @@
   function annual(company) {
     const block = section("연간 재무");
     if (!company.annual) {
-      block.append(element("p", "이 프로필에 수록된 연간 재무 수치가 없습니다. 최신 공시는 DART에서 확인할 수 있습니다."));
+      block.append(element("p", "수록된 연간 재무 수치가 없습니다."));
       return block;
     }
     const {years, rows, audited} = company.annual;
@@ -214,16 +254,18 @@
     table.append(thead, tbody);
     container.append(table);
     block.append(container);
+    if (rows.some(([, values]) => values.includes(null))) block.append(element("p", "— 수치 미확인", "profile-table-note"));
     return block;
   }
 
   function filings(company) {
-    const block = section("최근 공시");
+    const block = section("수록 공시");
     const list = element("ul", null, "profile-filings");
-    for (const [id, title] of company.filings) {
+    for (const [id, title, received] of company.filings) {
       const item = element("li");
-      const date = element("time", formatDate(id));
-      date.dateTime = id.slice(0, 4) + "-" + id.slice(4, 6) + "-" + id.slice(6, 8);
+      const day = received || id.slice(0, 8);
+      const date = element("time", formatDate(day));
+      date.dateTime = day.replace(/^(\d{4})(\d{2})(\d{2})$/, "$1-$2-$3");
       item.append(date, link(title, dart + "dsaf001/main.do?rcpNo=" + id));
       list.append(item);
     }
@@ -232,15 +274,14 @@
   }
 
   function reading(company) {
+    const [process, book] = related[company.specialty] || [];
+    if (company.book == null && !process) return null;
     const block = section("함께 읽기");
     const topics = element("div", null, "profile-book-actions");
-    if (company.book != null) topics.append(link("이 기업의 기존 서재 해설", "#b" + company.book));
+    if (company.book != null) topics.append(link("이 기업의 서재 해설", "#b" + company.book));
     const core = window.SiliconTextbookCore;
-    const [process, book] = related[company.specialty] || [null, "IND"];
     if (process) topics.append(link(topicNames[process] + " 공정", "#t-" + process));
-    for (const id of new Set([book, "FIN"])) {
-      if (core?.get(id)) topics.append(link(core.get(id).title, core.route(id)));
-    }
+    if (book && core?.get(book)) topics.append(link(core.get(book).title, core.route(book)));
     block.append(topics);
     return block;
   }
@@ -248,22 +289,24 @@
   function detail(host, company, returnGroup, query) {
     const crumbs = element("nav", null, "profile-crumbs");
     crumbs.setAttribute("aria-label", "기업 서가 위치");
-    crumbs.append(link("기업 서가", path()), link(groups.get(company.group).label, path({group: company.group})));
+    crumbs.append(link("기업 목록으로", path({group: returnGroup, q: query})));
     const book = element("article", null, "profile-reader");
     book.dataset.profileGroup = company.group;
     const head = element("header", null, "profile-reader-head");
     head.append(element("span", groups.get(company.group).label, "profile-book-group"), element("h2", company.name));
-    if (company.specialty) head.append(element("p", company.specialty));
     const actions = element("div", null, "profile-book-actions");
     const disclosure = new URL("dsab001/main.do", dart);
     disclosure.search = new URLSearchParams({autoSearch: "Y", textCrpCik: company.corp});
     actions.append(link("소부장 분석 상세 프로필", sangsaeng + "profile.html#" + company.corp), link("DART 기업 공시", disclosure.href));
     head.append(actions);
-    book.append(head, facts(company), annual(company));
+    const summary = element("div", null, "profile-reader-grid");
+    summary.append(facts(company), annual(company));
+    book.append(head, summary);
     if (company.filings?.length) book.append(filings(company));
-    book.append(reading(company));
-    const source = element("p", "자료 기준 " + data.source.date.replace(/-/g, ".") + " · 소부장 분석 공개 프로필", "profile-source");
-    book.append(source, link("기업 목록으로", path({group: returnGroup, q: query}), "profile-more-link"));
+    const links = reading(company);
+    if (links) book.append(links);
+    const source = element("p", "소부장 분석 프로필 " + data.source.date.replace(/-/g, ".") + " 게시본", "profile-source");
+    book.append(source);
     host.append(crumbs, book);
   }
 
@@ -275,8 +318,14 @@
     const corp = params.get("corp");
     const company = byCorp.get(corp);
     host.replaceChildren();
+    let restored;
     if (company) detail(host, company, requestedGroup === "all" ? "" : group || company.group, query);
-    else index(host, group, query, Boolean(corp));
+    else restored = index(host, group, query, Boolean(corp));
+    if (restored) {
+      restored.focus({preventScroll: true});
+      restored.scrollIntoView({block: "center"});
+      return;
+    }
     const heading = host.querySelector("h2");
     heading.tabIndex = -1;
     heading.focus({preventScroll: true});

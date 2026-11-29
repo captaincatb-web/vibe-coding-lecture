@@ -23,15 +23,21 @@ test("the six profile groups match the published roster without duplicate corpor
       const url = new URL(company.website);
       assert.ok(["https:","http:"].includes(url.protocol) && !url.username && !url.password);
     }
-    for (const [filing, title] of company.filings || []) {
+    const filings = company.filings || [];
+    assert.equal(new Set(filings.map(item => item[1])).size, filings.length);
+    assert.ok(filings.length <= 3);
+    for (const [filing, title, date] of filings) {
       assert.match(filing, /^\d{14}$/);
+      assert.match(date, /^\d{8}$/);
       assert.ok(title.length);
     }
+    assert.deepEqual(filings.map(item => item[2]), filings.map(item => item[2]).sort().reverse());
     if (company.annual) {
       const {years, rows} = company.annual;
       assert.ok(years.length && years.every(Number.isInteger));
       assert.ok(rows.length && rows.every(([, cells]) =>
         cells.length === years.length && cells.every(value => value === null || Number.isFinite(value))));
+      assert.ok(years.every((_, index) => rows.some(([, cells]) => cells[index] !== null)));
     }
     if (company.book != null) assert.ok(B[company.book] && !B[company.book].ref);
   }

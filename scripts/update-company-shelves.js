@@ -70,14 +70,26 @@ function records() {
       for (const [key, value] of Object.entries(facts)) if (value || value === 0) company[key] = value;
       const annual = profile.financials;
       if (annual && annual.years?.length && annual.rows) {
-        const rows = metrics.map(label => [label, annual.years.map((_, index) => {
+        const years = annual.years.map((year, index) => ({year, index}))
+          .filter(({index}) => metrics.some(label => Number.isFinite(annual.rows[label]?.[index])));
+        const rows = metrics.map(label => [label, years.map(({index}) => {
           const value = annual.rows[label]?.[index];
           return Number.isFinite(value) ? value : null;
         })]).filter(([, cells]) => cells.some(value => value !== null));
-        if (rows.length) company.annual = {years: annual.years, rows, audited: profile.fin_source === "audit"};
+        if (rows.length) company.annual = {years: years.map(item => item.year), rows, audited: profile.fin_source === "audit"};
       }
-      const filings = (profile.filings || []).filter(filing => /^\d{14}$/.test(filing.rcept_no || "") && filing.title)
-        .slice(0, 3).map(filing => [filing.rcept_no, filing.title]);
+      const filings = [];
+      const titles = new Set();
+      const sorted = (profile.filings || []).filter(item => /^\d{14}$/.test(item.rcept_no || "") && item.title?.trim())
+        .map(item => ({...item, date: /^\d{8}$/.test(item.date || "") ? item.date : item.rcept_no.slice(0, 8)}))
+        .sort((a, b) => b.date.localeCompare(a.date) || b.rcept_no.localeCompare(a.rcept_no));
+      for (const item of sorted) {
+        const title = item.title.trim().replace(/\s+/g, " ");
+        if (titles.has(title)) continue;
+        titles.add(title);
+        filings.push([item.rcept_no, title, item.date]);
+        if (filings.length === 3) break;
+      }
       if (filings.length) company.filings = filings;
       return company;
     }),

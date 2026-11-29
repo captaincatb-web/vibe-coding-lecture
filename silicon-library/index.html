@@ -17,14 +17,14 @@
 <link rel="stylesheet" href="src/textbook.css">
 <link rel="stylesheet" href="src/bookcase.css">
 <link rel="stylesheet" href="src/weekly.css">
-<link rel="stylesheet" href="src/company-shelves.css">
+<link rel="stylesheet" href="src/company-shelves.css?v=2">
 <script src="src/weekly-data.js"></script>
 <script src="src/weekly-core.js"></script>
 <script src="src/textbook-advanced.js"></script>
 <script src="src/textbook-expansion.js"></script>
 <script src="src/textbook-core.js"></script>
-<script src="src/company-shelves-data.js"></script>
-<script src="src/company-shelves-ui.js"></script>
+<script src="src/company-shelves-data.js?v=2"></script>
+<script src="src/company-shelves-ui.js?v=2"></script>
 <link rel="icon" href="data:,">
 <style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}</style>
 </head>
@@ -1943,7 +1943,7 @@ dl.facts dd { margin: 0; }
     var dates = [window.SiliconCompanyCore && window.SiliconCompanyCore.editedAt, window.SiliconReadingCore && window.SiliconReadingCore.editedAt, window.SiliconTextbookCore && window.SiliconTextbookCore.editedAt, window.SiliconWeeklyCore && window.SiliconWeeklyCore.data && window.SiliconWeeklyCore.data.as_of].filter(function (date) { return typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date); }).sort();
     return dates.length ? dates[dates.length - 1].replace(/-/g, '.') : '2026.11.10';
   }
-  function head(sub) { return '<div class="kicker"><time class="library-date" datetime="' + libraryDateText().replace(/\./g, "-") + '" title="기록된 콘텐츠 편집일과 주간 자료 확인일 중 최근 날짜입니다. 개별 기업 사실의 확인일과 자료 수집일은 각 영역에서 따로 확인하세요.">' + libraryDateText() + ' 기준</time></div><h1>실리콘 서재</h1><p class="sub-t">충청권 반도체 소부장 지식 라이브러리</p>' + sub; }
+  function head(sub) { return '<div class="kicker"><time class="library-date" datetime="' + libraryDateText().replace(/\./g, "-") + '" title="기록된 콘텐츠 편집일과 주간 자료 확인일 중 최근 날짜입니다. 개별 기업 사실의 확인일과 자료 수집일은 각 영역에서 따로 확인하세요.">' + libraryDateText() + ' 기준</time></div><h1>실리콘 서재</h1><p class="sub-t">반도체 기업과 공정을 읽는 서재</p>' + sub; }
   function txLink(k) { var x = TX[k]; return x ? '<a class="kchip" href="#x-' + k + '">' + esc(x.t) + "</a>" : ""; }
   function pLink(id) { var p = procById(id); return p ? '<a class="kchip p" href="#t-' + id + '">' + esc(p.n) + "</a>" : ""; }
   function sbList(keys) { return '<ul class="rel">' + keys.map(function (c) { var s = SB[c], local = window.SiliconTextbookCore && window.SiliconTextbookCore.get(c); return s ? '<li>' + (local ? '<a href="' + window.SiliconTextbookCore.route(c) + '"><b>' + esc(local.title) + '</b> · 서재에서 읽기 →</a><br><small>' + esc(local.subtitle) + '</small> · ' : '') + '<a href="' + s[2] + '" target="_blank" rel="noopener noreferrer">' + esc(s[0]) + ' · 외부 참고 (새 탭)</a></li>' : ""; }).join("") + "</ul>"; }
