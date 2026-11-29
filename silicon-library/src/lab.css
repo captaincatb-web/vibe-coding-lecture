@@ -121,6 +121,7 @@
   border-radius: 10px;
   padding: 16px;
 }
+.learning-paths section h2,
 .learning-paths section h3 {
   margin-top: 0;
 }
@@ -134,6 +135,7 @@
   border: 1px solid var(--line);
   border-radius: 10px;
 }
+.study-summary h2,
 .study-summary h3 {
   margin-top: 0;
 }
@@ -264,3 +266,6 @@
     color: inherit;
   }
 }
+
+/* 제목 단계 정리(h1 다음 h2): 기존 h3 크기 유지 */
+#app > .lab-wrap h2, .lab h2, .learning-paths h2, .study-summary h2 { font-size: 1.12rem; }

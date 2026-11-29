@@ -49,7 +49,7 @@ const ok = (name, result) => {
     await page.locator("#lab-cycles").waitFor();
     ok(
       "keyboard lab navigation focuses the new heading",
-      await page.locator("#lab-root h3").evaluate((el) => el === document.activeElement),
+      await page.locator("#lab-root h2").evaluate((el) => el === document.activeElement),
     );
     await range("cycles", 100);
     ok("ALD updates thickness to 10 nm", /10\.00 nm/.test(await result()));
@@ -194,7 +194,7 @@ const ok = (name, result) => {
       await page.locator("#lab-result").waitFor();
       ok(
         "unsupported lab key falls back safely: " + key,
-        (await page.locator("#lab-root h3").innerText()) === "노광 · 빛과 패턴" &&
+        (await page.locator("#lab-root h2").innerText()) === "노광 · 빛과 패턴" &&
           (await page.locator(".lab-quiz input").count()) > 0 &&
           errors.length === 0,
       );
