@@ -230,7 +230,7 @@ function ok(name, condition) {
         () =>
           getComputedStyle(document.documentElement)
             .getPropertyValue("--paper")
-            .trim() === "#182127",
+            .trim() === "#151d1a",
       ),
     );
     await page.setViewportSize({width:390,height:850});

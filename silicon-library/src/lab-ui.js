@@ -71,7 +71,7 @@
       nav.append(a);
     });
     root.append(nav);
-    var heading = el("h3", model.title);
+    var heading = el("h2", model.title);
     heading.tabIndex = -1;
     root.append(
       heading,
@@ -486,7 +486,7 @@
         study.resume(readStudy(), key, hash),
         root.querySelector("#study-save-status"),
       );
-      root.querySelector("h3").focus();
+      root.querySelector("h2.lab-title, h2").focus();
     };
     controls.append(reset);
     root.append(
@@ -576,7 +576,7 @@
     status.id = "study-status";
     status.setAttribute("role", "status");
     summary.append(
-      el("h3", "나의 학습 기록"),
+      el("h2", "나의 학습 기록"),
       total,
       progress,
       el(
@@ -632,7 +632,7 @@
         count = el("p", undefined, "cap");
       count.dataset.studyPath = p.id;
       counters.push({ node: count, path: p });
-      s.append(el("h3", i + 1 + ". " + p.title), count);
+      s.append(el("h2", i + 1 + ". " + p.title), count);
       var ol = el("ol");
       p.steps.forEach((step) => {
         var li = el("li"),
@@ -659,7 +659,7 @@
     refreshProgress();
     root.append(
       cards,
-      el("h3", "용어집"),
+      el("h2", "용어집"),
       el(
         "p",
         "편집 용어 정리입니다. 상세 해설에서 범위와 출처를 함께 확인하세요.",
