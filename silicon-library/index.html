@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>실리콘 서재</title>
 <meta name="description" content="소부장 기업 프로필 1~6그룹과 반도체 공정·품목을 연결하는 실리콘 서재. 기업 공시, 교과서, 학습 랩과 단계별 학습 경로를 제공합니다.">
-<link rel="stylesheet" href="src/explorer.css">
+<link rel="stylesheet" href="src/explorer.css?v=2">
 <link rel="stylesheet" href="src/lab.css">
 <link rel="stylesheet" href="src/shelf.css">
 <link rel="stylesheet" href="src/reading.css">
@@ -26,7 +26,8 @@
 <script src="src/company-shelves-data.js?v=3"></script>
 <script src="src/company-compare-core.js?v=2"></script>
 <script src="src/company-compare-trend.js"></script>
-<script src="src/company-shelves-ui.js?v=5"></script>
+<script src="src/company-shelf-topics.js"></script>
+<script src="src/company-shelves-ui.js?v=6"></script>
 <link rel="icon" href="data:,">
 <style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}</style>
 </head>
@@ -1540,7 +1541,9 @@ dl.facts dd { margin: 0; }
     var b = B[cur.i], g = groupOf[b.g], s = shelfOf[b.g], P = pagesOf(b), profile = companyProfile(b);
     if (cur.p >= P.length) cur.p = P.length - 1;
     var pos = order.indexOf(cur.i);
-    var h = viewTabs("book") + '<p class="cap"><a href="#explore?item=company%3A' + entOf(b).id + '">이 회사의 품목·공정·근거 연결 탐색 →</a></p><div class="bookview"><div class="bar"><button class="btn" id="home" type="button">← ' + (homeView === "map" ? "공정 지도로" : "책장으로") + '</button>' +
+    var profileUrl = window.SiliconCompanyShelves?.bookProfileURL(cur.i);
+    var profileLink = profileUrl ? ' · <a href="' + profileUrl + '">기업 재무 프로필</a>' : '';
+    var h = viewTabs("book") + '<p class="cap"><a href="#explore?item=company%3A' + entOf(b).id + '">이 회사의 품목·공정·근거 연결 탐색 →</a>' + profileLink + '</p><div class="bookview"><div class="bar"><button class="btn" id="home" type="button">← ' + (homeView === "map" ? "공정 지도로" : "책장으로") + '</button>' +
       '<button class="btn fav" id="fav" type="button" aria-pressed="' + (fav[b.n] ? "true" : "false") + '">' + (fav[b.n] ? "★ 즐겨찾기" : "☆ 즐겨찾기") + '</button><span class="spacer"></span>' +
       '<button class="btn" id="pb" type="button"' + (pos <= 0 ? " disabled" : "") + '>이전 책</button>' +
       '<button class="btn" id="nb" type="button"' + (pos >= order.length - 1 ? " disabled" : "") + '>다음 책</button></div>' +
@@ -2143,8 +2146,8 @@ dl.facts dd { margin: 0; }
   route();
 })();
 </script>
-<script src="src/explorer-core.js"></script>
-<script src="src/explorer-ui.js"></script>
+<script src="src/explorer-core.js?v=2"></script>
+<script src="src/explorer-ui.js?v=2"></script>
 <script src="src/lab-core.js"></script>
 <script src="src/study-core.js"></script>
 <script src="src/lab-ui.js"></script>

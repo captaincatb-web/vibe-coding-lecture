@@ -33,10 +33,13 @@
   max-height: 75vh;
   overflow: auto;
 }
+.explorer-result-column { min-width: 0; }
+.explorer-more { width: 100%; min-height: 44px; margin-top: 8px; }
 .explorer-results li {
   margin-bottom: 6px;
 }
 .explorer-results button,
+.explorer-reference button,
 .explorer-relations button {
   display: grid;
   gap: 3px;
@@ -117,6 +120,7 @@
   }
   .explorer-detail {
     padding: 14px;
+    scroll-margin-top: 12px;
   }
 }
 .explorer-actions {
@@ -133,6 +137,20 @@
   border: 1px solid var(--line);
   border-radius: 5px;
   cursor: pointer;
+}
+.explorer-actions .explorer-back-results { display: none; }
+.explorer-actions .explorer-profile-open {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding-inline: 12px;
+  color: var(--paper);
+  background: var(--accent);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+@media (max-width: 650px) {
+  .explorer-actions .explorer-back-results { display: inline-flex; }
 }
 .explorer-saved {
   border: 1px solid var(--line);

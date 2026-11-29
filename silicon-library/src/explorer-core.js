@@ -1,11 +1,11 @@
 (function (root, factory) {
   "use strict";
   if (typeof module === "object" && module.exports)
-    module.exports = factory(require("./reading-core"), require("./company-core"));
-  else root.SiliconExplorerCore = factory(root.SiliconReadingCore, root.SiliconCompanyCore);
-})(typeof globalThis !== "undefined" ? globalThis : this, function (reading, companies) {
+    module.exports = factory(require("./reading-core"), require("./company-core"), require("./company-shelf-topics"));
+  else root.SiliconExplorerCore = factory(root.SiliconReadingCore, root.SiliconCompanyCore, root.SiliconCompanyShelfTopics);
+})(typeof globalThis !== "undefined" ? globalThis : this, function (reading, companies, topicFor) {
   "use strict";
-  var TYPES = ["company", "product", "process", "knowledge"];
+  var TYPES = ["company", "profile", "product", "process", "knowledge"];
   var ALIASES = {
     "product:pre": [
       "ALD",
@@ -191,6 +191,43 @@
       claims: data.claims,
     };
   }
+  function connectProfiles(index, shelf) {
+    if (!shelf?.groups) return index;
+    const records = new Map(index.records.map(record => [record.key, record]));
+    const bookKeys = new Map(index.records.filter(record => record.type === "company").map(record => [record.route, record.key]));
+    for (const group of shelf.groups) {
+      for (const company of group.companies) {
+        const bookKey = bookKeys.get("#b" + company.book);
+        const process = topicFor?.(company.specialty)?.[0];
+        const processKey = "process:" + process;
+        const reference = records.get(processKey);
+        const profile = {
+          corp: company.corp, name: company.name, group: group.label,
+          ticker: company.ticker || "", specialty: company.specialty || company.category || "",
+          route: "#profiles?corp=" + company.corp,
+          reference: reference?.key || null,
+        };
+        const fields = [company.name, company.legal, company.english, company.ticker, company.corp].filter(Boolean);
+        const searchText = text([...fields, group.label, company.category, company.specialty, reference?.title].join(" "));
+        if (bookKey) {
+          const book = records.get(bookKey);
+          records.set(bookKey, {...book, shelf_profile: profile,
+            aliases: [...new Set([...book.aliases, ...fields])],
+            search_text: book.search_text + " " + searchText,
+          });
+        } else {
+          const key = "profile:" + company.corp;
+          records.set(key, {
+            key, id: company.corp, type: "profile", title: company.name,
+            summary: [group.label, profile.specialty, profile.ticker].filter(Boolean).join(" · "),
+            route: profile.route, aliases: fields, search_text: searchText, shelf_profile: profile,
+            related_keys: [], source_ids: [], claim_ids: [],
+          });
+        }
+      }
+    }
+    return {...index, records: [...records.values()]};
+  }
   function validateIndex(index) {
     var errors = [];
     if (
@@ -251,7 +288,9 @@
         !stringArray(r.related_keys) ||
         !stringArray(r.source_ids) ||
         !stringArray(r.claim_ids) ||
-        !/^#(?:b\d+|[tx]-[\w-]+)$/.test(r.route)
+        (r.type === "profile"
+          ? !/^\d{8}$/.test(r.id) || r.route !== "#profiles?corp=" + r.id
+          : !/^#(?:b\d+|[tx]-[\w-]+)$/.test(r.route))
       )
         errors.push("Invalid record");
       if (r) ids.add(r.key);
@@ -282,6 +321,17 @@
       }
     });
     if (errors.includes("Invalid record")) return errors;
+    for (const record of index.records) {
+      const profile = record.shelf_profile;
+      if (record.type !== "profile" && !profile) continue;
+      if (!profile || !["company", "profile"].includes(record.type) || !/^\d{8}$/.test(profile.corp) ||
+        profile.route !== "#profiles?corp=" + profile.corp || typeof profile.group !== "string" ||
+        typeof profile.name !== "string" || typeof profile.specialty !== "string" ||
+        !/^(?:[A-Z0-9]{6})?$/.test(profile.ticker) ||
+        (record.type === "profile" && record.id !== profile.corp) ||
+        (profile.reference !== null && (!/^process:/.test(profile.reference) || !ids.has(profile.reference))))
+        errors.push("Invalid shelf profile");
+    }
     var claimById = new Map(index.claims.map((c) => [c.claim_id, c]));
     index.claims.forEach((c) => {
       if (c.source_ids.some((id) => !sources.has(id)))
@@ -340,7 +390,7 @@
     return index.records
       .filter(
         (r) =>
-          (!type || type === "all" || r.type === type) &&
+          (!type || type === "all" || (type === "profile" ? Boolean(r.shelf_profile) : r.type === type)) &&
           tokens.every((t) => r.search_text.includes(t)),
       )
       .map((r) => ({
@@ -437,6 +487,7 @@
   }
   return {
     createIndex: createIndex,
+    connectProfiles: connectProfiles,
     validateIndex: validateIndex,
     search: search,
     related: related,

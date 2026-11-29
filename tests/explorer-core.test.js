@@ -17,6 +17,25 @@ test("index covers every canonical record without merging book aliases", () => {
   assert.equal(index.records.filter((r) => r.id === "c22").length, 1);
   assert.equal(index.source_digest, data.metadata.legacy_digest);
 });
+test("all company shelf profiles are discoverable without duplicating linked books", () => {
+  require("../silicon-library/src/company-shelves-data");
+  const shelf = globalThis.SiliconCompanyShelvesData;
+  const companies = shelf.groups.flatMap(group => group.companies);
+  const combined = core.connectProfiles(index, shelf);
+  const profiles = core.search(combined, "", "profile");
+  assert.deepEqual(core.validateIndex(combined), []);
+  assert.equal(profiles.length, companies.length);
+  assert.equal(new Set(profiles.map(record => record.shelf_profile.corp)).size, companies.length);
+  assert.equal(index.records.length, 94);
+  assert.equal(core.search(combined, "", "company").length, 45);
+  const t = core.search(combined, "131290", "profile");
+  assert.deepEqual(t.map(record => record.key), ["company:c30"]);
+  assert.ok(t[0].claim_ids === index.records.find(record => record.key === "company:c30").claim_ids);
+  assert.equal(core.search(combined, "042700", "profile")[0].shelf_profile.route, "#profiles?corp=00161383");
+  assert.equal(core.search(combined, "원익IPS", "profile")[0].shelf_profile.reference, "process:dep");
+  assert.deepEqual(core.related(combined, "process:dep"), core.related(index, "process:dep"));
+  assert.equal(core.readState(core.stateHash({query:"042700", type:"profile"})).type, "profile");
+});
 test("Korean/English and spaced aliases find the same product", () => {
   for (const q of [
     "ALD",

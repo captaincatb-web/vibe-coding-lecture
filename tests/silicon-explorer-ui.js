@@ -73,8 +73,8 @@ function ok(name, condition) {
         .count()) > 0,
     );
     ok(
-      "relation disclaimer visible",
-      /실제 납품이나 고객 관계를 뜻하지 않습니다/.test(
+      "related material tells users where to check supplier and customer claims",
+      /납품이나 고객 정보는 각 항목의 출처에서 확인/.test(
         await page.locator("#explorer-root").innerText(),
       ),
     );
@@ -233,6 +233,39 @@ function ok(name, condition) {
             .trim() === "#182127",
       ),
     );
+    await page.setViewportSize({width:390,height:850});
+    await page.goto(url + "#explore?type=profile&q=042700");
+    const hanmi = page.locator('.explorer-results button[data-key="profile:00161383"]');
+    await hanmi.click();
+    await page.getByRole("button", {name:"검색 결과로 이동"}).click();
+    ok("mobile returns focus to the selected profile", await hanmi.evaluate(node => document.activeElement === node));
+    await page.getByRole("link", {name:"기업 프로필 열기",exact:true}).click();
+    await page.locator(".profile-reader h2").waitFor();
+    ok("a stock-code search opens the matching profile", await page.locator(".profile-reader h2").innerText() === "한미반도체");
+    await page.getByRole("link", {name:"통합 탐색으로",exact:true}).click();
+    await hanmi.waitFor();
+    ok("returning from a profile restores the query, filter and selection",
+      await query.inputValue() === "042700" && await type.inputValue() === "profile" && await hanmi.getAttribute("aria-current") === "true");
+    await query.fill("원익IPS");
+    await page.locator('.explorer-results button[data-key="profile:01135941"]').click();
+    await page.locator('.explorer-detail button[data-key="process:dep"]').click();
+    ok("profile-specific reading opens the real deposition process",
+      await page.getByRole("link",{name:"기존 상세 페이지 열기"}).getAttribute("href") === "#t-dep");
+    await query.fill("131290");
+    await page.locator('.explorer-results button[data-key="company:c30"]').click();
+    ok("the linked TSE book and financial profile share one search result",
+      await page.locator(".explorer-results button").count() === 1 &&
+      await page.getByRole("link",{name:"기업 해설 읽기"}).count() === 1 &&
+      await page.getByRole("link",{name:"기업 프로필 열기"}).count() === 1);
+    await page.getByRole("link",{name:"기업 해설 읽기"}).click();
+    await page.getByRole("link",{name:"기업 재무 프로필"}).waitFor();
+    await page.goto(url + "#explore?type=profile");
+    await page.locator("#explorer-status").waitFor();
+    ok("all profile results are discoverable with progressive loading",
+      /검색 결과 223건/.test(await page.locator("#explorer-status").innerText()));
+    const firstBatch = await page.locator(".explorer-results button").count();
+    await page.getByRole("button",{name:"검색 결과 더 보기"}).click();
+    ok("more results can be loaded without leaving search", await page.locator(".explorer-results button").count() > firstBatch);
     ok("no runtime errors", errors.length === 0);
     // New context forces a fresh request to exercise recovery instead of cache.
     const failure = await browser.newContext();
@@ -251,7 +284,8 @@ function ok(name, condition) {
     await fp.getByRole("alert").waitFor();
     ok(
       "load failure preserves navigation and reports recovery",
-      (await fp.getByRole("link", { name: "기술 백과 열기" }).count()) === 1,
+      (await fp.getByRole("link", { name: "기술 백과 열기" }).count()) === 1 &&
+      (await fp.getByRole("link", { name: "기업 서가 열기" }).count()) === 1,
     );
     fail = false;
     await fp.getByRole("button", { name: "다시 시도" }).click();

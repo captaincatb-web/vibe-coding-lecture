@@ -6,6 +6,7 @@
   const groups = new Map(data.groups.map(group => [group.id, group]));
   const companies = data.groups.flatMap(group => group.companies.map(company => ({...company, group: group.id})));
   const byCorp = new Map(companies.map(company => [company.corp, company]));
+  const byBook = new Map(companies.filter(company => Number.isInteger(company.book)).map(company => [company.book, company.corp]));
   const compare = window.SiliconCompanyCompare;
   const selectionKey = "siliconLibrary:companyComparison:v1";
   let selected = [];
@@ -23,27 +24,6 @@
     fields: [company.name, company.ticker, company.legal, company.english, company.corp, company.category, company.specialty].map(normalize),
   }));
   let lastOpened;
-  const related = {
-    "증착·열처리": ["dep", "FIL"],
-    "전구체": ["dep", "FIL"],
-    "식각·세정": ["etch", "ETC"],
-    "세정·CMP": ["cmp", "CMP"],
-    "CMP 슬러리": ["cmp", "CMP"],
-    "세정·코팅": ["clean", "ETC"],
-    "플라즈마·전원": ["etch", "PLS"],
-    "클린룸·유틸리티": ["infra", "FAB"],
-    "온도제어·가스처리": ["infra", "FAB"],
-    "진공·펌프": ["infra", "FAB"],
-    "가스": ["infra", "FAB"],
-    "웨이퍼": ["wafer", "PRC"],
-    "펠리클·마스크": ["photo", "LIT"],
-    "검사·테스트": ["test", "MET"],
-    "프로브카드·소켓": ["test", "TST"],
-    "테스트 소켓": ["test", "TST"],
-    "레이저·후공정": ["pkg", "PKG"],
-    "패키지 기판·PCB": ["pkg", "PKG"],
-    "패키징 소재": ["pkg", "PKG"],
-  };
   const topicNames = {
     dep: "증착과 배선", etch: "식각", cmp: "CMP", clean: "웨이퍼 세정", infra: "팹 인프라",
     wafer: "웨이퍼 제조", photo: "노광", test: "전기 테스트", pkg: "패키징",
@@ -361,7 +341,7 @@
   }
 
   function reading(company) {
-    const [process, book] = related[company.specialty] || [];
+    const [process, book] = window.SiliconCompanyShelfTopics(company.specialty);
     if (company.book == null && !process) return null;
     const block = section("함께 읽기");
     const topics = element("div", null, "profile-book-actions");
@@ -493,10 +473,11 @@
     });
   }
 
-  function detail(host, company, returnGroup, query, picking) {
+  function detail(host, company, returnGroup, query, picking, from) {
     const crumbs = element("nav", null, "profile-crumbs");
     crumbs.setAttribute("aria-label", "기업 서가 위치");
     crumbs.append(link("기업 목록으로", path({group: returnGroup, q: query, pick: picking ? "1" : ""})));
+    if (from) crumbs.append(link("통합 탐색으로", from));
     const book = element("article", null, "profile-reader");
     book.dataset.profileGroup = company.group;
     const head = element("header", null, "profile-reader-head");
@@ -542,12 +523,14 @@
     const corp = params.get("corp");
     const company = byCorp.get(corp);
     const picking = params.get("pick") === "1";
+    const origin = params.get("from") || "";
+    const from = /^#explore(?:\?|$)/.test(origin) && origin.length <= 2048 ? origin : "";
     host.replaceChildren();
     let restored;
     if (params.has("compare")) {
       const codes = compare.selection(params.get("compare").split(","), byCorp);
       renderComparison(host, codes, group, query, params.get("period"), params.get("metric"));
-    } else if (company) detail(host, company, requestedGroup === "all" ? "" : group || company.group, query, picking);
+    } else if (company) detail(host, company, requestedGroup === "all" ? "" : group || company.group, query, picking, from);
     else restored = index(host, group, query, Boolean(corp), picking);
     if (restored) {
       restored.focus({preventScroll: true});
@@ -559,5 +542,9 @@
     heading.focus({preventScroll: true});
   }
 
-  window.SiliconCompanyShelves = { home, mount, count: companies.length };
+  function bookProfileURL(index) {
+    const corp = byBook.get(index);
+    return corp ? path({corp}) : "";
+  }
+  window.SiliconCompanyShelves = { home, mount, bookProfileURL, count: companies.length };
 })();

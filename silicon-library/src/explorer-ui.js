@@ -8,7 +8,8 @@
     document.currentScript.src,
   );
   var LABEL = {
-    company: "기업",
+    company: "기업 해설",
+    profile: "기업 프로필",
     product: "제품 기술",
     process: "공정",
     knowledge: "심화 해설",
@@ -28,7 +29,7 @@
         })
         .then(function (d) {
           if (core.validateIndex(d).length) throw new Error("Invalid index");
-          return d;
+          return core.connectProfiles(d, window.SiliconCompanyShelvesData);
         })
         .catch(function (e) {
           indexPromise = null;
@@ -51,7 +52,7 @@
         root.setAttribute("aria-busy", "false");
         var p = el(
           "p",
-          "탐색 자료를 불러오지 못했습니다. 기존 책장과 기술 백과는 계속 이용할 수 있습니다.",
+          "탐색 자료를 불러오지 못했습니다. 기업 서가와 기술 백과는 계속 이용할 수 있습니다.",
           "note",
         );
         p.setAttribute("role", "alert");
@@ -62,7 +63,11 @@
         };
         var link = el("a", "기술 백과 열기");
         link.href = "#tech";
-        root.replaceChildren(p, retry, link);
+        var shelves = el("a", "기업 서가 열기");
+        shelves.href = "#profiles";
+        var actions = el("div", undefined, "explorer-actions");
+        actions.append(retry, shelves, link);
+        root.replaceChildren(p, actions);
       });
   }
   function render(root, index) {
@@ -113,13 +118,13 @@
     root.replaceChildren();
     var intro = el(
       "p",
-      "기업·제품·공정을 함께 찾고, 연결을 따라 근거 자료를 확인하세요. 검색에는 설명과 연결 항목도 포함됩니다.",
+      "기업명, 종목코드, 제품과 공정을 검색하세요. 기업 프로필에서 재무와 DART 공시를 볼 수 있습니다.",
       "lede",
     );
     root.append(intro);
     var note = el(
       "p",
-      "연결선은 서재의 품목·공정 분류입니다. 실제 납품이나 고객 관계를 뜻하지 않습니다. 기존 대조 기록과 이번 원문 재확인은 구분합니다.",
+      "품목과 공정은 서재의 분류에 따라 연결합니다. 납품이나 고객 정보는 각 항목의 출처에서 확인하세요.",
       "note",
     );
     root.append(note);
@@ -131,7 +136,7 @@
     query.type = "search";
     query.maxLength = 200;
     query.value = state.query;
-    query.placeholder = "ALD · 원자층 증착 · HBM · 솔브레인";
+    query.placeholder = "한미반도체 · 042700 · ALD · HBM";
     queryLabel.append(query);
     var typeLabel = el("label", "결과 종류"),
       type = el("select");
@@ -249,12 +254,24 @@
       "explorer-comparison-title",
     );
     root.append(comparisonPanel);
+    const pageSize = 36;
+    let resultLimit = pageSize;
     var layout = el("div", undefined, "explorer-layout"),
+      resultColumn = el("div", undefined, "explorer-result-column"),
       results = el("ul", undefined, "explorer-results"),
       detail = el("section", undefined, "explorer-detail");
+    const more = el("button", "검색 결과 더 보기", "btn explorer-more");
+    more.type = "button";
+    more.onclick = function () {
+      const first = resultLimit;
+      resultLimit += pageSize;
+      drawResults();
+      results.children[first]?.querySelector("button").focus();
+    };
     results.setAttribute("aria-label", "통합 검색 결과");
     detail.setAttribute("aria-label", "선택 항목과 연결");
-    layout.append(results, detail);
+    resultColumn.append(results, more);
+    layout.append(resultColumn, detail);
     root.append(layout);
     function updateURL(push) {
       history[push ? "pushState" : "replaceState"](
@@ -276,8 +293,8 @@
           .slice(0, 12),
       );
       updateURL(true);
-      drawDetails(true);
       drawResults();
+      drawDetails(true);
       drawSaved();
       drawComparison();
     }
@@ -303,22 +320,30 @@
       var b = el("button");
       b.type = "button";
       b.dataset.key = record.key;
-      b.append(el("small", LABEL[record.type]), el("span", record.title));
+      const label = record.shelf_profile && record.type === "company" ? "기업 해설 · 재무 프로필" : LABEL[record.type];
+      b.append(el("small", label), el("span", record.title));
+      if (record.shelf_profile) {
+        const {group, ticker} = record.shelf_profile;
+        b.append(el("small", [group, ticker].filter(Boolean).join(" · ")));
+      }
       if (record.key === state.item) b.setAttribute("aria-current", "true");
       b.onclick = function () {
         choose(record.key);
       };
       return b;
     }
-    function drawResults() {
+    function drawResults(reset) {
+      if (reset) resultLimit = pageSize;
       var found = core.search(index, state.query, state.type);
+      const shown = Math.min(found.length, resultLimit);
+      const scroll = reset ? 0 : results.scrollTop;
       results.replaceChildren();
       status.textContent =
         "검색 결과 " +
         found.length +
         "건" +
-        (found.length > 100 ? " · 처음 100건 표시" : "");
-      found.slice(0, 100).forEach(function (r) {
+        (shown < found.length ? " · " + shown + "건 표시" : "");
+      found.slice(0, shown).forEach(function (r) {
         var li = el("li");
         li.append(recordButton(r));
         results.append(li);
@@ -331,6 +356,8 @@
             "empty",
           ),
         );
+      results.scrollTop = scroll;
+      more.hidden = shown >= found.length;
     }
     function changeComparison(key) {
       if (state.compare.includes(key))
@@ -550,11 +577,20 @@
         heading,
         el("p", record.summary),
       );
-      var actions = el("div", undefined, "explorer-actions"),
-        full = el("a", "기존 상세 페이지 열기");
-      full.href = record.route;
-      full.className = "kchip";
+      var actions = el("div", undefined, "explorer-actions");
+      const profile = record.shelf_profile;
+      if (profile && record.type === "company") {
+        detail.append(el("p", [profile.group, profile.ticker].filter(Boolean).join(" · "), "cap"));
+      }
+      const full = el("a", profile ? "기업 프로필 열기" : "기존 상세 페이지 열기");
+      full.href = profile ? profile.route + "&from=" + encodeURIComponent(core.stateHash(state)) : record.route;
+      full.className = profile ? "kchip explorer-profile-open" : "kchip";
       actions.append(full);
+      if (profile && record.type === "company") {
+        const book = el("a", "기업 해설 읽기", "kchip");
+        book.href = record.route;
+        actions.append(book);
+      }
       var bookmark = el("button"),
         bookmarked = saved("bookmarks").includes(record.key);
       bookmark.type = "button";
@@ -614,10 +650,35 @@
         window.print();
       };
       actions.append(print);
+      const backToResults = el("button", "검색 결과로 이동", "explorer-back-results");
+      backToResults.type = "button";
+      backToResults.onclick = function () {
+        const current = results.querySelector('[aria-current="true"]');
+        (current || query).focus();
+      };
+      actions.append(backToResults);
       detail.append(actions);
-      detail.append(el("h3", "연결된 항목"));
+      function focusHeading() {
+        if (!focus) return;
+        heading.focus({preventScroll: true});
+        if (window.matchMedia("(max-width: 650px)").matches) detail.scrollIntoView({block: "start"});
+      }
       var neighbors = core.related(index, record.key),
         groups = el("div", undefined, "explorer-relations");
+      const reference = profile?.reference && index.records.find(r => r.key === profile.reference);
+      if (reference && !neighbors.some(r => r.key === reference.key)) {
+        const topic = el("div", undefined, "explorer-reference");
+        topic.append(recordButton(reference));
+        detail.append(el("h3", "세부 업종 참고"), topic);
+      }
+      if (record.type === "profile") {
+        const disclosure = el("a", "DART 기업 공시", "kchip");
+        disclosure.href = "https://dart.fss.or.kr/dsab001/main.do?autoSearch=Y&textCrpCik=" + profile.corp;
+        detail.append(el("h3", "자료 출처"), disclosure);
+        focusHeading();
+        return;
+      }
+      detail.append(el("h3", "연결된 항목"));
       Object.keys(LABEL).forEach(function (kind) {
         var rows = neighbors.filter(function (r) {
           return r.type === kind;
@@ -712,7 +773,7 @@
         sourceList.append(li);
       });
       detail.append(sourceList);
-      if (focus) heading.focus({ preventScroll: true });
+      focusHeading();
     }
     function sourceLink(s) {
       var a = el("a", s.title + " (새 탭)");
@@ -724,12 +785,12 @@
     query.oninput = function () {
       state.query = query.value;
       updateURL(false);
-      drawResults();
+      drawResults(true);
     };
     type.onchange = function () {
       state.type = type.value;
       updateURL(false);
-      drawResults();
+      drawResults(true);
     };
     form.onsubmit = function (e) {
       e.preventDefault();
