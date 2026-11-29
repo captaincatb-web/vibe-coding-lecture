@@ -182,3 +182,172 @@
   .profile-pick-toggle { padding-inline: 6px; white-space: nowrap; }
   :is(.profile-compare-results, .profile-trend-values) :is(th,td) { font-size: .82rem; padding: 6px 3px; }
 }
+
+/* 기업 해설(프로필 기반) */
+.profile-explain h4{margin:14px 0 4px;font-size:.95rem}
+.profile-explain .pe-intro{font-size:1.05rem;font-weight:600}
+.profile-explain ul,.profile-explain ol{margin:4px 0;padding-left:1.3em;line-height:1.7}
+.profile-explain .pe-note{margin-top:12px;font-size:.85rem;color:var(--muted)}
+/* 프로필 기업 해설 책장 */
+.pe-catalog-head{margin-top:40px}
+.pe-count{font-size:.6em;font-weight:500;color:var(--muted)}
+.library-shelf-links a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid currentColor;text-decoration:none;color:inherit;font-weight:600}
+.pe-spine[hidden],.pe-shelf[hidden]{display:none}
+.library-home .pe-shelf{margin-bottom:38px;scroll-margin-top:24px}
+.pe-fields{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.pe-fields a{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 11px;border:1px solid var(--line,#d8d0c0);border-radius:999px;font-size:13px;text-decoration:none;color:inherit}
+.pe-fields a span,.pe-field h3 span{color:var(--muted);font-weight:500}
+.pe-fields a:hover{background:#0000000a}
+.pe-field{margin-top:18px;scroll-margin-top:24px}
+.pe-field h3{margin:0 0 4px;font-size:1rem}
+.pe-field[hidden]{display:none}
+
+/* 프로필 기업 책: 서재 책등(bookcase.css)과 같은 모양 — 자동 생성 복사본 */
+.library-home .pe-book {
+  width: var(--spine-width);
+  max-width: 100%;
+  height: var(--spine-height);
+  flex: none;
+  align-items: center;
+  padding: 14px 5px 12px;
+  border: 0;
+  border-radius: 5px 5px 1px 1px;
+  background:
+    linear-gradient(
+      90deg,
+      #0005,
+      #ffffff18 12%,
+      transparent 30%,
+      #00000020 80%,
+      #0004
+    ),
+    var(--volume-color);
+  box-shadow:
+    inset 2px 0 2px #ffffff28,
+    inset -2px 0 3px #0005,
+    2px 0 3px #0002;
+  gap: 0;
+  text-align: center;
+}
+.library-home .pe-book::before {
+  inset: 7px 0 auto;
+  height: 3px;
+  border: 0;
+  border-block: 1px solid var(--volume-foil);
+  opacity: 0.75;
+}
+.library-home .pe-book::after {
+  inset: auto 0 7px;
+  width: auto;
+  height: 3px;
+  border-radius: 0;
+  border-block: 1px solid var(--volume-foil);
+  background: none;
+  opacity: 0.75;
+}
+.library-home .pe-book:hover, .library-home .pe-book:focus-visible {
+  transform: translateY(-8px);
+  box-shadow:
+    inset 2px 0 2px #ffffff28,
+    inset -2px 0 3px #0005,
+    3px 6px 7px #0003;
+}
+.library-home .pe-top {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  margin-bottom: 8px;
+  line-height: 1;
+  min-height: 8px;
+}
+.library-home .pe-book .code {
+  font-size: 6.5px;
+  letter-spacing: 0.02em;
+}
+.library-home .pe-top > span[aria-hidden] {
+  display: none;
+}
+.library-home .pe-book .star {
+  font-size: 9px;
+}
+.pe-labels {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex: 1;
+  min-height: 0;
+  gap: 4px;
+  width: 100%;
+}
+.library-home .pe-book .t {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  min-height: 0;
+  max-height: 100%;
+  font-size: 14px;
+  line-height: 1.1;
+  letter-spacing: 0.035em;
+  white-space: nowrap;
+  text-wrap: nowrap;
+  overflow: visible;
+}
+.library-home .pe-book .i {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  min-height: 0;
+  max-height: 100%;
+  margin: 0;
+  font-size: 8px;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #fff8ec;
+}
+.library-home .pe-book .t.pe-book-title-long {
+  font-size: 11.5px;
+}
+.library-home .pe-book .art {
+  flex: none;
+  width: 27px;
+  height: 18px;
+  margin: 5px 0;
+}
+.library-home .pe-bottom {
+  flex: none;
+  justify-content: center;
+  min-height: 8px;
+  margin: 0;
+}
+.library-home .pe-book .d {
+  width: 7px;
+  height: 7px;
+}
+@media (max-width: 650px) {
+  .library-home .pe-book .t {
+    font-size: 13px;
+  }
+  .library-home .pe-book .i {
+    font-size: 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .library-home .pe-book:hover, .library-home .pe-book:focus-visible {
+    transform: none;
+  }
+}
+.pe-book.spine-title-long,.library-home .pe-book .t.spine-title-long{}
+.pe-rack .spine-slot[hidden],.pe-book[hidden]{display:none!important}
+.library-home .pe-book{text-decoration:none}
+/* 서재 책등 기본 규칙(index.html 의 .spine·.spine-labels)과 같게 */
+.pe-book{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:var(--spine-fg);cursor:pointer;font:inherit;transition:transform .18s ease}
+.pe-book:hover,.pe-book:focus-visible{transform:translateY(-8px)}
+.pe-book:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pe-book .t{font-family:var(--serif);font-weight:700}
+.pe-book .code{font-size:9.5px;letter-spacing:.04em;opacity:.8;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.pe-book .d{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--spine-fg);margin-top:8px;flex:none}
+.pe-labels{display:flex;justify-content:center;align-items:flex-start;flex:1;min-height:0;gap:4px;width:100%}
+@media (prefers-reduced-motion:reduce){.pe-book{transition:none}.pe-book:hover{transform:none}}

@@ -507,6 +507,7 @@
     const summary = element("div", null, "profile-reader-grid");
     summary.append(facts(company), annual(company));
     book.append(head, summary);
+    if (window.SiliconCompanyExplain) book.append(window.SiliconCompanyExplain.section(company));
     if (company.filings?.length) book.append(filings(company));
     const links = reading(company);
     if (links) book.append(links);
