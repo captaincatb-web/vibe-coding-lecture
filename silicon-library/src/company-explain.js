@@ -115,7 +115,13 @@
       const v = s[1], last = v.length - 1, first = v.findIndex(x => x != null);
       if (v[last] != null && first >= 0 && first < last) {
         const g = pct(v[last], v[first]);
-        out.perf.push(`매출은 ${ys[first]}년 ${fmt(v[first])}억 원에서 ${ys[last]}년 ${fmt(v[last])}억 원으로 ${g >= 0 ? "늘었습니다" : "줄었습니다"}(${g >= 0 ? "+" : ""}${g.toFixed(1)}%).`);
+        const from = `${ys[first]}년 ${fmt(v[first])}억 원`;
+        const to = `${ys[last]}년 ${fmt(v[last])}억 원`;
+        if (g == null || g === 0) {
+          out.perf.push(`매출은 ${from}, ${to}입니다.`);
+        } else {
+          out.perf.push(`매출은 ${from}에서 ${to}으로 ${g > 0 ? "늘었습니다" : "줄었습니다"}(${g > 0 ? "+" : ""}${g.toFixed(1)}%).`);
+        }
       } else if (v[last] != null) out.perf.push(`${ys[last]}년 매출은 ${fmt(v[last])}억 원입니다.`);
       if (o && o[1][last] != null && v[last]) {
         const m = (o[1][last] / v[last]) * 100, prev = o[1][last - 1];
