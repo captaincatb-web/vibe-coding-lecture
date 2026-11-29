@@ -97,7 +97,7 @@
     const title = element("h2", "기업 서가");
     title.id = "profile-home-title";
     head.append(title, link(number.format(companies.length) + "곳 전체 보기", path(), "profile-more-link"));
-    const intro = element("p", "소부장 기업 프로필을 그룹별로 살펴보고 공시와 관련 공정을 함께 읽으세요.");
+    const intro = element("p", "소부장 분석 1~6그룹의 기업 프로필과 공시, 관련 공정을 살펴보세요.");
     const cards = element("div", null, "profile-group-grid");
     cards.append(...data.groups.map(shelfCard));
     section.append(head, intro, cards);
@@ -108,6 +108,7 @@
     const header = element("header", null, "profile-catalog-head");
     const heading = element("h2", currentGroup ? groups.get(currentGroup).label + " 기업 서가" : "기업 서가");
     header.append(heading);
+    if (!currentGroup) header.append(element("p", "수록 범위는 소부장 분석 1~6그룹입니다."));
     if (missing) header.append(element("p", "요청한 기업을 찾지 못했습니다. 이름이나 그룹으로 찾아보세요.", "profile-notice"));
     const tabs = element("nav", null, "profile-index-tabs");
     tabs.setAttribute("aria-label", "기업 그룹");

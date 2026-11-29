@@ -54,6 +54,37 @@
   // 분야: 소부장 분석의 세부 업종(segments) → 성장 분석 품목 경로 → 공개 사업 내용으로 정한 분류 순.
   // 근거가 없으면 '분야 미분류'로 둔다. (scripts/build-company-fields 참고 기록: docs/company-explain.md)
   const FIELD = {"01203808":"기타 장비","00218052":"전공정 장비","00540863":"인프라·유틸리티","00162285":"인프라·유틸리티","00136271":"인프라·유틸리티","00203874":"인프라·유틸리티","00298340":"인프라·유틸리티","00361637":"전공정 장비","00484682":"인프라·유틸리티","01135941":"전공정 장비","00260569":"인프라·유틸리티","00531014":"전공정 장비","00209780":"전공정 장비","00524421":"전공정 장비","00625401":"인프라·유틸리티","01365825":"전공정 장비","00361646":"인프라·유틸리티","00216762":"인프라·유틸리티","00321578":"전공정 부품","00521390":"전공정 부품","00118275":"검사·테스트","00486653":"후공정 부품","00137447":"후공정 부품","00597454":"전공정 부품","00260426":"검사·테스트","00892304":"검사·테스트","00530556":"전공정 장비","00468374":"전공정 부품","00246417":"후공정 장비","00410623":"후공정 부품","00997812":"전공정 부품","00365934":"후공정 장비","00325112":"후공정 장비","00660750":"전공정 부품","01478712":"기판·전자부품","00178897":"공정 케미칼","00118804":"공정 케미칼","00144261":"특수가스","00453965":"공정 케미칼","00180740":"공정 케미칼","00210360":"전공정 부품","00203111":"공정 케미칼","00223434":"노광 소재","00155221":"웨이퍼","00121686":"후공정 소재","00530185":"공정 케미칼","01261893":"공정 케미칼","00184773":"전공정 부품","00920379":"기판·전자부품","00965187":"공정 케미칼","00140955":"공정 케미칼","01032413":"기판·전자부품","00595191":"특수가스","00579999":"후공정 장비","01170865":"후공정 장비","00624509":"전공정 장비","01261644":"인프라 부품","00363486":"인프라·유틸리티","00447760":"후공정 장비","00127802":"장비 부품·SW","00599285":"유통","00580056":"검사·테스트","00659161":"전공정 장비","00605328":"인프라·유틸리티","00358271":"인프라·유틸리티","01090471":"분야 미분류","01288827":"전공정 장비","01016479":"장비 부품·SW","00173944":"장비 부품·SW","00866451":"전공정 장비","00210980":"인프라·유틸리티","00925587":"인프라·유틸리티","00479787":"후공정 장비","00666204":"장비 부품·SW","00442570":"전공정 장비","00493185":"전공정 장비","00492894":"인프라·유틸리티","00304076":"인프라·유틸리티","00535676":"후공정 장비","00531917":"인프라·유틸리티","00244747":"전공정 장비","00208444":"전공정 장비","00677486":"분야 미분류","00377018":"전공정 장비","00765569":"검사·테스트","01080252":"검사·테스트","01344363":"후공정 장비","00530413":"분야 미분류","00576798":"전공정 장비","00911229":"인프라·유틸리티","01068348":"분야 미분류","01573381":"후공정 장비","01028933":"분야 미분류","00197759":"후공정 장비","00544577":"전공정 장비","00610083":"전공정 장비","00216498":"인프라·유틸리티","01596221":"인프라·유틸리티","00406222":"검사·테스트","01546101":"전공정 장비","01307593":"분야 미분류","01264234":"분야 미분류","00540447":"검사·테스트","01745173":"분야 미분류","01174038":"검사·테스트","01383229":"인프라·유틸리티","01309421":"분야 미분류","00252135":"전공정 장비","01325429":"분야 미분류","00958327":"인프라·유틸리티","00610861":"분야 미분류","01366000":"분야 미분류","01957282":"분야 미분류","01113754":"분야 미분류","00957373":"검사·테스트","00938721":"후공정 장비","00161383":"후공정 장비","00227333":"전공정 부품","00471068":"후공정 소재","00117212":"후공정 소재","00415646":"기판·전자부품","00369657":"후공정 부품","00568188":"후공정 부품","00596677":"유통","00652007":"전공정 부품","00366942":"전공정 부품","01301623":"전공정 부품","00127200":"기판·전자부품","00133858":"인프라 부품","00158219":"외주 제조","00203023":"전공정 부품","01529982":"공정 케미칼","00138598":"기판·전자부품","00360142":"유통","00572905":"후공정 부품","01208751":"전공정 장비","00128661":"유통","00525934":"기타","00105961":"기판·전자부품","00543107":"후공정 부품","00580065":"전공정 부품","00536286":"외주 제조","00769158":"전공정 부품","00152686":"기판·전자부품","00245472":"전공정 부품","01035368":"후공정 부품","01015160":"전공정 부품","01867758":"분야 미분류","00378363":"전공정 부품","00155586":"분야 미분류","01343665":"후공정 부품","01370863":"전공정 부품","00886792":"후공정 부품","00624378":"후공정 부품","00923516":"후공정 부품","01199727":"후공정 부품","00838005":"전공정 부품","00350482":"분야 미분류","01601222":"분야 미분류","00561732":"전공정 부품","01105621":"분야 미분류","00870861":"분야 미분류","00258360":"전공정 부품","00668965":"분야 미분류","01476219":"분야 미분류","00617314":"기판·전자부품","01179608":"전공정 부품","01359736":"후공정 부품","00102858":"공정 케미칼","00157681":"공정 케미칼","00855163":"후공정 소재","00181299":"후공정 부품","00301246":"외주 제조","01566248":"공정 케미칼","01760738":"공정 케미칼","00619507":"공정 케미칼","00216647":"인프라·유틸리티","00145260":"후공정 소재","01237540":"후공정 소재","00276834":"기판·전자부품","00242934":"생산 부자재","00371485":"공정 케미칼","00256955":"후공정 소재","00189538":"외주 제조","00445054":"외주 제조","00389998":"후공정 소재","00488989":"외주 제조","00191472":"공정 케미칼","00129387":"분야 미분류","01329957":"분야 미분류","00654272":"공정 케미칼","00863533":"노광 소재","01011368":"분야 미분류","01747977":"공정 케미칼","00866062":"공정 케미칼","00602172":"후공정 소재","00107613":"후공정 소재","01367586":"공정 케미칼","00897752":"분야 미분류","01089350":"공정 케미칼","00145163":"분야 미분류","01027828":"공정 케미칼","01016309":"분야 미분류"};
+  // 분야별 수록 근거: 회사 제품 페이지 또는 공시 원문.
+  const FIELD_REVIEW = {
+    "01090471": ["검사·테스트", "반도체·PCB용 검사와 측정 장비를 개발합니다. 공시에는 이차전지 전극 장비도 별도 사업으로 기재돼 있습니다.", "https://kind.krx.co.kr/external/2026/11/12/000796/20261112001551/11013.htm"],
+    "00677486": ["정밀 광학", "반도체 검사 장비에 들어가는 광학계 등 정밀 광학 부품과 시스템을 설계·가공합니다.", "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000114"],
+    "00530413": ["전공정 장비 이력", "공시에 반도체 도포·현상 장비 이력이 확인됩니다. 2026년 9월 소액공모 공시에서 해당 품목 매출은 중단사업으로 기재돼 있습니다.", "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260914000408"],
+    "01068348": ["장비 유통·재생", "반도체 중고 장비를 매입해 재생·개조하고 고객 공정에 맞춰 공급하는 사업을 합니다.", "https://www.erussell.co.kr/"],
+    "01028933": ["전공정 장비", "노광 공정의 도포·현상 설비에서 온도와 습도를 제어하는 장비를 공급합니다.", "https://www.melcon.co.kr/"],
+    "01307593": ["인프라·유틸리티", "프로세스 배관과 중앙공급시스템을 구축합니다. 주요 고객 산업에는 이차전지와 반도체가 포함됩니다.", "https://www.aik.co.kr/main/index.html"],
+    "01264234": ["전공정 장비", "진공 기술을 기반으로 반도체·디스플레이 제조 장비를 개발합니다.", "https://www.latplasma.com/default/company/company01.php"],
+    "01745173": ["검사·테스트", "반도체·디스플레이 등에서 제품의 환경 내구성을 검증하는 복합 신뢰성 시험 장비를 제조합니다.", "https://kind.krx.co.kr/external/2026/03/13/000734/20260313002113/00591.htm"],
+    "01309421": ["장비 부품·SW", "반도체 생산라인의 진공펌프 설치에 쓰이는 스태커와 진공펌프 부품을 생산합니다.", "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000049"],
+    "01325429": ["후공정 장비", "웨이퍼를 개별 칩으로 절단하는 다이싱 장비를 비롯해 전자부품 자동화 장비를 제조합니다.", "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260813001621"],
+    "00610861": ["후공정 장비", "웨이퍼 정렬·접합 장비와 진공 클러스터 시스템을 공급합니다.", "https://www.kosteks.com/"],
+    "01366000": ["기판 제조 장비", "PCB 습식 공정 장비와 유리기판 생산 장비를 제품군으로 제시합니다.", "https://www.taesung2000.com/"],
+    "01957282": ["검사·테스트", "테라헤르츠 기술로 첨단 패키지 내부의 결함을 검사하는 장비를 제공합니다.", "https://teraview.com/"],
+    "01113754": ["인프라·유틸리티", "반도체 공정에 화학물질을 혼합·공급하는 중앙공급장치를 제작하고 설치합니다.", "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814000992"],
+    "01867758": ["후공정 장비", "연결 산업용 장비 부문에서 자회사 한화세미텍이 다이본더 등 반도체 패키징 장비를 생산합니다.", "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000313"],
+    "00155586": ["후공정 부품", "반도체 칩과 외부 회로를 연결하는 리드프레임 사업을 영위합니다. 연결 범위에는 바이오 사업도 포함됩니다.", "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260813001458"],
+    "00350482": ["후공정 부품", "반도체 패키지의 칩과 외부 회로를 연결하는 리드프레임 계열 부품을 생산합니다.", "https://www.swmv.co.kr/"],
+    "01601222": ["인프라 부품", "자동화 장비에서 움직이는 케이블을 보호하고 안내하는 케이블 체인, 튜브, 커넥터를 제조합니다.", "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260813000287"],
+    "01105621": ["전공정 부품", "반도체·디스플레이 공정 장비에 들어가는 진공 챔버와 특수 진공 밸브를 제조합니다.", "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260911000458"],
+    "00870861": ["전공정 부품", "반도체 공정 장비에 쓰이는 탄화규소(SiC) 부품을 생산합니다.", "https://www.ymc-inc.com/default/02/01/04.php"],
+    "00668965": ["전공정 부품", "증착 재료를 보관·공급하는 캐니스터와 초음파 액면 센서, 스퍼터링 타겟을 공급합니다.", "https://kind.krx.co.kr/external/2026/03/19/000215/20260319001023/11011.htm"],
+    "01476219": ["후공정 부품", "SiC·GaN 전력반도체 모듈의 방열을 돕는 스페이서와 패키지 구조 부품을 공급합니다.", "https://kind.krx.co.kr/external/2026/03/18/001152/20260318005374/11011.htm"],
+    "00129387": ["후공정 소재", "반도체 패키징 봉지재(EMC) 제조에 쓰이는 수지 마스터배치를 전자재료 제품군으로 제공합니다.", "https://spsamhwa.com/museum/future/electronic-materials/"],
+    "01329957": ["후공정 소재", "소재 사업에서 디스플레이와 고성능 반도체 패키징 공정용 정밀화학 소재를 개발·공급합니다.", "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260813001760"],
+    "01011368": ["정밀 금속소재", "특수 진공 용해 기술로 첨단금속을 생산하며 공시에 고성능 금속 타겟 제조사에 대한 공급을 기재합니다.", "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814004157"],
+    "00897752": ["공정 케미칼", "전자소재 부문에 반도체 공정 소재와 디스플레이 식각액 첨가제 등을 포함합니다.", "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814001466"],
+    "00145163": ["기판·전자부품", "기판·전자재료에 쓰이는 소재를 공급합니다. 회사는 전자재료용 소재 공급계약을 공시했습니다.", "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261014800148"],
+    "01016309": ["공정 케미칼", "정밀 화합물을 합성하며 전자·에너지 소재 제품군에 반도체용 소재를 포함합니다.", "https://www.hanchem.net/product_semi"],
+  };
   const FIELD_ORDER = {
     "장비": ["전공정 장비", "후공정 장비", "검사·테스트", "인프라·유틸리티", "장비 부품·SW", "기타 장비", "유통", "분야 미분류"],
     "부품": ["전공정 부품", "후공정 부품", "인프라 부품", "기판·전자부품", "외주 제조", "유통", "기타", "분야 미분류"],
@@ -62,6 +93,7 @@
   const companies = data.groups.flatMap(g => g.companies.map(c => Object.assign({group: g.id, groupLabel: g.label}, c)));
   const groupLabel = c => c.groupLabel || ((data.groups.find(g => g.id === c.group) || {}).label) || "";
   const catOf = c => { const gl = groupLabel(c).split(" · ")[1]; return c.category || (gl === "원자재" ? "소재" : gl) || "기타"; };
+  const fieldOf = c => FIELD_REVIEW[c.corp]?.[0] || FIELD[c.corp] || "분야 미분류";
   const row = (c, name) => ((c.annual && c.annual.rows) || []).find(r => r[0] === name);
   const fmt = v => Number(v).toLocaleString("ko-KR");
   const pct = (a, b) => (a == null || b == null || !b ? null : (a / b - 1) * 100);
@@ -71,9 +103,12 @@
     const cat = catOf(c), out = {intro: "", perf: [], role: "", questions: QUESTIONS[cat] || QUESTIONS["부품"]};
     const city = clean(c.address).split(" ").slice(0, 2).join(" ");
     const year = /^\d{8}$/.test(c.founded || "") ? c.founded.slice(0, 4) + "년 설립" : "";
-    const field = FIELD[c.corp] && FIELD[c.corp] !== "분야 미분류" ? FIELD[c.corp] : "";
-    out.intro = `${c.name}은(는) ${c.specialty ? c.specialty + " 분야의 " : field ? field + " 분야의 " : ""}${cat} 기업입니다.` + [year, city && `본사 ${city}`].filter(Boolean).map(s => " " + s).join(",") + (year || city ? "." : "");
-    out.role = ROLE[c.specialty] || CATEGORY_ROLE[cat] || "";
+    const reviewed = FIELD_REVIEW[c.corp];
+    const field = fieldOf(c);
+    out.intro = `${c.name}은(는) ${c.specialty ? c.specialty + " 분야의 " : field !== "분야 미분류" ? field + " 분야의 " : ""}${cat} 기업입니다.` + [year, city && `본사 ${city}`].filter(Boolean).map(s => " " + s).join(",") + (year || city ? "." : "");
+    if (reviewed) out.intro = `${c.name}의 기업 해설 분야는 ${field}입니다.`;
+    out.role = reviewed?.[1] || ROLE[c.specialty] || CATEGORY_ROLE[cat] || "";
+    if (reviewed) out.fieldSource = reviewed[2];
     const s = row(c, "매출액"), o = row(c, "영업이익"), debt = row(c, "부채총계"), eq = row(c, "자본총계");
     const ys = (c.annual && c.annual.years) || [];
     if (s && ys.length) {
@@ -104,9 +139,10 @@
     node.className = "profile-book-section profile-explain";
     node.innerHTML = `<h3>기업 해설</h3><p class="pe-intro">${esc(e.intro)}</p>`
       + (e.role ? `<h4>공정 속 역할</h4><p>${esc(e.role)}</p>` : "")
+      + (e.fieldSource ? `<p class="pe-note"><a href="${esc(e.fieldSource)}" target="_blank" rel="noopener">분야 확인 자료 (새 탭)</a></p>` : "")
       + `<h4>숫자로 본 최근 3년</h4><ul>${e.perf.map(s => `<li>${esc(s)}</li>`).join("")}</ul>`
       + `<h4>더 확인할 질문</h4><ol>${e.questions.map(s => `<li>${esc(s)}</li>`).join("")}</ol>`
-      + `<p class="pe-note">공시 재무(개별·별도)와 업종 분류만으로 만든 해설입니다. 사업 내용은 DART 원문에서 확인하세요.</p>`;
+      + `<p class="pe-note">공시 재무(개별·별도), 업종과 공개 사업 자료를 바탕으로 만든 해설입니다. 사업 내용은 DART 원문에서 확인하세요.</p>`;
     return node;
   }
 
@@ -131,9 +167,9 @@
     const q = [c.name, c.ticker, c.legal, c.english, catOf(c), c.specialty, f].filter(Boolean).join(" ").toLowerCase();
     const art = `<svg class="art" viewBox="0 0 200 130" aria-hidden="true" focusable="false">${(MOTIFS[k] || MOTIFS["기타"])(rnd(sd))}</svg>`;
     return `<div class="spine-slot"><a class="pe-book pe-spine" href="#profiles?corp=${esc(c.corp)}" data-q="${esc(q)}" style="${style}" title="${esc(c.name)} · ${esc(f)}">`
-      + `<span class="pe-top"><span class="code">${esc(c.ticker || "비상장")}</span><span aria-hidden="true">✦</span></span>`
-      + `<span class="pe-labels"><span class="t${c.name.length > 7 ? " spine-title-long" : ""}">${esc(c.name)}</span><span class="i">${esc(c.specialty || f)}</span></span>`
-      + art + `<span class="pe-bottom"><span class="d"></span><span class="visually-hidden">프로필 해설</span></span></a></div>`;
+      + `<span class="pe-top volume-top"><span class="code">${esc(c.ticker || "비상장")}</span><span aria-hidden="true">✦</span></span>`
+      + `<span class="pe-labels spine-labels"><span class="t${c.name.length > 7 ? " spine-title-long" : ""}">${esc(c.name)}</span><span class="i">${esc(c.specialty || f)}</span></span>`
+      + art + `<span class="pe-bottom volume-bottom"><span class="d"></span><span class="visually-hidden">프로필 해설</span></span></a></div>`;
   }
   function catalog(host) {
     if (!host) return;
@@ -149,7 +185,7 @@
       if (!rows.length) return;
       const [bg, ink] = COLORS[k];
       const fields = {};
-      rows.forEach(c => { const f = FIELD[c.corp] || "분야 미분류"; (fields[f] = fields[f] || []).push(c); });
+      rows.forEach(c => { const f = fieldOf(c); (fields[f] = fields[f] || []).push(c); });
       const order = (FIELD_ORDER[k] || []).concat(Object.keys(fields).filter(f => !(FIELD_ORDER[k] || []).includes(f)));
       h += `<section class="pe-shelf" id="pe-shelf-${k}"><div class="library-section-title"><h2 tabindex="-1">${esc(label)}</h2><span>${rows.length}권</span></div>`
         + `<nav class="pe-fields" aria-label="${esc(label)} 분야">${order.filter(f => fields[f]).map(f => `<a href="#pe-f-${k}-${encodeURIComponent(f)}" data-pe-field="pe-f-${k}-${esc(f)}">${esc(f)} <span>${fields[f].length}</span></a>`).join("")}</nav>`;
@@ -173,20 +209,20 @@
       t.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
     }));
     // 위 책장 검색어로 프로필 책등도 함께 거른다
-    const q = document.getElementById("q");
-    if (q) {
-      const run = () => {
-        const v = q.value.trim().toLowerCase();
-        let shown = 0;
-        host.querySelectorAll(".pe-spine").forEach(el => { const ok = !v || el.dataset.q.includes(v); el.hidden = !ok; el.parentElement.hidden = !ok; if (ok) shown++; });
-        host.querySelectorAll(".pe-field").forEach(s => { s.hidden = !s.querySelector(".pe-spine:not([hidden])"); });
-        host.querySelectorAll(".pe-shelf").forEach(s => { s.hidden = !s.querySelector(".pe-spine:not([hidden])"); });
-        const c = host.querySelector(".pe-count");
-        if (c) c.textContent = v ? `${shown}/${total}권` : `${total}권`;
-      };
-      q.addEventListener("input", run);
-      run();
-    }
+    const books = host.querySelectorAll(".pe-spine");
+    const fields = host.querySelectorAll(".pe-field, .pe-shelf");
+    const countLabel = host.querySelector(".pe-count");
+    return function filter(query) {
+      const term = query.trim().toLowerCase();
+      let shown = 0;
+      books.forEach(book => {
+        book.hidden = !!term && !book.dataset.q.includes(term);
+        book.parentElement.hidden = book.hidden;
+        if (!book.hidden) shown++;
+      });
+      fields.forEach(field => { field.hidden = !field.querySelector(".pe-spine:not([hidden])"); });
+      countLabel.textContent = term ? `${shown}/${total}권` : `${total}권`;
+    };
   }
 
   globalThis.SiliconCompanyExplain = {explain, section, catalog, count: () => companies.filter(c => c.book == null).length};

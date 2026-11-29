@@ -199,9 +199,9 @@
 }
 .shelf-list-title,
 .library-home .is-list .spine .t,
-.library-home .is-list .spine .art,
-.library-home .is-list .spine::before,
-.library-home .is-list .spine::after {
+.library-home .is-list :is(.spine, .pe-book) .art,
+.library-home .is-list :is(.spine, .pe-book)::before,
+.library-home .is-list :is(.spine, .pe-book)::after {
   display: none;
 }
 .library-home .is-list .row {
@@ -224,7 +224,7 @@
   border: 0;
   box-shadow: none;
 }
-.library-home .is-list .spine {
+.library-home .is-list :is(.spine, .pe-book) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
   justify-content: stretch;
@@ -241,8 +241,8 @@
   color: var(--fg);
   text-align: start;
 }
-.library-home .is-list .spine:hover,
-.library-home .is-list .spine:focus-visible {
+.library-home .is-list :is(.spine, .pe-book):hover,
+.library-home .is-list :is(.spine, .pe-book):focus-visible {
   transform: none;
   border-color: var(--accent);
 }
@@ -260,7 +260,7 @@
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
-.library-home .is-list .spine .i {
+.library-home .is-list :is(.spine, .pe-book) .i {
   writing-mode: horizontal-tb;
   white-space: normal;
   overflow-wrap: anywhere;
@@ -272,20 +272,31 @@
   margin: 0;
   color: var(--muted);
 }
-.library-home .is-list .spine .code,
-.library-home .is-list .spine .star {
+.library-home .is-list :is(.spine, .pe-book) .code,
+.library-home .is-list :is(.spine, .pe-book) .star {
   font-size: 11px;
 }
-.library-home .is-list .spine .d {
+.library-home .is-list :is(.spine, .pe-book) .d {
   margin: 0;
   border-color: var(--accent);
 }
-.library-home .is-list .spine .d.A {
+.library-home .is-list :is(.spine, .pe-book) .d.A {
   background: var(--accent);
 }
-.library-home .is-list .spine .d.B {
+.library-home .is-list :is(.spine, .pe-book) .d.B {
   background: linear-gradient(90deg, var(--accent) 50%, transparent 50%);
 }
+
+.library-home .is-list .pe-book .t {
+  writing-mode: horizontal-tb;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.35;
+  white-space: normal;
+  text-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.library-home .is-list .pe-book .code { margin: 0; }
 
 .shelf-textbooks {
   margin-top: 32px;

@@ -240,6 +240,20 @@ function ok(name, condition) {
     await page.locator(".spine").first().waitFor();
     const listMode = page.getByRole("button", { name: "목록 보기", exact: true });
     await listMode.click();
+    const profileBooks = page.locator("#profile-explain-shelf .pe-book");
+    ok(
+      "the list view includes profile books with horizontal titles",
+      (await profileBooks.count()) > 150 &&
+        (await profileBooks.first().locator(".t").evaluate((node) =>
+          getComputedStyle(node).writingMode === "horizontal-tb")),
+    );
+    await page.locator("#q").fill("zz-no-profile-expected");
+    ok("profile books follow catalog search", (await profileBooks.filter({ visible: true }).count()) === 0);
+    await page.locator("#shelf-reset").click();
+    ok(
+      "catalog reset restores profile books in list view",
+      (await profileBooks.filter({ visible: true }).count()) === (await profileBooks.count()),
+    );
     await page.locator("#q").fill("TSE");
     const bookRow = page.getByRole("button", {
       name: "TSE, Board/소켓 등, 자료 확인",
