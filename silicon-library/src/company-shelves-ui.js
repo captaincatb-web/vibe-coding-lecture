@@ -6,7 +6,13 @@
   const groups = new Map(data.groups.map(group => [group.id, group]));
   const companies = data.groups.flatMap(group => group.companies.map(company => ({...company, group: group.id})));
   const byCorp = new Map(companies.map(company => [company.corp, company]));
+  const compare = window.SiliconCompanyCompare;
+  const selectionKey = "siliconLibrary:companyComparison:v1";
+  let selected = [];
+  try { selected = compare.selection(JSON.parse(sessionStorage.getItem(selectionKey)), byCorp); } catch {}
   const number = new Intl.NumberFormat("ko-KR");
+  const decimal = new Intl.NumberFormat("ko-KR", {maximumFractionDigits: 1});
+  const formatPeriod = period => period.replace("-", ".");
   const formatDate = value => value ? value.replace(/^(\d{4})(\d{2})(\d{2}).*$/, "$1.$2.$3") : "";
   const sangsaeng = "https://captaincatb-web.github.io/Sangsaengnews/";
   const dart = "https://dart.fss.or.kr/";
@@ -59,6 +65,40 @@
     for (const [name, value] of Object.entries(params)) if (value) query.set(name, value);
     return query.size ? "#profiles?" + query : "#profiles";
   }
+  function choose(corp, adding) {
+    if (adding && selected.length < compare.limit && !selected.includes(corp)) selected.push(corp);
+    if (!adding) selected = selected.filter(id => id !== corp);
+    try { sessionStorage.setItem(selectionKey, JSON.stringify(selected)); } catch {}
+  }
+  function comparisonPanel(onRemove) {
+    const box = element("div", null, "profile-comparison-panel");
+    const status = element("p");
+    status.setAttribute("role", "status");
+    const chips = element("div", null, "profile-comparison-chips");
+    const actions = element("div", null, "profile-comparison-actions");
+    box.append(status, chips, actions);
+    function update({group, q, picking, detail = false}) {
+      box.hidden = !picking && selected.length === 0;
+      status.textContent = selected.length === compare.limit ? "3곳 선택 · 최대 선택 수" :
+        selected.length ? selected.length + "곳 선택 · 최대 3곳" : "비교할 기업을 2~3곳 선택하세요.";
+      chips.replaceChildren(...selected.map(corp => {
+        const company = byCorp.get(corp);
+        const button = element("button", company.name + " ×");
+        button.type = "button";
+        button.setAttribute("aria-label", company.name + " 비교 선택 해제");
+        button.addEventListener("click", () => {
+          choose(corp, false);
+          onRemove();
+        });
+        return button;
+      }));
+      const links = [];
+      if (selected.length >= 2) links.push(link("재무 비교하기", path({compare: selected.join(","), group, q}), "profile-compare-launch"));
+      if (detail && selected.length > 0) links.push(link("비교할 기업 더 고르기", path({group, q, pick: "1"})));
+      actions.replaceChildren(...links);
+    }
+    return {box, update};
+  }
 
   function shelfCard(group) {
     const card = link("", path({group: group.id}), "profile-group-card");
@@ -84,7 +124,7 @@
     host.replaceChildren(section);
   }
 
-  function index(host, currentGroup, query, missing) {
+  function index(host, currentGroup, query, missing, pickMode) {
     const header = element("header", null, "profile-catalog-head");
     const heading = element("h2", currentGroup ? groups.get(currentGroup).label + " 기업 서가" : "기업 서가");
     header.append(heading);
@@ -117,6 +157,20 @@
       search.focus();
     });
     controls.append(label, clear);
+    let picking = pickMode;
+    const pick = element("button", "비교 선택", "btn profile-pick-toggle");
+    pick.type = "button";
+    pick.addEventListener("click", () => {
+      picking = !picking;
+      writeRoute();
+      updateLinks();
+      updateSelection();
+    });
+    controls.append(pick);
+    const panel = comparisonPanel(() => {
+      updateSelection();
+      pick.focus();
+    });
     const status = element("p", null, "profile-result-status");
     status.setAttribute("role", "status");
     const list = element("ul", null, "profile-index-list");
@@ -128,15 +182,37 @@
     source.append("수록 자료 ", link("소부장 분석 기업 프로필", sangsaeng + "companies.html"),
       " · " + data.source.date.replace(/-/g, ".") + " 게시본 · ",
       link("재무와 공시 읽는 법", "#textbook?book=FIN"));
-    host.append(header, tabs, controls, status, allGroups, list, more, source);
+    host.append(header, tabs, controls, panel.box, status, allGroups, list, more, source);
     let found = [];
     let shown = 0;
 
+    function writeRoute() {
+      history.replaceState(null, "", path({group: currentGroup, q: search.value.trim(), pick: picking ? "1" : ""}));
+    }
+    function updateSelection() {
+      pick.setAttribute("aria-pressed", String(picking));
+      for (const control of list.querySelectorAll(".profile-card-pick")) {
+        const input = control.querySelector("input");
+        control.hidden = !picking;
+        input.checked = selected.includes(input.value);
+        input.disabled = selected.length >= compare.limit && !input.checked;
+      }
+      panel.update({group: currentGroup, q: search.value.trim(), picking});
+    }
+    function updateLinks() {
+      const q = search.value.trim();
+      const flags = {q, pick: picking ? "1" : ""};
+      for (const {anchor} of links) anchor.href = path({group: anchor.dataset.profileGroup, ...flags});
+      allGroups.href = path(flags);
+      for (const card of list.querySelectorAll(".profile-book-card")) {
+        card.href = path({corp: card.dataset.corp, group: currentGroup || "all", ...flags});
+      }
+    }
     function addPage(amount = pageSize) {
       const next = found.slice(shown, shown + amount);
       for (const company of next) {
         const li = element("li");
-        const card = link("", path({corp: company.corp, group: currentGroup || "all", q: search.value.trim()}), "profile-book-card");
+        const card = link("", path({corp: company.corp}), "profile-book-card");
         card.dataset.profileGroup = company.group;
         card.dataset.corp = company.corp;
         card.addEventListener("click", event => {
@@ -149,13 +225,25 @@
         const category = groups.get(company.group).label.includes(" · ") ? "" : company.category;
         const metadata = [company.specialty || category, company.ticker].filter(Boolean).join(" · ");
         if (metadata) card.append(element("span", metadata, "profile-book-meta"));
-        li.append(card);
+        const control = element("label", null, "profile-card-pick");
+        const checkbox = element("input");
+        checkbox.type = "checkbox";
+        checkbox.value = company.corp;
+        checkbox.setAttribute("aria-label", company.name + " 비교 선택");
+        checkbox.addEventListener("change", () => {
+          choose(company.corp, checkbox.checked);
+          updateSelection();
+        });
+        control.append(checkbox, "비교 선택");
+        li.append(card, control);
         list.append(li);
       }
       shown += next.length;
       more.hidden = shown >= found.length;
       if (!more.hidden) more.textContent = "기업 " + Math.min(pageSize, found.length - shown) + "곳 더 보기";
       if (found.length) status.textContent = "총 " + number.format(found.length) + "곳 중 " + number.format(shown) + "곳 표시";
+      updateLinks();
+      updateSelection();
     }
     function apply(writeUrl, amount = pageSize) {
       const q = search.value.trim();
@@ -168,13 +256,11 @@
       found = matches.filter(({company}) => !currentGroup || company.group === currentGroup).map(({company}) => company);
       for (const {anchor, total} of links) {
         const key = anchor.dataset.profileGroup;
-        anchor.href = path({group: key, q});
         total.textContent = number.format(key ? totals.get(key) || 0 : matches.length) + "곳";
       }
       clear.hidden = !search.value;
       allGroups.hidden = !currentGroup || found.length > 0 || matches.length === 0;
-      allGroups.href = path({q});
-      if (writeUrl) history.replaceState(null, "", path({group: currentGroup, q}));
+      if (writeUrl) writeRoute();
       if (!found.length) status.textContent = "조건에 맞는 기업이 없습니다.";
       list.replaceChildren();
       shown = 0;
@@ -230,13 +316,14 @@
       block.append(element("p", "수록된 연간 재무 수치가 없습니다."));
       return block;
     }
-    const {years, rows, audited} = company.annual;
+    const {years, periods, rows, audited} = company.annual;
     const container = element("div", null, "profile-table-scroll");
     const table = element("table");
     table.append(element("caption", "개별·별도 재무 · 억 원 · " + (audited ? "감사보고서" : "사업보고서")));
     const thead = element("thead");
     const head = element("tr");
-    for (const text of ["항목", ...years.map(year => year + "년")]) {
+    const headings = years.map((year, index) => periods?.[index] ? formatPeriod(periods[index]) : year + " 사업연도");
+    for (const text of ["항목", ...headings]) {
       const cell = element("th", text);
       cell.scope = "col";
       head.append(cell);
@@ -286,19 +373,124 @@
     return block;
   }
 
-  function detail(host, company, returnGroup, query) {
+  function disclosureLink(company) {
+    const url = new URL("dsab001/main.do", dart);
+    url.search = new URLSearchParams({autoSearch: "Y", textCrpCik: company.corp});
+    return url.href;
+  }
+
+  function renderComparison(host, codes, group, q, requested) {
+    const header = element("header", null, "profile-catalog-head");
+    const nav = element("nav", null, "profile-crumbs");
+    nav.setAttribute("aria-label", "기업 서가 위치");
+    nav.append(link("기업 목록으로", path({group, q, pick: "1"})));
+    header.append(nav, element("h2", "기업 재무 비교"));
+    host.append(header);
+    if (codes.length < 2) {
+      host.append(element("p", "기업 목록에서 비교할 기업을 2~3곳 선택하세요."));
+      return;
+    }
+    const companiesToCompare = codes.map(corp => byCorp.get(corp));
+    const initial = compare.summary(companiesToCompare, requested);
+    const label = element("label", "결산 시점", "profile-compare-period");
+    const dropdown = element("select");
+    for (const [period, count] of initial.available) {
+      dropdown.add(new Option(formatPeriod(period) + " · " + count + "곳", period, false, period === initial.period));
+    }
+    label.append(dropdown);
+    if (initial.available.length) host.append(label);
+    const results = element("div", null, "profile-compare-results");
+    host.append(results);
+
+    function render(model) {
+      results.replaceChildren();
+      if (!model.period) {
+        results.append(element("p", "선택 기업의 결산 시점을 확인할 수 있는 재무 수치가 없습니다.", "profile-notice"));
+      } else {
+        const {columns, coverage, period} = model;
+        if (coverage < columns.length) results.append(element("p",
+          formatPeriod(period) + " 결산 자료는 선택한 " + columns.length + "곳 중 " + coverage + "곳에서 확인됩니다.", "profile-notice"));
+        const table = element("table");
+        table.append(element("caption", formatPeriod(period) + " 결산 · 개별·별도 재무 · 억 원"));
+        const thead = element("thead");
+        const head = element("tr");
+        const metric = element("th", "항목");
+        metric.scope = "col";
+        head.append(metric);
+        for (const {company} of columns) {
+          const th = element("th");
+          th.scope = "col";
+          th.append(link(company.name, path({corp: company.corp})));
+          head.append(th);
+        }
+        thead.append(head);
+        const tbody = element("tbody");
+        for (const label of compare.metrics) {
+          if (!columns.some(column => Number.isFinite(column.values.get(label)))) continue;
+          const row = element("tr");
+          const th = element("th", label);
+          th.scope = "row";
+          row.append(th);
+          for (const column of columns) {
+            const value = column.values.get(label);
+            const display = Number.isFinite(value) ? label === "영업이익률" ? decimal.format(value) + "%" : number.format(value) : "—";
+            row.append(element("td", display));
+          }
+          tbody.append(row);
+        }
+        table.append(thead, tbody);
+        results.append(table, element("p", "— 수치 미확인 · 영업이익률은 표의 매출액과 영업이익으로 계산", "profile-source"));
+      }
+      const sources = section("자료 출처");
+      const list = element("ul", null, "profile-compare-sources");
+      for (const {company, source, receipt, reason} of model.columns) {
+        const item = element("li");
+        item.append(element("strong", company.name), element("span", reason || source));
+        item.append(link(receipt ? source + " 원문" : "DART 공시 목록",
+          receipt ? dart + "dsaf001/main.do?rcpNo=" + receipt : disclosureLink(company)));
+        item.append(link("소부장 분석 프로필", sangsaeng + "profile.html#" + company.corp));
+        list.append(item);
+      }
+      sources.append(list, element("p", "소부장 분석 프로필 " + data.source.date.replace(/-/g, ".") + " 게시본", "profile-source"));
+      results.append(sources);
+    }
+    render(initial);
+    dropdown.addEventListener("change", () => {
+      history.replaceState(null, "", path({compare: codes.join(","), group, q, period: dropdown.value}));
+      render(compare.summary(companiesToCompare, dropdown.value));
+    });
+  }
+
+  function detail(host, company, returnGroup, query, picking) {
     const crumbs = element("nav", null, "profile-crumbs");
     crumbs.setAttribute("aria-label", "기업 서가 위치");
-    crumbs.append(link("기업 목록으로", path({group: returnGroup, q: query})));
+    crumbs.append(link("기업 목록으로", path({group: returnGroup, q: query, pick: picking ? "1" : ""})));
     const book = element("article", null, "profile-reader");
     book.dataset.profileGroup = company.group;
     const head = element("header", null, "profile-reader-head");
     head.append(element("span", groups.get(company.group).label, "profile-book-group"), element("h2", company.name));
     const actions = element("div", null, "profile-book-actions");
-    const disclosure = new URL("dsab001/main.do", dart);
-    disclosure.search = new URLSearchParams({autoSearch: "Y", textCrpCik: company.corp});
-    actions.append(link("소부장 분석 상세 프로필", sangsaeng + "profile.html#" + company.corp), link("DART 기업 공시", disclosure.href));
-    head.append(actions);
+    const toggle = element("button", "비교에 추가", "btn profile-reader-pick");
+    toggle.type = "button";
+    const panel = comparisonPanel(() => {
+      updateSelection();
+      toggle.focus();
+    });
+    function updateSelection() {
+      const active = selected.includes(company.corp);
+      toggle.setAttribute("aria-pressed", String(active));
+      toggle.textContent = active ? "비교에서 빼기" : "비교에 추가";
+      toggle.disabled = !active && selected.length >= compare.limit;
+      panel.update({group: returnGroup, q: query, detail: true});
+    }
+    toggle.addEventListener("click", () => {
+      choose(company.corp, !selected.includes(company.corp));
+      updateSelection();
+    });
+    actions.append(link("소부장 분석 상세 프로필", sangsaeng + "profile.html#" + company.corp),
+      link("DART 기업 공시", disclosureLink(company)), toggle);
+    head.append(actions, panel.box);
+    updateSelection();
     const summary = element("div", null, "profile-reader-grid");
     summary.append(facts(company), annual(company));
     book.append(head, summary);
@@ -317,10 +509,14 @@
     const query = (params.get("q") || "").slice(0, 120);
     const corp = params.get("corp");
     const company = byCorp.get(corp);
+    const picking = params.get("pick") === "1";
     host.replaceChildren();
     let restored;
-    if (company) detail(host, company, requestedGroup === "all" ? "" : group || company.group, query);
-    else restored = index(host, group, query, Boolean(corp));
+    if (params.has("compare")) {
+      const codes = compare.selection(params.get("compare").split(","), byCorp);
+      renderComparison(host, codes, group, query, params.get("period"));
+    } else if (company) detail(host, company, requestedGroup === "all" ? "" : group || company.group, query, picking);
+    else restored = index(host, group, query, Boolean(corp), picking);
     if (restored) {
       restored.focus({preventScroll: true});
       restored.scrollIntoView({block: "center"});

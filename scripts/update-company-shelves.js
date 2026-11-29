@@ -13,6 +13,36 @@ const normalizeCompany = name => String(name || "").normalize("NFKC").toLowerCas
   .replace(/[^\p{L}\p{N}]/gu, "");
 const allowedGroups = /^g[1-6]$/;
 const metrics = ["매출액", "영업이익", "당기순이익", "총자산", "부채총계", "자본총계"];
+const receipt = value => /^\d{14}$/.test(value || "");
+
+function reportingPeriods(profile, years, audited) {
+  if (audited) {
+    // The filing title takes precedence over the current closing-month field.
+    // A company can change its closing month, or the register can be out of date.
+    return years.map(year => {
+      const auditor = (profile.audit || []).find(item => item.period === year + "년" && receipt(item.rcept_no));
+      const filing = (profile.filings || []).find(item => item.rcept_no === auditor?.rcept_no);
+      const title = filing?.title?.replace(/^\[[^\]]+\]\s*/, "");
+      const match = /^감사보고서\s*\((\d{4})\.(0[1-9]|1[0-2])\)$/.exec(title || "");
+      return match ? {period: match[1] + "-" + match[2], receipt: auditor.rcept_no} : {};
+    });
+  }
+  const month = Number(profile.acc_mt);
+  if (!Number.isInteger(month) || month < 1 || month > 12) return;
+  const lastYear = profile.financials.years.at(-1);
+  const reportYear = Number(profile.report_year);
+  if (month !== 12 && lastYear !== reportYear && lastYear !== reportYear + 1) return;
+  // Business-report years start in the first calendar year. The dashboard
+  // fallback stores end years, identified by report_year.
+  const offset = Number(month !== 12 && lastYear === reportYear);
+  return years.map(year => {
+    const period = (year + offset) + "-" + String(month).padStart(2, "0");
+    const name = "사업보고서 (" + period.replace("-", ".") + ")";
+    const direct = (profile.filings || []).find(item =>
+      item.title?.replace(/^\[[^\]]+\]\s*/, "") === name && receipt(item.rcept_no));
+    return {period, receipt: direct?.rcept_no};
+  });
+}
 function download(file, version) {
   const url = new URL("data/" + file, site);
   url.searchParams.set("v", version || Date.now());
@@ -76,11 +106,21 @@ function records() {
           const value = annual.rows[label]?.[index];
           return Number.isFinite(value) ? value : null;
         })]).filter(([, cells]) => cells.some(value => value !== null));
-        if (rows.length) company.annual = {years: years.map(item => item.year), rows, audited: profile.fin_source === "audit"};
+        if (rows.length) {
+          const yearLabels = years.map(item => item.year);
+          const audited = profile.fin_source === "audit";
+          company.annual = {years: yearLabels, rows, audited};
+          const periods = reportingPeriods(profile, yearLabels, audited);
+          if (periods?.some(item => item.period)) {
+            company.annual.periods = periods.map(item => item.period || null);
+            const reports = periods.map(item => item.receipt || null);
+            if (reports.some(Boolean)) company.annual.reports = reports;
+          }
+        }
       }
       const filings = [];
       const titles = new Set();
-      const sorted = (profile.filings || []).filter(item => /^\d{14}$/.test(item.rcept_no || "") && item.title?.trim())
+      const sorted = (profile.filings || []).filter(item => receipt(item.rcept_no) && item.title?.trim())
         .map(item => ({...item, date: /^\d{8}$/.test(item.date || "") ? item.date : item.rcept_no.slice(0, 8)}))
         .sort((a, b) => b.date.localeCompare(a.date) || b.rcept_no.localeCompare(a.rcept_no));
       for (const item of sorted) {

@@ -76,6 +76,36 @@ const url = process.env.SL_TEST_URL || "http://127.0.0.1:8767/silicon-library/";
       assert.match(await page.locator(".profile-reader").innerText(), /수록된 연간 재무 수치가 없습니다/);
       await page.goto(url + "#profiles?corp=00000000");
       assert.match(await page.locator(".profile-notice").innerText(), /찾지 못했습니다/);
+
+      await page.goto(url + "#profiles");
+      await page.getByRole("button",{name:"비교 선택",exact:true}).click();
+      await search.fill("042700");
+      await page.getByRole("checkbox",{name:"한미반도체 비교 선택"}).check();
+      await search.fill("240810");
+      await page.getByRole("checkbox",{name:"원익IPS 비교 선택"}).check();
+      await search.fill("140860");
+      await page.getByRole("checkbox",{name:"파크시스템스 비교 선택"}).check();
+      await page.reload();
+      await search.fill("011930");
+      assert.equal(await page.getByRole("checkbox",{name:"신성이엔지 비교 선택"}).isDisabled(), true);
+      await page.getByRole("link",{name:"재무 비교하기"}).click();
+      const compareTable = page.locator(".profile-compare-results table");
+      await compareTable.waitFor();
+      assert.match(await compareTable.locator("caption").innerText(), /2025\.12 결산/);
+      for (const name of ["한미반도체","원익IPS","파크시스템스"]) {
+        assert.equal(await compareTable.getByRole("link",{name}).isVisible(), true);
+      }
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+      const compareAxe = await new AxeBuilder({page}).include("#profile-shelves-root").analyze();
+      assert.deepEqual(compareAxe.violations.map(item => item.id), []);
+      await page.goto(url + "#profiles?compare=00218052%2C01135941");
+      await page.getByLabel("결산 시점").selectOption("2026-03");
+      await page.reload();
+      await compareTable.waitFor();
+      assert.match(await compareTable.locator("caption").innerText(), /2026\.03 결산/);
+      assert.match(await page.locator(".profile-compare-results .profile-notice").innerText(), /2곳 중 1곳/);
+      assert.equal(await compareTable.getByRole("row",{name:/^매출액/}).locator("td").last().innerText(), "—");
+      assert.equal(await page.getByRole("link",{name:"감사보고서 원문"}).count(), 1);
       assert.deepEqual(errors, []);
       console.log(width + "px 기업 서가·검색·재무·출처·접근성 검사 통과");
       await context.close();

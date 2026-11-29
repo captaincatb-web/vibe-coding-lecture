@@ -2,6 +2,7 @@
 const {test} = require("node:test");
 const assert = require("node:assert/strict");
 const {loadData} = require("../scripts/load-silicon-library");
+const compare = require("../silicon-library/src/company-compare-core");
 require("../silicon-library/src/company-shelves-data");
 
 const snapshot = globalThis.SiliconCompanyShelvesData;
@@ -33,14 +34,46 @@ test("the six profile groups match the published roster without duplicate corpor
     }
     assert.deepEqual(filings.map(item => item[2]), filings.map(item => item[2]).sort().reverse());
     if (company.annual) {
-      const {years, rows} = company.annual;
+      const {years, rows, periods, reports} = company.annual;
       assert.ok(years.length && years.every(Number.isInteger));
       assert.ok(rows.length && rows.every(([, cells]) =>
         cells.length === years.length && cells.every(value => value === null || Number.isFinite(value))));
       assert.ok(years.every((_, index) => rows.some(([, cells]) => cells[index] !== null)));
+      if (periods) {
+        const known = periods.filter(Boolean);
+        assert.equal(periods.length, years.length);
+        assert.equal(new Set(known).size, known.length);
+        assert.ok(periods.every(value => value === null || /^\d{4}-(0[1-9]|1[0-2])$/.test(value)));
+      }
+      if (reports) assert.ok(reports.length === periods.length && reports.every((value, index) => value === null ||
+        (/^\d{14}$/.test(value) && value.slice(0, 6) >= periods[index]?.replace("-", ""))));
     }
     if (company.book != null) assert.ok(B[company.book] && !B[company.book].ref);
   }
   const tse = companies.find(company => company.name === "티에스이");
   assert.equal(B[tse.book].n, "TSE");
+});
+
+test("comparison aligns exact closing periods, keeps missing values empty, and preserves zero", () => {
+  const items = snapshot.groups.flatMap(group => group.companies);
+  const catalog = new Map(items.map(company => [company.corp, company]));
+  const march = catalog.get("00218052");
+  const wonik = catalog.get("01135941");
+  const hanmi = catalog.get("00161383");
+  assert.ok(march.annual.periods.includes("2026-03"));
+  assert.ok(wonik.annual.periods.includes("2025-12"));
+  assert.equal(items.find(company => company.name === "버슘머트리얼즈한양기공").annual.periods.at(-1), "2025-12");
+  assert.deepEqual(compare.selection([march.corp, "garbage", march.corp, wonik.corp, hanmi.corp, "01957282"], catalog),
+    [march.corp, wonik.corp, hanmi.corp]);
+  const model = compare.summary([wonik, hanmi, march]);
+  assert.equal(model.period, "2025-12");
+  assert.equal(model.coverage, 2);
+  assert.equal(model.columns[2].values.size, 0);
+  const other = compare.summary([wonik, march], "2026-03");
+  assert.equal(other.columns[0].reason, "해당 결산 자료 없음");
+  assert.match(other.columns[1].receipt, /^\d{14}$/);
+  const partial = compare.summary([wonik, catalog.get("01957282")]);
+  assert.equal(partial.columns[1].reason, "연간 재무 미수록");
+  const entry = {annual: {periods: ["2025-12"], rows: [["매출액", [100]], ["영업이익", [0]]]}};
+  assert.equal(compare.summary([entry]).columns[0].values.get("영업이익률"), 0);
 });
