@@ -50,6 +50,7 @@ const url = process.env.SL_TEST_URL || "http://127.0.0.1:8767/silicon-library/";
       assert.equal(await page.locator(".profile-book-card").count(), expanded);
 
       await page.locator(".profile-index-tabs [data-profile-group=g1]").click();
+      await page.locator(".profile-index-tabs [data-profile-group=g1][aria-current=page]").waitFor();
       const search = page.getByRole("searchbox",{name:"기업 찾기"});
       await search.fill("042700");
       assert.equal(await page.locator(".profile-book-card").count(), 0);
