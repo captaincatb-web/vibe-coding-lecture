@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>실리콘 서재</title>
+<script src="src/navigation.js"></script>
+<link rel="stylesheet" href="src/navigation.css">
 <meta name="description" content="소부장 기업 프로필 1~6그룹과 반도체 공정·품목을 연결하는 실리콘 서재. 기업 공시, 교과서, 학습 랩과 단계별 학습 경로를 제공합니다.">
 <link rel="stylesheet" href="src/explorer.css?v=2">
 <link rel="stylesheet" href="src/lab.css">
-<link rel="stylesheet" href="src/shelf.css">
+<link rel="stylesheet" href="src/shelf.css?v=2">
 <link rel="stylesheet" href="src/reading.css">
 <script src="src/applied-reading.js"></script>
 <script src="src/reading-core.js"></script>
@@ -15,9 +17,9 @@
 <script src="src/company-core.js"></script>
 <link rel="stylesheet" href="src/company.css">
 <link rel="stylesheet" href="src/textbook.css">
-<link rel="stylesheet" href="src/bookcase.css?v=2">
+<link rel="stylesheet" href="src/bookcase.css?v=3">
 <link rel="stylesheet" href="src/weekly.css">
-<link rel="stylesheet" href="src/company-shelves.css?v=4">
+<link rel="stylesheet" href="src/company-shelves.css?v=5">
 <script src="src/weekly-data.js"></script>
 <script src="src/weekly-core.js"></script>
 <script src="src/textbook-advanced.js"></script>
@@ -37,22 +39,22 @@
 <style>
 /* 레이아웃: 홈은 품목별 선반에 회사 책등을 꽂은 책장. 책등을 누르면 표지(왼쪽)와 본문 쪽(오른쪽)이 펼쳐진 책 한 권이 열린다. */
 :root {
-  --bg: #eef1f2; --wall: #e3e8ea; --paper: #fdfdfb; --fg: #18232a; --muted: #5a6a73; --line: #d3dbdf;
-  --board: #6b5a4a; --board-edge: #4f4235; --accent: #0b5d72; --accent-soft: #d9ebf0;
+  --bg: #f5f2ea; --wall: #efeadf; --paper: #fffdf9; --fg: #1c2824; --muted: #46524c; --line: #e8e2d6;
+  --board: #6b5a4a; --board-edge: #4f4235; --accent: #185a52; --accent-soft: #e1eeea;
   --ok: #1d6b3a; --ok-bg: #dff1e5; --mid: #8a5a00; --mid-bg: #f7ead0; --low: #8c2f39; --low-bg: #f5dfe1;
   --g1: #1f5f6b; --g2: #7a2e33; --g3: #8a6a1f; --g4: #34507a; --g5: #55602b; --g6: #5e3a66; --g7: #8c4a26; --g8: #3f4a50; --g9: #2f5a3d;
   --spine-fg: #fbf8f1;
   --serif: "Noto Serif KR", Georgia, serif; --sans: "IBM Plex Sans KR", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0f1518; --wall: #141c20; --paper: #182127; --fg: #e3eaee; --muted: #93a3ac; --line: #28363e;
-  --board: #5a4a3c; --board-edge: #3a3028; --accent: #62c4dc; --accent-soft: #173039;
+  --bg: #0e1512; --wall: #1b2420; --paper: #151d1a; --fg: #e7efe9; --muted: #b8c5be; --line: #25312c;
+  --board: #5a4a3c; --board-edge: #3a3028; --accent: #8fd3c5; --accent-soft: #1b2d28;
   --ok: #7fd49b; --ok-bg: #173325; --mid: #e6bd62; --mid-bg: #382d12; --low: #ee8f99; --low-bg: #3b1a1f;
   --g1: #2a7584; --g2: #93424a; --g3: #9f7f2e; --g4: #456694; --g5: #6a7637; --g6: #74507d; --g7: #a35d35; --g8: #55626a; --g9: #3d7150;
   color-scheme: dark; } }
 :root[data-theme="dark"] {
-  --bg: #0f1518; --wall: #141c20; --paper: #182127; --fg: #e3eaee; --muted: #93a3ac; --line: #28363e;
-  --board: #5a4a3c; --board-edge: #3a3028; --accent: #62c4dc; --accent-soft: #173039;
+  --bg: #0e1512; --wall: #1b2420; --paper: #151d1a; --fg: #e7efe9; --muted: #b8c5be; --line: #25312c;
+  --board: #5a4a3c; --board-edge: #3a3028; --accent: #8fd3c5; --accent-soft: #1b2d28;
   --ok: #7fd49b; --ok-bg: #173325; --mid: #e6bd62; --mid-bg: #382d12; --low: #ee8f99; --low-bg: #3b1a1f;
   --g1: #2a7584; --g2: #93424a; --g3: #9f7f2e; --g4: #456694; --g5: #6a7637; --g6: #74507d; --g7: #a35d35; --g8: #55626a; --g9: #3d7150;
   color-scheme: dark; }
@@ -235,9 +237,6 @@ dl.facts dd { margin: 0; }
 .book.opening .cover .art { animation: fadeUp .6s .5s ease both; }
 .spine .star { font-size: 11px; line-height: 1; margin-bottom: 4px; }
 .btn.fav[aria-pressed="true"] { border-color: var(--mid); color: var(--mid); }
-.views { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin: 6px 0 0; }
-.views a { padding: 6px 14px; text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 600; background: var(--paper); }
-.views a[aria-current="page"] { background: var(--accent); color: var(--paper); }
 .flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 16px; counter-reset: st; }
 .stage { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 12px 12px 10px; min-width: 0; position: relative; }
 .stage.infra { margin-top: 10px; background: var(--wall); }
@@ -269,6 +268,37 @@ dl.facts dd { margin: 0; }
 </style>
 
 <a class="skip-link" href="#app" data-skip>본문으로 건너뛰기</a>
+<header class="library-header">
+  <div class="library-header-inner">
+    <a class="library-brand" href="#"><span aria-hidden="true">Si</span>실리콘 서재</a>
+    <div class="library-header-actions">
+      <a class="library-return" href="https://captaincatb-web.github.io/Sangsaengnews/"><span aria-hidden="true">←</span> 소부장 분석</a>
+      <button type="button" class="library-theme" data-theme-toggle aria-label="색상 모드 전환" aria-pressed="false"><span aria-hidden="true">☾</span></button>
+      <button type="button" class="library-menu" aria-controls="library-nav" aria-expanded="false"><span aria-hidden="true">☰</span> 메뉴</button>
+    </div>
+    <nav id="library-nav" class="library-nav" aria-label="주 메뉴">
+      <ul>
+        <li><a href="#">책장</a></li>
+        <li><a href="#profiles">기업 서가</a></li>
+        <li><a href="#textbooks">교과서</a></li>
+        <li><a href="#map">공정 지도</a></li>
+        <li><a href="#explore">통합 탐색</a></li>
+        <li>
+          <details>
+            <summary>학습 자료</summary>
+            <ul>
+              <li><a href="#tech">기술 백과</a></li>
+              <li><a href="#labs">학습 랩</a></li>
+              <li><a href="#learn">학습 경로·용어집</a></li>
+              <li><a href="#updates">주간 자료</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="https://captaincatb-web.github.io/sobujang-news/">뉴스레터</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 <main class="wrap" id="app" tabindex="-1"></main>
 
 <script>
@@ -1203,7 +1233,7 @@ dl.facts dd { margin: 0; }
   }
   function shelfHero() {
     var featured = ["덕산테코피아", "TSE", "와이씨"];
-    return '<section class="library-hero" aria-labelledby="library-invitation"><div class="library-hero-copy"><p class="library-eyebrow">A LIBRARY OF SILICON</p><h2 id="library-invitation">작은 칩 속의<br><em>커다란 세계를 읽다.</em></h2><p class="library-hero-lede">소재에서 장비까지, 한 권의 기업에서 하나의 공정으로.<br>궁금한 표지를 골라 반도체의 연결을 발견하세요.</p><div class="library-hero-actions"><a class="library-primary profile-hero-link" href="#profiles">기업 서가 둘러보기</a><button type="button" class="profile-legacy-link" data-shelf-jump="catalog">기업 해설 둘러보기</button><a href="#learn">처음이라면, 학습 경로 <span aria-hidden="true">→</span></a></div><p class="library-hero-count">' + (window.SiliconCompanyShelves ? '기업 프로필 ' + window.SiliconCompanyShelves.count + '곳' : '46권의 책') + ' <span>·</span> 31개 품목 <span>·</span> 13개 공정</p></div><div class="library-featured" aria-label="먼저 펼쳐볼 책">' + featured.map(function (name, index) {
+    return '<section class="library-hero" aria-labelledby="library-invitation"><div class="library-hero-copy"><h2 id="library-invitation">작은 칩 속의<br><em>커다란 세계를 읽다.</em></h2><p class="library-hero-lede">소재에서 장비까지, 한 권의 기업에서 하나의 공정으로.<br>궁금한 표지를 골라 반도체의 연결을 발견하세요.</p><div class="library-hero-actions"><a class="library-primary" href="#profiles">기업 서가 둘러보기</a><button type="button" class="library-secondary" data-shelf-jump="catalog">기업 해설 둘러보기</button><a href="#learn">처음이라면, 학습 경로 <span aria-hidden="true">→</span></a></div><p class="library-hero-count">' + (window.SiliconCompanyShelves ? '기업 프로필 ' + window.SiliconCompanyShelves.count + '곳' : '46권의 책') + ' <span>·</span> 31개 품목 <span>·</span> 13개 공정</p></div><div class="library-featured" aria-label="먼저 펼쳐볼 책">' + featured.map(function (name, index) {
       var i = idxOf(name), b = B[i];
       return '<a class="featured-volume featured-volume-' + index + '" href="#b' + i + '" style="' + volumeStyle(b) + '" aria-label="' + esc(b.n) + ' 책 열기"><span class="featured-series">SILICON LIBRARY</span><span class="featured-name">' + esc(b.n) + '</span><span class="featured-subject">' + esc(GX[b.g].head) + '</span>' + coverArt(b) + '<span class="featured-footer">' + esc(b.code) + '<span>' + esc(shelfOf[b.g].name) + '</span></span></a>';
     }).join("") + '<span class="featured-pedestal" aria-hidden="true"></span></div></section>';
@@ -1211,7 +1241,7 @@ dl.facts dd { margin: 0; }
   function shelfTextbooks() {
     var core = window.SiliconTextbookCore;
     if (!core) return "";
-    return '<section class="shelf-textbooks" aria-labelledby="shelf-textbooks-title"><div class="shelf-textbooks-heading"><h2 id="shelf-textbooks-title">반도체 교과서</h2><a href="#textbooks">교과서 ' + core.stats.books + '권 모두 보기 <span aria-hidden="true">→</span></a></div><ul>' +
+    return '<section class="shelf-textbooks" aria-labelledby="shelf-textbooks-title"><div class="shelf-textbooks-heading"><h2 id="shelf-textbooks-title">추천 교과서</h2><a href="#textbooks">교과서 ' + core.stats.books + '권 모두 보기 <span aria-hidden="true">→</span></a></div><ul>' +
       ["PRC", "MET", "FIN"].map(function (id) { return core.get(id); }).filter(Boolean).map(function (book) {
         return '<li><a href="#textbook?book=' + esc(book.id) + '"><strong>' + esc(book.title) + '</strong><span>' + esc(book.subtitle) + '</span></a></li>';
       }).join("") + '</ul></section>';
@@ -1219,9 +1249,9 @@ dl.facts dd { margin: 0; }
   function renderShelf() {
     var cnt = { A: 0, B: 0, C: 0 };
     B.forEach(function (b) { if (!b.ref) cnt[b.conf]++; });
-    var h = '<div class="library-home"><header class="library-masthead"><div>' + head("") + '</div>' + viewTabs("shelf") + '</header>' + shelfHero() +
+    var h = '<div class="library-home"><header class="library-masthead"><div>' + head("실리콘 서재", '<p class="sub-t">반도체 기업과 공정을 읽는 서재</p>') + '</div></header>' + shelfHero() +
       '<div id="profile-shelves-home"></div>' + shelfTextbooks() +
-      '<section class="library-catalog-heading" id="library-catalog" aria-labelledby="library-catalog-title"><div><p class="library-eyebrow">THE COLLECTION</p><h2 id="library-catalog-title" tabindex="-1">기업 해설 책장</h2><p>기업별 주요 품목과 반도체 공정에서의 역할을 살펴보세요.</p></div><div class="library-shelf-links" aria-label="서가 바로가기"><button type="button" data-shelf-jump="mat">소재 <span>29</span></button><button type="button" data-shelf-jump="part">부품 <span>11</span></button><button type="button" data-shelf-jump="eq">장비 <span>6</span></button></div></section>' +
+      '<section class="library-catalog-heading" id="library-catalog" aria-labelledby="library-catalog-title"><div><h2 id="library-catalog-title" tabindex="-1">기업 해설 책장</h2><p>기업별 주요 품목과 반도체 공정에서의 역할을 살펴보세요.</p></div><div class="library-shelf-links" aria-label="서가 바로가기"><button type="button" data-shelf-jump="mat">소재 <span>29</span></button><button type="button" data-shelf-jump="part">부품 <span>11</span></button><button type="button" data-shelf-jump="eq">장비 <span>6</span></button></div></section>' +
       '<div class="tools"><input id="q" type="search" maxlength="160" placeholder="회사·품목·기술·공정 찾기" aria-label="책 찾기"><select id="fc" aria-label="신뢰도"><option value="">신뢰도 전체</option><option value="A">자료 확인</option><option value="B">부분 확인</option><option value="C">미검증</option><option value="F">★ 즐겨찾기만</option></select><button type="button" id="shelf-reset" aria-label="책장 검색과 필터 초기화">초기화</button><div class="shelf-layout" role="group" aria-label="책장 보기 방식"><button type="button" data-shelf-layout="spines" aria-pressed="false" aria-controls="shelf-books">책등 보기</button><button type="button" data-shelf-layout="list" aria-pressed="false" aria-controls="shelf-books">목록 보기</button></div></div>' +
       '<div id="hits" class="hits" role="status" hidden></div><div id="shelf-books" class="case">';
     var shelfStat = {};
@@ -1316,10 +1346,6 @@ dl.facts dd { margin: 0; }
     try { var st = sessionStorage.getItem("shelfY"); if (st) window.scrollTo(0, +st); } catch (e) {}
   }
 
-  function themeIsDark() { return document.documentElement.getAttribute("data-theme") === "dark" || (!document.documentElement.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches); }
-  function viewTabs(cur) {
-    return '<nav class="views" aria-label="보기 전환"><a href="#"' + (cur === "shelf" ? ' aria-current="page"' : "") + '>책장</a><a href="#profiles"' + (cur === "profiles" ? ' aria-current="page"' : "") + '>기업 서가</a><a href="#map"' + (cur === "map" ? ' aria-current="page"' : "") + '>공정 지도</a><a href="#tech"' + (cur === "tech" ? ' aria-current="page"' : "") + '>기술 백과</a><a href="#textbooks"' + (cur === "textbooks" ? ' aria-current="page"' : "") + '>교과서</a><a href="#updates"' + (cur === "updates" ? ' aria-current="page"' : "") + '>주간 자료</a><a href="https://captaincatb-web.github.io/sobujang-news/">뉴스레터</a><a href="#explore"' + (cur === "explore" ? ' aria-current="page"' : "") + '>통합 탐색</a><a href="#labs"' + (cur === "labs" ? ' aria-current="page"' : "") + '>학습 랩</a><a href="#learn"' + (cur === "learn" ? ' aria-current="page"' : "") + '>학습 경로</a><button type="button" data-theme-toggle aria-label="색상 모드 전환" aria-pressed="' + (themeIsDark() ? 'true' : 'false') + '">◐ 색상 모드</button></nav>';
-  }
   function idxOf(name) { for (var k = 0; k < B.length; k++) if (B[k].n === name && !B[k].ref) return k; return -1; }
   function chip(name) {
     var i = idxOf(name); if (i < 0) return "";
@@ -1327,8 +1353,8 @@ dl.facts dd { margin: 0; }
     return '<a class="mchip" href="#b' + i + '" style="--c:var(' + g.c + ')"><span class="d ' + b.conf + '"></span>' + esc(b.n.replace(/\s*\(.*\)$/, "")) + '<small>' + esc(b.item) + "</small></a>";
   }
   function renderMap() {
-    var h = head("") +
-      '<p class="lede">협력사를 반도체 공정 순서에 놓았습니다. 한 회사가 여러 단계에 걸치면 각 단계에 모두 표시했습니다. 이름을 누르면 그 회사 책이 열립니다.</p>' + viewTabs("map") +
+    var h = head("공정 지도") +
+      '<p class="lede">협력사를 반도체 공정 순서에 놓았습니다. 한 회사가 여러 단계에 걸치면 각 단계에 모두 표시했습니다. 이름을 누르면 그 회사 책이 열립니다.</p>' +
       '<div class="flow">';
     MAP.forEach(function (st, k) {
       h += '<section class="stage"><div class="st-h"><span class="st-n">' + (k + 1) + '</span><b>' + esc(st[0]) + '</b><span class="st-en">' + esc(st[1]) + '</span></div><p>' + esc(st[2]) + (STAGE2P[st[0]] ? ' <a href="#t-' + STAGE2P[st[0]] + '">공정 설명 →</a>' : "") + '</p><div class="chips">' + st[3].map(chip).join("") + "</div></section>";
@@ -1570,7 +1596,7 @@ dl.facts dd { margin: 0; }
     var pos = order.indexOf(cur.i);
     var profileUrl = window.SiliconCompanyShelves?.bookProfileURL(cur.i);
     var profileLink = profileUrl ? ' · <a href="' + profileUrl + '">기업 재무 프로필</a>' : '';
-    var h = viewTabs("book") + '<p class="cap"><a href="#explore?item=company%3A' + entOf(b).id + '">이 회사의 품목·공정·근거 연결 탐색 →</a>' + profileLink + '</p><div class="bookview"><div class="bar"><button class="btn" id="home" type="button">← ' + (homeView === "map" ? "공정 지도로" : "책장으로") + '</button>' +
+    var h = '<p class="cap"><a href="#explore?item=company%3A' + entOf(b).id + '">이 회사의 품목·공정·근거 연결 탐색 →</a>' + profileLink + '</p><div class="bookview"><div class="bar"><button class="btn" id="home" type="button">← ' + (homeView === "map" ? "공정 지도로" : "책장으로") + '</button>' +
       '<button class="btn fav" id="fav" type="button" aria-pressed="' + (fav[b.n] ? "true" : "false") + '">' + (fav[b.n] ? "★ 즐겨찾기" : "☆ 즐겨찾기") + '</button><span class="spacer"></span>' +
       '<button class="btn" id="pb" type="button"' + (pos <= 0 ? " disabled" : "") + '>이전 책</button>' +
       '<button class="btn" id="nb" type="button"' + (pos >= order.length - 1 ? " disabled" : "") + '>다음 책</button></div>' +
@@ -1975,13 +2001,13 @@ dl.facts dd { margin: 0; }
     var dates = [window.SiliconCompanyCore && window.SiliconCompanyCore.editedAt, window.SiliconReadingCore && window.SiliconReadingCore.editedAt, window.SiliconTextbookCore && window.SiliconTextbookCore.editedAt, window.SiliconWeeklyCore && window.SiliconWeeklyCore.data && window.SiliconWeeklyCore.data.as_of].filter(function (date) { return typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date); }).sort();
     return dates.length ? dates[dates.length - 1].replace(/-/g, '.') : '2026.11.10';
   }
-  function head(sub) { return '<div class="kicker"><time class="library-date" datetime="' + libraryDateText().replace(/\./g, "-") + '" title="기록된 콘텐츠 편집일과 주간 자료 확인일 중 최근 날짜입니다. 개별 기업 사실의 확인일과 자료 수집일은 각 영역에서 따로 확인하세요.">' + libraryDateText() + ' 기준</time></div><h1>실리콘 서재</h1><p class="sub-t">반도체 기업과 공정을 읽는 서재</p>' + sub; }
+  function head(title, sub, headingClass) { return '<div class="kicker"><time class="library-date" datetime="' + libraryDateText().replace(/\./g, "-") + '" title="기록된 콘텐츠 편집일과 주간 자료 확인일 중 최근 날짜입니다. 개별 기업 사실의 확인일과 자료 수집일은 각 영역에서 따로 확인하세요.">' + libraryDateText() + ' 기준</time></div><h1' + (headingClass ? ' class="' + headingClass + '"' : "") + '>' + esc(title) + '</h1>' + (sub || ""); }
   function txLink(k) { var x = TX[k]; return x ? '<a class="kchip" href="#x-' + k + '">' + esc(x.t) + "</a>" : ""; }
   function pLink(id) { var p = procById(id); return p ? '<a class="kchip p" href="#t-' + id + '">' + esc(p.n) + "</a>" : ""; }
   function sbList(keys) { return '<ul class="rel">' + keys.map(function (c) { var s = SB[c], local = window.SiliconTextbookCore && window.SiliconTextbookCore.get(c); return s ? '<li>' + (local ? '<a href="' + window.SiliconTextbookCore.route(c) + '"><b>' + esc(local.title) + '</b> · 서재에서 읽기 →</a><br><small>' + esc(local.subtitle) + '</small> · ' : '') + '<a href="' + s[2] + '" target="_blank" rel="noopener noreferrer">' + esc(s[0]) + ' · 외부 참고 (새 탭)</a></li>' : ""; }).join("") + "</ul>"; }
   var NOTE = '<p class="note">일반 기술 해설입니다. 공정 원리는 교과서 수준의 내용이고, 대표 기업은 널리 알려진 업체 예시로 점유율이나 순위가 아닙니다. 수치가 필요한 판단에는 회사 책의 출처 자료를 쓰세요.</p>';
   function renderTech() {
-    var h = head('<p class="lede">공정 13개와 제품 기술 ' + Object.keys(TX).length + '개를 설명합니다. 입문에서 심화 순서로 읽으면 반도체 제조 흐름이 잡히고, 각 항목에서 관련 소재·부품과 서재 속 회사 책으로 이어집니다.</p>') + viewTabs("tech");
+    var h = head("기술 백과", '<p class="lede">공정 13개와 제품 기술 ' + Object.keys(TX).length + '개를 설명합니다. 입문에서 심화 순서로 읽으면 반도체 제조 흐름이 잡히고, 각 항목에서 관련 소재·부품과 서재 속 회사 책으로 이어집니다.</p>');
     h += '<h2 class="sec-t">공정 백과</h2><p class="cap">학습 경로: 입문 → 실무 → 심화</p>';
     LV.forEach(function (lv) {
       h += '<div class="lvrow"><span class="lv ' + lv + '">' + lv + '</span><div class="pgrid">';
@@ -2063,7 +2089,7 @@ dl.facts dd { margin: 0; }
   function sec(lv, title, body) { return '<section class="tsec"><h3><span class="lv ' + lv + '">' + lv + "</span>" + esc(title) + "</h3>" + body + "</section>"; }
   function renderProc(p) {
     var k = PROC.indexOf(p), firms = firmsOf(p.tx), prev = PROC[k - 1], next = PROC[k + 1];
-    var h = head("") + viewTabs("tech") + '<p class="crumb"><a href="#tech">기술 백과</a> › 공정 ' + (k + 1) + "</p>" +
+    var h = head("기술 백과", "", "visually-hidden") + '<p class="crumb"><a href="#tech">기술 백과</a> › 공정 ' + (k + 1) + "</p>" +
       '<h2 class="ttl">' + esc(p.n) + ' <small>' + esc(p.en) + "</small></h2>" + NOTE;
     h += sec("입문", "한눈에", "<p>" + esc(p.s) + "</p>") + sec("입문", "왜 필요한가", "<p>" + esc(p.why) + "</p>");
     h += sec("실무", "작동 원리와 흐름", '<ol class="steps">' + p.how.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol>");
@@ -2079,7 +2105,7 @@ dl.facts dd { margin: 0; }
   function renderGA(k) {
     var a = GA[k], gg = groupOf[k], firms = B.filter(function (b) { return b.g === k && !b.ref; }).map(function (b) { return b.n; });
     var rows = [["품목의 정의와 역할", a.d], ["공정 내 사용 위치", a.p], ["주요 기술·제품 종류", a.k], ["글로벌 시장 구조", a.m], ["주요 글로벌 기업", a.g], ["국내 주요 기업", a.kr], ["국내 기술 수준·국산화", a.l], ["HBM·AI 반도체 연관성", a.h], ["향후 기술 변화", a.f], ["진입장벽·산업 리스크", a.b]];
-    app.innerHTML = head("") + viewTabs("tech") + '<p class="crumb"><a href="#tech">기술 백과</a> › 품목군 산업 분석</p><h2 class="ttl">' + esc(gg.name) + "</h2>" +
+    app.innerHTML = head("기술 백과", "", "visually-hidden") + '<p class="crumb"><a href="#tech">기술 백과</a> › 품목군 산업 분석</p><h2 class="ttl">' + esc(gg.name) + "</h2>" +
       '<p class="note">수치는 출처와 기준연도를 함께 적었고, 확인하지 못한 항목은 "공개자료 확인 불가"로 표시했습니다. 기업 목록은 널리 알려진 업체 예시입니다.</p>' +
       '<table class="rt"><tbody>' + rows.map(function (r) { return "<tr><th>" + r[0] + "</th><td>" + esc(r[1]) + "</td></tr>"; }).join("") + "</tbody></table>" +
       '<div class="ctx"><b>배경</b><br>' + esc(gg.ctx) + "</div>" +
@@ -2090,7 +2116,7 @@ dl.facts dd { margin: 0; }
   }
   function renderTx(key) {
     var x = TX[key], firms = firmsOf([key]);
-    var h = head("") + viewTabs("tech") + '<p class="crumb"><a href="#tech">기술 백과</a> › 제품 기술</p><h2 class="ttl">' + esc(x.t) + "</h2>" + NOTE +
+    var h = head("기술 백과", "", "visually-hidden") + '<p class="crumb"><a href="#tech">기술 백과</a> › 제품 기술</p><h2 class="ttl">' + esc(x.t) + "</h2>" + NOTE +
       companyComparison(key) + '<div class="txc">' + txBody(x) + "</div>" + productReading(key, 3) +
       sec("실무", "쓰이는 공정", (procOf[key] || []).length ? '<div class="kchips">' + (procOf[key] || []).map(pLink).join("") + "</div>" : '<p class="empty">' + esc(x.noProc || "연결된 공정 없음") + "</p>") +
       (function () { var ks = Object.keys(DEEP.areas || {}).filter(function (q) { return DEEP.areas[q].tx.indexOf(key) >= 0; }); return ks.length ? sec("심화", "심화 해설", '<div class="kchips">' + ks.map(function (q) { return '<a class="kchip p" href="#t-' + DEEP.areas[q].procs[0] + '">' + esc(DEEP.areas[q].n) + '</a>'; }).join("") + '</div>') : ""; })() +
@@ -2109,17 +2135,17 @@ dl.facts dd { margin: 0; }
     var m = /^#b(\d+)$/.exec(location.hash);
     if (/^#profiles(?:\?|$)/.test(location.hash)) {
       view = "profiles";
-      app.innerHTML = head("") + viewTabs("profiles") + '<div id="profile-shelves-root"></div>';
+      app.innerHTML = head("기업 서가", "", "visually-hidden") + '<div id="profile-shelves-root"></div>';
       window.scrollTo(0, 0);
       if (window.SiliconCompanyShelves) window.SiliconCompanyShelves.mount(document.getElementById("profile-shelves-root"), location.hash);
     } else if (/^#updates(?:\?|$)/.test(location.hash)) {
       view = "updates";
-      app.innerHTML = head("") + viewTabs("updates") + '<div id="weekly-root"></div>';
+      app.innerHTML = head("주간 자료", "", "visually-hidden") + '<div id="weekly-root"></div>';
       window.scrollTo(0, 0);
       if (window.SiliconWeeklyUI) window.SiliconWeeklyUI.mountArchive(document.getElementById("weekly-root"));
     } else if (/^#textbooks?(?:\?|$)/.test(location.hash)) {
       view = "textbooks";
-      app.innerHTML = head("") + viewTabs("textbooks") + '<div id="textbook-root"></div>';
+      app.innerHTML = head("교과서", "", "visually-hidden") + '<div id="textbook-root"></div>';
       var textbookRoot = document.getElementById("textbook-root");
       textbookRoot.textbookContext = { productTitles: {} };
       Object.keys(TX).forEach(function (key) { textbookRoot.textbookContext.productTitles[key] = TX[key].t; });
@@ -2127,11 +2153,11 @@ dl.facts dd { margin: 0; }
       if (window.SiliconTextbooks) window.SiliconTextbooks.mount(textbookRoot);
     } else if (/^#(?:labs|learn)(?:\?|$)/.test(location.hash)) {
       var learning = /^#learn/.test(location.hash); view = learning ? "learn" : "labs";
-      app.innerHTML = head("") + viewTabs(view) + '<h2 class="ttl">' + (learning ? '학습 경로와 용어집' : '인터랙티브 학습 랩') + '</h2><div id="lab-root" data-view="' + view + '"></div>';
+      app.innerHTML = head(learning ? "학습 경로와 용어집" : "인터랙티브 학습 랩") + '<div id="lab-root" data-view="' + view + '"></div>';
       if (window.SiliconLabs) window.SiliconLabs.mount(document.getElementById("lab-root"));
     } else if (/^#explore(?:\?|$)/.test(location.hash)) {
       view = "explore";
-      app.innerHTML = head("") + viewTabs("explore") + '<h2 class="ttl">통합 탐색</h2><div id="explorer-root"></div>';
+      app.innerHTML = head("통합 탐색") + '<div id="explorer-root"></div>';
       if (window.SiliconExplorer) window.SiliconExplorer.mount(document.getElementById("explorer-root"));
     } else if (m && B[+m[1]]) {
       var i = +m[1], toPage = 0;
@@ -2153,7 +2179,7 @@ dl.facts dd { margin: 0; }
   window.addEventListener("scroll", function () { if (!location.hash) { try { sessionStorage.setItem("shelfY", String(window.scrollY)); } catch (e) {} } });
   window.addEventListener("hashchange", route);
   document.addEventListener("keydown", function (e) {
-    if (!/^#b\d+$/.test(location.hash) || /input|select|textarea/i.test(e.target.tagName)) return;
+    if (e.defaultPrevented || !/^#b\d+$/.test(location.hash) || /input|select|textarea/i.test(e.target.tagName)) return;
     var P = pagesOf(B[cur.i]);
     if (e.key === "ArrowRight" && cur.p < P.length - 1) turn(cur.p + 1);
     if (e.key === "ArrowLeft" && cur.p > 0) turn(cur.p - 1);
@@ -2161,14 +2187,9 @@ dl.facts dd { margin: 0; }
   });
   /* 데이터 검증 스크립트(scripts/validate-silicon-library.js)용 내보내기. 브라우저에서는 실행되지 않음 */
   if (window.__SL_EXPORT__) { window.__SL_EXPORT__({ S: S, shelves: shelves, B: B, B0: B0, PATCH: PATCH, REP: REP, TX: TX, TXN: TXN, PROC: PROC, GA: GA, X: X, XA: XA, MAP: MAP, MAP_INFRA: MAP_INFRA[3], groupOf: groupOf, ENT: ENT, DEEP: DEEP }); return; }
-  try { var theme = localStorage.getItem("siliconLibrary:theme:v1"); if (theme === "dark" || theme === "light") document.documentElement.setAttribute("data-theme", theme); } catch (e) {}
-  document.addEventListener("click", function (e) {
-    if (e.target.closest && e.target.closest("[data-skip]")) { e.preventDefault(); app.focus(); return; }
-    if (!e.target.closest || !e.target.closest("[data-theme-toggle]")) return;
-    var dark = themeIsDark();
-    var next = dark ? "light" : "dark"; document.documentElement.setAttribute("data-theme", next);
-    e.target.closest("[data-theme-toggle]").setAttribute("aria-pressed", next === "dark" ? "true" : "false");
-    try { localStorage.setItem("siliconLibrary:theme:v1", next); } catch (err) {}
+  document.querySelector("[data-skip]").addEventListener("click", function (event) {
+    event.preventDefault();
+    app.focus();
   });
   route();
 })();

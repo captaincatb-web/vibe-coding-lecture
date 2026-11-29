@@ -321,14 +321,18 @@
   height: 100%;
   padding: 14px;
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: 12px;
   background: var(--paper);
   color: var(--fg);
   text-decoration: none;
   word-break: keep-all;
 }
+@media (max-width: 680px) {
+  .shelf-textbooks ul { grid-template-columns: 1fr; }
+}
 .shelf-textbooks li a:hover {
   border-color: var(--accent);
+  background: var(--accent-soft);
 }
 .shelf-textbooks li span {
   color: var(--muted);

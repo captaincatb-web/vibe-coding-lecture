@@ -317,6 +317,39 @@ function ok(name, condition) {
         ),
       );
     }
+    await page.setViewportSize({ width: 390, height: 844 });
+    const header = page.locator(".library-header");
+    const menu = header.getByRole("button", { name: "메뉴", exact: true });
+    const navigation = header.getByRole("navigation", { name: "주 메뉴" });
+    await page.goto(url + "#b0");
+    await page.locator(".cover h1").waitFor();
+    await menu.focus();
+    await page.keyboard.press("Enter");
+    const learning = navigation.locator("summary");
+    await learning.focus();
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Escape");
+    ok(
+      "Escape closes the learning submenu and returns focus on a book page",
+      (await menu.getAttribute("aria-expanded")) === "true" &&
+        (await learning.evaluate((node) => node === document.activeElement)) &&
+        (await page.evaluate(() => location.hash)) === "#b0",
+    );
+    await page.keyboard.press("Escape");
+    ok(
+      "a second Escape closes the mobile menu without leaving the book",
+      (await menu.getAttribute("aria-expanded")) === "false" &&
+        (await menu.evaluate((node) => node === document.activeElement)) &&
+        (await page.evaluate(() => location.hash)) === "#b0",
+    );
+    await menu.click();
+    await navigation.getByRole("link", { name: "교과서", exact: true }).click();
+    await page.locator("#textbook-root").waitFor();
+    ok(
+      "following a mobile menu link closes it and focuses the new content",
+      (await menu.getAttribute("aria-expanded")) === "false" &&
+        (await page.locator("#app").evaluate((node) => node === document.activeElement)),
+    );
     ok("no homepage runtime errors", errors.length === 0);
     console.log(passed + "/" + passed + " shelf UI checks passed");
   } finally {

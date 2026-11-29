@@ -1,0 +1,164 @@
+.library-header {
+  position: relative;
+  z-index: 10;
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))) calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--fg);
+}
+.library-header-inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 18px;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding: 12px max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px));
+}
+.library-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  color: var(--fg);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -.035em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.library-brand span {
+  display: inline-grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--paper);
+  font-size: 14px;
+  letter-spacing: 0;
+}
+.library-header-actions {
+  grid-column: 3;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.library-header-actions a,
+.library-header-actions button,
+.library-nav a,
+.library-nav summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font: 600 14px/1.4 var(--sans);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.library-header-actions button {
+  justify-content: center;
+}
+.library-header-actions .library-theme {
+  width: 44px;
+  padding: 0;
+  font: 21px/1 system-ui, sans-serif;
+}
+.library-header-actions .library-menu {
+  display: none;
+}
+.library-nav {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+}
+.library-nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.library-nav > ul {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.library-nav details {
+  position: relative;
+}
+.library-nav summary {
+  list-style: none;
+}
+.library-nav summary::-webkit-details-marker {
+  display: none;
+}
+.library-nav summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin: -4px 1px 0 2px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.library-nav details[open] summary::after {
+  margin-top: 3px;
+  transform: rotate(225deg);
+}
+.library-nav details > ul {
+  position: absolute;
+  inset: 100% 0 auto auto;
+  min-width: 175px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: 0 10px 26px #101a1720;
+}
+.library-header-actions :is(a, button):hover,
+.library-nav :is(a, summary):hover,
+.library-nav a[aria-current],
+.library-nav details:is([open], .is-current) > summary {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.library-header :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+@media (min-width: 861px) and (max-width: 1000px) {
+  .library-header-inner { gap: 6px; }
+  .library-nav :is(a, summary),
+  .library-header-actions .library-return { padding-inline: 7px; }
+}
+@media (max-width: 860px) {
+  .library-header-inner { grid-template-columns: minmax(0, 1fr) auto; }
+  .library-header-actions { grid-column: 2; }
+  .library-header-actions .library-menu { display: flex; }
+  .library-nav { grid-area: 2 / 1 / auto / -1; justify-self: stretch; display: none; }
+  .library-header.menu-open .library-nav { display: block; }
+  .library-nav > ul { display: grid; }
+  .library-nav summary { justify-content: space-between; }
+  .library-nav details > ul {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    box-shadow: none;
+  }
+  .library-nav details a { white-space: normal; }
+}
+@media (max-width: 380px) {
+  .library-header-inner { column-gap: 4px; }
+  .library-brand { font-size: 16px; gap: 5px; }
+  .library-brand span { width: 28px; height: 28px; }
+  .library-header-actions > :is(a, button) { padding-inline: 5px; font-size: 13px; }
+}
+@media print {
+  .library-header { display: none; }
+}

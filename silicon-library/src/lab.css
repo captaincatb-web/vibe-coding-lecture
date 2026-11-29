@@ -201,18 +201,6 @@
 .journey .kchips {
   gap: 8px;
 }
-.views {
-  max-width: 100%;
-  flex-wrap: wrap;
-}
-.views button {
-  font: inherit;
-  border: 0;
-  padding: 6px 10px;
-  background: var(--paper);
-  color: var(--fg);
-  cursor: pointer;
-}
 .lab-controls :focus-visible,
 .lab-tabs a:focus-visible,
 .lab-quiz input:focus-visible {
@@ -229,10 +217,6 @@
   .lab-figure svg {
     max-height: 280px;
   }
-  .views a {
-    padding: 6px 9px !important;
-    font-size: 13px !important;
-  }
 }
 .skip-link {
   position: absolute;
@@ -248,7 +232,6 @@
   outline: 3px solid var(--accent);
 }
 @media print {
-  .views,
   .lab-tabs,
   .lab-controls,
   .explorer-tools,
