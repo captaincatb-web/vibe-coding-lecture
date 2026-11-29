@@ -238,6 +238,33 @@ function ok(name, condition) {
     await page.locator("#shelf-reset").click();
     await page.goto(url);
     await page.locator(".spine").first().waitFor();
+    const listMode = page.getByRole("button", { name: "목록 보기", exact: true });
+    await listMode.click();
+    await page.locator("#q").fill("TSE");
+    const bookRow = page.getByRole("button", {
+      name: "TSE, Board/소켓 등, 자료 확인",
+      exact: true,
+    });
+    await bookRow.click();
+    await page.locator(".cover h1").waitFor();
+    await page.getByRole("button", { name: "← 책장으로", exact: true }).click();
+    await listMode.waitFor();
+    ok(
+      "list view, query, and book focus survive a return from reading",
+      (await listMode.getAttribute("aria-pressed")) === "true" &&
+        (await page.locator("#q").inputValue()) === "TSE" &&
+        (await bookRow.evaluate((node) => node === document.activeElement)) &&
+        (await bookRow.locator(".shelf-list-title").isVisible()),
+    );
+    await page.reload();
+    await listMode.waitFor();
+    ok(
+      "list view survives a page reload in this tab",
+      (await listMode.getAttribute("aria-pressed")) === "true" &&
+        (await bookRow.locator(".shelf-list-title").isVisible()),
+    );
+    await page.getByRole("button", { name: "책등 보기", exact: true }).click();
+    await page.locator("#shelf-reset").click();
     ok(
       "reduced-motion preference removes cover transitions",
       await page
