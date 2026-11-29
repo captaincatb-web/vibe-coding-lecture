@@ -77,3 +77,28 @@ test("comparison aligns exact closing periods, keeps missing values empty, and p
   const entry = {annual: {periods: ["2025-12"], rows: [["매출액", [100]], ["영업이익", [0]]]}};
   assert.equal(compare.summary([entry]).columns[0].values.get("영업이익률"), 0);
 });
+
+test("the trend and CSV use exact closing dates, protect text cells, and retain numeric zero", () => {
+  const companies = [
+    {name: ' =HYPERLINK("외부")', corp: "12345678", ticker: "012345", annual: {
+      periods: ["2023-12", "2025-12"],
+      rows: [["매출액", [110, 100]], ["영업이익", [-20, 0]]],
+    }},
+    {name: "테스트", corp: "00000001", annual: {
+      periods: [null, "2025-03"],
+      rows: [["매출액", [70, 80]]],
+    }},
+  ];
+  const trend = compare.timeline(companies);
+  assert.deepEqual(trend.map(row => row.period), ["2023-12", "2025-03", "2025-12"]);
+  assert.equal(trend[1].columns[0].values.size, 0);
+  assert.equal(trend[2].columns[0].values.get("영업이익률"), 0);
+  assert.equal(trend[2].columns[1].reason, "해당 결산 자료 없음");
+  const csv = compare.csv(trend, ({company}) => "https://example.test/" + company.corp, "2026-11-28");
+  assert.ok(csv.startsWith("\uFEFF"));
+  assert.equal(csv.trimEnd().split("\r\n").length, 7);
+  assert.match(csv, /"' =HYPERLINK\(""외부""\)","012345","12345678"/);
+  assert.match(csv, /"2023-12","개별·별도",110,-20,-18\.2/);
+  assert.match(csv, /"2025-12","개별·별도",100,0,0/);
+  assert.match(csv, /"2025-12","",,,,,,,,"해당 결산 자료 없음","https:\/\/example\.test\/00000001","2026-11-28"/);
+});

@@ -379,7 +379,11 @@
     return url.href;
   }
 
-  function renderComparison(host, codes, group, q, requested) {
+  function columnSource({company, receipt}) {
+    return receipt ? dart + "dsaf001/main.do?rcpNo=" + receipt : disclosureLink(company);
+  }
+
+  function renderComparison(host, codes, group, q, requested, requestedMetric) {
     const header = element("header", null, "profile-catalog-head");
     const nav = element("nav", null, "profile-crumbs");
     nav.setAttribute("aria-label", "기업 서가 위치");
@@ -392,15 +396,41 @@
     }
     const companiesToCompare = codes.map(corp => byCorp.get(corp));
     const initial = compare.summary(companiesToCompare, requested);
-    const label = element("label", "결산 시점", "profile-compare-period");
+    const historyRows = compare.timeline(companiesToCompare);
+    const periodControl = element("div", null, "profile-compare-period");
+    const label = element("label", "결산 시점");
     const dropdown = element("select");
+    dropdown.id = "profile-compare-period";
+    label.htmlFor = dropdown.id;
     for (const [period, count] of initial.available) {
       dropdown.add(new Option(formatPeriod(period) + " · " + count + "곳", period, false, period === initial.period));
     }
-    label.append(dropdown);
-    if (initial.available.length) host.append(label);
+    periodControl.append(label, dropdown);
+    if (initial.available.length) {
+      const toolbar = element("div", null, "profile-compare-toolbar");
+      const download = element("button", "전체 기간 CSV", "btn");
+      download.type = "button";
+      download.addEventListener("click", () => {
+        const csv = compare.csv(historyRows, columnSource, data.source.date);
+        const href = URL.createObjectURL(new Blob([csv], {type: "text/csv;charset=utf-8"}));
+        const file = link("", href);
+        file.download = "silicon-library-financial-comparison.csv";
+        file.click();
+        setTimeout(() => URL.revokeObjectURL(href), 1000);
+      });
+      toolbar.append(periodControl, download);
+      host.append(toolbar);
+    }
     const results = element("div", null, "profile-compare-results");
-    host.append(results);
+    const trendHost = element("section", null, "profile-compare-trend");
+    trendHost.hidden = !historyRows.length;
+    const sourceHost = element("div", null, "profile-compare-evidence");
+    host.append(results, trendHost, sourceHost);
+
+    let trend;
+    function writeRoute(metric) {
+      history.replaceState(null, "", path({compare: codes.join(","), group, q, period: dropdown.value, metric}));
+    }
 
     function render(model) {
       results.replaceChildren();
@@ -447,17 +477,19 @@
         const item = element("li");
         item.append(element("strong", company.name), element("span", reason || source));
         item.append(link(receipt ? source + " 원문" : "DART 공시 목록",
-          receipt ? dart + "dsaf001/main.do?rcpNo=" + receipt : disclosureLink(company)));
+          columnSource({company, receipt})));
         item.append(link("소부장 분석 프로필", sangsaeng + "profile.html#" + company.corp));
         list.append(item);
       }
       sources.append(list, element("p", "소부장 분석 프로필 " + data.source.date.replace(/-/g, ".") + " 게시본", "profile-source"));
-      results.append(sources);
+      sourceHost.replaceChildren(sources);
     }
     render(initial);
+    if (historyRows.length) trend = window.SiliconCompanyTrend.mount(trendHost, historyRows, requestedMetric, writeRoute, initial.period);
     dropdown.addEventListener("change", () => {
-      history.replaceState(null, "", path({compare: codes.join(","), group, q, period: dropdown.value}));
+      writeRoute(trend?.metric);
       render(compare.summary(companiesToCompare, dropdown.value));
+      trend?.setPeriod(dropdown.value);
     });
   }
 
@@ -514,7 +546,7 @@
     let restored;
     if (params.has("compare")) {
       const codes = compare.selection(params.get("compare").split(","), byCorp);
-      renderComparison(host, codes, group, query, params.get("period"));
+      renderComparison(host, codes, group, query, params.get("period"), params.get("metric"));
     } else if (company) detail(host, company, requestedGroup === "all" ? "" : group || company.group, query, picking);
     else restored = index(host, group, query, Boolean(corp), picking);
     if (restored) {
