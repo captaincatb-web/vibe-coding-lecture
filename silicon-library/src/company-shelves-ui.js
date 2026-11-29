@@ -94,7 +94,7 @@
       }));
       const links = [];
       if (selected.length >= 2) links.push(link("재무 비교하기", path({compare: selected.join(","), group, q}), "profile-compare-launch"));
-      if (detail && selected.length > 0) links.push(link("비교할 기업 더 고르기", path({group, q, pick: "1"})));
+      if (detail && selected.length > 0) links.push(link("비교할 기업 더 고르기", path({pick: "1"})));
       actions.replaceChildren(...links);
     }
     return {box, update};
