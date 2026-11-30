@@ -332,44 +332,38 @@ function ok(name, condition) {
       );
     }
     await page.setViewportSize({ width: 390, height: 844 });
-    const header = page.locator(".library-header");
-    const menu = header.getByRole("button", { name: "메뉴", exact: true });
+    const header = page.locator(".site-head");
     const navigation = header.getByRole("navigation", { name: "주 메뉴" });
+    const side = page.locator("#library-nav");
     await page.goto(url + "#b0");
     await page.locator(".cover h1").waitFor();
-    const siteHome = header.getByRole("link", { name: "상생뉴스 홈", exact: true });
+    const siteHome = header.getByRole("link", { name: "소부장 분석 홈", exact: true });
     ok(
-      "a company book exposes the Sangsaeng home link with the mobile menu closed",
+      "a company book shows the same site header as the other pages",
       (await siteHome.isVisible()) &&
-        (await menu.getAttribute("aria-expanded")) === "false" &&
-        (await siteHome.getAttribute("href")) === "https://captaincatb-web.github.io/Sangsaengnews/",
+        (await siteHome.getAttribute("href")) === "https://captaincatb-web.github.io/Sangsaengnews/" &&
+        (await navigation.getByRole("link", { name: "책장", exact: true }).getAttribute("aria-current")) === "page",
     );
-    await menu.focus();
-    await page.keyboard.press("Enter");
-    const learning = navigation.locator("summary");
+    ok(
+      "the library side menu marks the bookcase while a book is open",
+      (await side.getByRole("link", { name: "책장", exact: true }).getAttribute("aria-current")) === "location",
+    );
+    const learning = navigation.locator("summary").first();
     await learning.focus();
     await page.keyboard.press("Enter");
     await page.keyboard.press("Escape");
     ok(
-      "Escape closes the learning submenu and returns focus on a book page",
-      (await menu.getAttribute("aria-expanded")) === "true" &&
+      "Escape closes a header submenu and returns focus on a book page",
+      !(await learning.evaluate((node) => node.parentElement.open)) &&
         (await learning.evaluate((node) => node === document.activeElement)) &&
         (await page.evaluate(() => location.hash)) === "#b0",
     );
-    await page.keyboard.press("Escape");
-    ok(
-      "a second Escape closes the mobile menu without leaving the book",
-      (await menu.getAttribute("aria-expanded")) === "false" &&
-        (await menu.evaluate((node) => node === document.activeElement)) &&
-        (await page.evaluate(() => location.hash)) === "#b0",
-    );
-    await menu.click();
-    await navigation.getByRole("link", { name: "교과서", exact: true }).click();
+    await side.getByRole("link", { name: "교과서", exact: true }).click();
     await page.locator("#textbook-root").waitFor();
     ok(
-      "following a mobile menu link closes it and focuses the new content",
-      (await menu.getAttribute("aria-expanded")) === "false" &&
-        (await page.locator("#app").evaluate((node) => node === document.activeElement)),
+      "following a side menu link focuses the new content",
+      (await page.locator("#app").evaluate((node) => node === document.activeElement)) &&
+        (await side.getByRole("link", { name: "교과서", exact: true }).getAttribute("aria-current")) === "page",
     );
     ok("no homepage runtime errors", errors.length === 0);
     console.log(passed + "/" + passed + " shelf UI checks passed");
