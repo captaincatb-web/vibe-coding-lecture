@@ -177,6 +177,22 @@
       + `<span class="pe-labels spine-labels"><span class="t${c.name.length > 7 ? " spine-title-long" : ""}">${esc(c.name)}</span><span class="i">${esc(c.specialty || f)}</span></span>`
       + art + `<span class="pe-bottom volume-bottom"><span class="d"></span><span class="visually-hidden">프로필 해설</span></span></a></div>`;
   }
+  // 서가 요약 카드: 칸마다 권수, 많은 분야 순 분야별 권수, 대표 기업 (기업 서가 카드와 같은 모양)
+  function summary(by) {
+    const cards = SHELF.filter(([k]) => by[k]).map(([k, label]) => {
+      const rows = by[k], fields = {};
+      rows.forEach(c => { const f = fieldOf(c); fields[f] = (fields[f] || 0) + 1; });
+      const top = Object.entries(fields).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ko"));
+      const listed = rows.filter(c => c.ticker).length;
+      const names = rows.slice().sort((a, b) => (b.ticker ? 1 : 0) - (a.ticker ? 1 : 0) || a.name.localeCompare(b.name, "ko")).slice(0, 3).map(c => c.name);
+      const [bg] = COLORS[k];
+      return `<a class="profile-group-card pe-sum-card" href="#pe-shelf-${k}" data-pe-jump="${k}" style="--shelf-edge:${bg}">`
+        + `<span class="profile-group-meta"><strong>${esc(label)}</strong><span>${rows.length}권 · 상장 ${listed}곳</span></span>`
+        + `<span class="pe-sum-fields">${top.slice(0, 5).map(([f, n]) => `<span>${esc(f)} <b>${n}</b></span>`).join("")}${top.length > 5 ? `<span>외 ${top.length - 5}개 분야</span>` : ""}</span>`
+        + `<span class="profile-group-preview">${esc(names.join(" · "))}</span></a>`;
+    });
+    return `<div class="profile-group-grid pe-sum-grid">${cards.join("")}</div>`;
+  }
   function catalog(host) {
     if (!host) return;
     const list = companies.filter(c => c.book == null);
@@ -185,7 +201,8 @@
     const total = list.length;
     let h = `<section class="library-catalog-heading pe-catalog-head" id="library-profile-shelf" aria-labelledby="pe-shelf-title"><div><h2 id="pe-shelf-title" tabindex="-1">프로필 기업 해설 <span class="pe-count">${total}권</span></h2>`
       + `<p>소부장 분석 프로필 기업 가운데 위 책장에 없는 곳을 공시 재무와 업종으로 해설했습니다. 책등을 누르면 기업 개요·3년 실적 해설·공정 속 역할·함께 읽을 교과서가 열립니다.</p></div>`
-      + `<div class="library-shelf-links" aria-label="프로필 서가 바로가기">${SHELF.filter(([k]) => by[k]).map(([k, label]) => `<a href="#pe-shelf-${k}" data-pe-jump="${k}">${esc(label)} <span>${by[k].length}</span></a>`).join("")}</div></section>`;
+      + `<div class="library-shelf-links" aria-label="프로필 서가 바로가기">${SHELF.filter(([k]) => by[k]).map(([k, label]) => `<a href="#pe-shelf-${k}" data-pe-jump="${k}">${esc(label)} <span>${by[k].length}</span></a>`).join("")}</div></section>`
+      + summary(by);
     SHELF.forEach(([k, label]) => {
       const rows = (by[k] || []).sort((a, b) => a.name.localeCompare(b.name, "ko"));
       if (!rows.length) return;
