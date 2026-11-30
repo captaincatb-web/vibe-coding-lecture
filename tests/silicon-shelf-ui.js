@@ -337,12 +337,12 @@ function ok(name, condition) {
     const side = page.locator("#library-nav");
     await page.goto(url + "#b0");
     await page.locator(".cover h1").waitFor();
-    const siteHome = header.getByRole("link", { name: "소부장 분석 홈", exact: true });
+    const siteHome = header.getByRole("link", { name: "소부장 정보 홈", exact: true });
     ok(
       "a company book shows the same site header as the other pages",
       (await siteHome.isVisible()) &&
         (await siteHome.getAttribute("href")) === "https://captaincatb-web.github.io/Sangsaengnews/" &&
-        (await navigation.getByRole("link", { name: "책장", exact: true }).getAttribute("aria-current")) === "page",
+        (await navigation.locator(".site-section-active > summary").innerText()).startsWith("책장"),
     );
     ok(
       "the library side menu marks the bookcase while a book is open",

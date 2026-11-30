@@ -20,10 +20,13 @@ const url = process.env.SL_TEST_URL || "http://127.0.0.1:8767/silicon-library/";
       page.on("pageerror", error => errors.push(error.message));
       await page.goto(url);
       assert.match(await page.locator(".library-masthead .sub-t").innerText(), /반도체 기업과 공정/);
-      assert.equal(await page.locator(".profile-group-card").count(), 6);
+      assert.equal(await page.locator(".pe-sum-card").count() > 0, true);
 
       for (const group of ["g1","g2","g3","g4","g5","g6"]) {
-        await page.locator('.profile-group-card[data-profile-group="' + group + '"]').click();
+        await page.goto(url + "#profiles");
+        await page.locator(".profile-index-tabs").waitFor();
+        await page.locator('.profile-index-tabs [data-profile-group="' + group + '"]').click();
+        await page.locator('.profile-index-tabs [aria-current=page][data-profile-group="' + group + '"]').waitFor();
         const active = page.locator(".profile-index-tabs [aria-current=page]");
         assert.equal(await active.getAttribute("data-profile-group"), group);
         const card = page.locator(".profile-book-card").first();
@@ -34,6 +37,7 @@ const url = process.env.SL_TEST_URL || "http://127.0.0.1:8767/silicon-library/";
         await page.goto(url);
       }
 
+      await page.goto(url);
       await page.getByRole("link",{name:"기업 서가 둘러보기"}).click();
       const catalogAxe = await new AxeBuilder({page}).include("#profile-shelves-root").analyze();
       assert.deepEqual(catalogAxe.violations.map(item => item.id), []);

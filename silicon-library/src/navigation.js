@@ -27,9 +27,25 @@
     const side = document.getElementById("library-nav");
     const themeToggle = header.querySelector("[data-theme-toggle]");
     const main = document.getElementById("app");
-    const links = side.querySelectorAll('a[href^="#"]');
+    const links = [...side.querySelectorAll('a[href^="#"]'), ...header.querySelectorAll('.site-subnav a[href^="#"]')];
     const menus = header.querySelectorAll(".site-menu-section details");
     let moveToContent = false;
+    // 왼쪽 메뉴 접기·펼치기: 같은 주소(github.io)의 소부장 정보·뉴스레터와 상태를 함께 기억한다
+    const sideKey = "sobujang:side-collapsed", sideToggle = side.querySelector(".side-toggle");
+    function setSide(collapsed) {
+      root.classList.toggle("side-collapsed", collapsed);
+      if (!sideToggle) return;
+      sideToggle.setAttribute("aria-expanded", String(!collapsed));
+      sideToggle.setAttribute("aria-label", collapsed ? "왼쪽 메뉴 펼치기" : "왼쪽 메뉴 접기");
+      sideToggle.title = sideToggle.getAttribute("aria-label");
+      sideToggle.textContent = collapsed ? "»" : "«";
+    }
+    try { setSide(localStorage.getItem(sideKey) === "1"); } catch (error) { setSide(false); }
+    if (sideToggle) sideToggle.addEventListener("click", function () {
+      const next = !root.classList.contains("side-collapsed");
+      setSide(next);
+      try { localStorage.setItem(sideKey, next ? "1" : "0"); } catch (error) { /* Keep the in-memory setting. */ }
+    });
 
     function paintTheme() {
       const dark = (root.dataset.theme || (systemTheme.matches ? "dark" : "light")) === "dark";

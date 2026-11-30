@@ -351,3 +351,10 @@
 .pe-book .d{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--spine-fg);margin-top:8px;flex:none}
 .pe-labels{display:flex;justify-content:center;align-items:flex-start;flex:1;min-height:0;gap:4px;width:100%}
 @media (prefers-reduced-motion:reduce){.pe-book{transition:none}.pe-book:hover{transform:none}}
+/* 프로필 기업 해설 요약 카드 */
+.pe-sum-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 4px 0 18px; }
+.pe-sum-fields { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0 4px; }
+.pe-sum-fields span { font-size: 12px; padding: 1px 7px; border: 1px solid var(--line); border-radius: 999px; color: var(--fg); background: var(--paper); }
+.pe-sum-fields b { font-weight: 700; color: var(--accent); }
+@media (max-width: 900px) { .pe-sum-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .pe-sum-grid { grid-template-columns: 1fr; } }
