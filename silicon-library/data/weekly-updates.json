@@ -1,11 +1,123 @@
 {
   "version": 1,
-  "as_of": "2026-11-23",
-  "last_attempt_at": "2026-11-23T04:08:08.458Z",
-  "last_success_at": "2026-11-23T04:08:08.458Z",
-  "last_content_change_at": "2026-11-23T04:08:08.458Z",
+  "as_of": "2026-11-30",
+  "last_attempt_at": "2026-11-30T04:34:53.153Z",
+  "last_success_at": "2026-11-30T04:34:53.153Z",
+  "last_content_change_at": "2026-11-30T04:34:53.153Z",
   "schedule": "매주 월요일 오전 9시 (한국 시간)",
   "entries": [
+    {
+      "id": "8c3935e8eaa15d9d5237",
+      "source_id": "semiengineering",
+      "source_name": "Semiconductor Engineering",
+      "title": "Blog Review: Nov. 25",
+      "url": "https://semiengineering.com/blog-review-nov-25-3/",
+      "published_at": "2026-11-25T08:01:39.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-11-30T04:34:53.153Z",
+      "topics": [
+        "IND"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "8ca959c27e682ba8e7df",
+      "source_id": "semiengineering",
+      "source_name": "Semiconductor Engineering",
+      "title": "Chip Industry Technical Paper Roundup: Nov. 25",
+      "url": "https://semiengineering.com/chip-industry-technical-paper-roundup-nov-25-2/",
+      "published_at": "2026-11-25T08:01:01.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-11-30T04:34:53.153Z",
+      "topics": [
+        "IND"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "f7a7429439802d9bca40",
+      "source_id": "semiengineering",
+      "source_name": "Semiconductor Engineering",
+      "title": "Why AI Struggles To Reuse Chip Designs",
+      "url": "https://semiengineering.com/why-ai-struggles-to-reuse-chip-designs/",
+      "published_at": "2026-11-24T08:11:47.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-11-30T04:34:53.153Z",
+      "topics": [
+        "IND"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "8269471ff60d163414ae",
+      "source_id": "semiengineering",
+      "source_name": "Semiconductor Engineering",
+      "title": "AI Vs. High-Level Synthesis",
+      "url": "https://semiengineering.com/ai-vs-high-level-synthesis/",
+      "published_at": "2026-11-24T08:11:34.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-11-30T04:34:53.153Z",
+      "topics": [
+        "IND"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "7eeb88eb194762bdf3bb",
+      "source_id": "semiengineering",
+      "source_name": "Semiconductor Engineering",
+      "title": "AI Can Read The Code, But Can It Understand The Chip?",
+      "url": "https://semiengineering.com/ai-can-read-the-code-but-can-it-understand-the-chip/",
+      "published_at": "2026-11-24T08:11:31.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-11-30T04:34:53.153Z",
+      "topics": [
+        "IND"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "cf957e73a60dc9a30947",
+      "source_id": "semiengineering",
+      "source_name": "Semiconductor Engineering",
+      "title": "Hope Is Not A Strategy: What First-Silicon Success Really Takes",
+      "url": "https://semiengineering.com/hope-is-not-a-strategy-what-first-silicon-success-really-takes/",
+      "published_at": "2026-11-24T08:08:01.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-11-30T04:34:53.153Z",
+      "topics": [
+        "IND"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "0f5cdc699fb660f19493",
+      "source_id": "semiengineering",
+      "source_name": "Semiconductor Engineering",
+      "title": "Why Photonic Design Is Becoming a System-Level Challenge",
+      "url": "https://semiengineering.com/why-photonic-design-is-becoming-a-system-level-challenge/",
+      "published_at": "2026-11-24T08:07:22.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-11-30T04:34:53.153Z",
+      "topics": [
+        "IND"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "82335af5cc10f209f9ce",
+      "source_id": "semiengineering",
+      "source_name": "Semiconductor Engineering",
+      "title": "Designing A Microarchitecture From Formal Proof To Full-System",
+      "url": "https://semiengineering.com/designing-a-microarchitecture-from-formal-proof-to-full-system/",
+      "published_at": "2026-11-24T08:06:57.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-11-30T04:34:53.153Z",
+      "topics": [
+        "IND"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
     {
       "id": "b201fed62b79da34e64a",
       "source_id": "samsung",
@@ -18,20 +130,6 @@
       "topics": [
         "IND",
         "MEM"
-      ],
-      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
-    },
-    {
-      "id": "006c876c4008a49b4504",
-      "source_id": "semiengineering",
-      "source_name": "Semiconductor Engineering",
-      "title": "Chip Industry Week In Review",
-      "url": "https://semiengineering.com/chip-industry-week-in-review-165/",
-      "published_at": "2026-11-20T08:01:14.000Z",
-      "date_kind": "published",
-      "first_seen_at": "2026-11-23T04:08:08.458Z",
-      "topics": [
-        "IND"
       ],
       "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
     },
@@ -160,107 +258,6 @@
         "MEM",
         "PKG",
         "TST"
-      ],
-      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
-    },
-    {
-      "id": "ffaed134abcbce426681",
-      "source_id": "semiengineering",
-      "source_name": "Semiconductor Engineering",
-      "title": "Beyond Pass/Fail: Characterizing Silicon Margin With PVTW",
-      "url": "https://semiengineering.com/beyond-pass-fail-characterizing-silicon-margin-with-pvtw/",
-      "published_at": "2026-11-19T08:06:18.000Z",
-      "date_kind": "published",
-      "first_seen_at": "2026-11-23T04:08:08.458Z",
-      "topics": [
-        "IND"
-      ],
-      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
-    },
-    {
-      "id": "8f3a0f6a5a489a58fc30",
-      "source_id": "semiengineering",
-      "source_name": "Semiconductor Engineering",
-      "title": "AI Accelerators Drive Changes In Power Delivery Networks",
-      "url": "https://semiengineering.com/ai-accelerators-drive-changes-in-power-delivery-networks/",
-      "published_at": "2026-11-19T08:05:17.000Z",
-      "date_kind": "published",
-      "first_seen_at": "2026-11-23T04:08:08.458Z",
-      "topics": [
-        "IND"
-      ],
-      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
-    },
-    {
-      "id": "c3606221ece5abf3094b",
-      "source_id": "semiengineering",
-      "source_name": "Semiconductor Engineering",
-      "title": "How Virtual Twins And Machine Learning Optimize DRAM Yield",
-      "url": "https://semiengineering.com/how-virtual-twins-and-machine-learning-optimize-dram-yield/",
-      "published_at": "2026-11-19T08:03:18.000Z",
-      "date_kind": "published",
-      "first_seen_at": "2026-11-23T04:08:08.458Z",
-      "topics": [
-        "IND",
-        "MEM"
-      ],
-      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
-    },
-    {
-      "id": "66d9a068fa2b75451aa1",
-      "source_id": "semiengineering",
-      "source_name": "Semiconductor Engineering",
-      "title": "From Metrology To Autonomy: Scaling Yield, Quality, And Innovation",
-      "url": "https://semiengineering.com/from-metrology-to-autonomy-scaling-yield-quality-and-innovation/",
-      "published_at": "2026-11-19T08:02:31.000Z",
-      "date_kind": "published",
-      "first_seen_at": "2026-11-23T04:08:08.458Z",
-      "topics": [
-        "IND"
-      ],
-      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
-    },
-    {
-      "id": "583822077fad822d127e",
-      "source_id": "semiengineering",
-      "source_name": "Semiconductor Engineering",
-      "title": "What Is Driving Silicon Wafer Demand Recovery?",
-      "url": "https://semiengineering.com/what-is-driving-silicon-wafer-demand-recovery/",
-      "published_at": "2026-11-19T08:01:54.000Z",
-      "date_kind": "published",
-      "first_seen_at": "2026-11-23T04:08:08.458Z",
-      "topics": [
-        "IND"
-      ],
-      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
-    },
-    {
-      "id": "0a818aeea6c695bd6530",
-      "source_id": "semiengineering",
-      "source_name": "Semiconductor Engineering",
-      "title": "Simulation of Plasma Chambers for Predictive Simulation of Semiconductor Manufacturing",
-      "url": "https://semiengineering.com/simulation-of-plasma-chambers-for-predictive-simulation-of-semiconductor-manufacturing/",
-      "published_at": "2026-11-19T08:01:39.000Z",
-      "date_kind": "published",
-      "first_seen_at": "2026-11-23T04:08:08.458Z",
-      "topics": [
-        "IND",
-        "PLS",
-        "PRC"
-      ],
-      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
-    },
-    {
-      "id": "7174f2a0740e8ab68af4",
-      "source_id": "semiengineering",
-      "source_name": "Semiconductor Engineering",
-      "title": "Detachable Fiber Connectors Pose New Challenges For Photonics",
-      "url": "https://semiengineering.com/detachable-fiber-connectors-pose-new-challenges-for-photonics/",
-      "published_at": "2026-11-19T08:01:36.000Z",
-      "date_kind": "published",
-      "first_seen_at": "2026-11-23T04:08:08.458Z",
-      "topics": [
-        "IND"
       ],
       "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
     },
@@ -542,8 +539,8 @@
       "name": "OpenROAD 공식 릴리스",
       "url": "https://github.com/The-OpenROAD-Project/OpenROAD/releases.atom",
       "status": "ok",
-      "checked_at": "2026-11-23T04:08:08.458Z",
-      "last_success_at": "2026-11-23T04:08:08.458Z",
+      "checked_at": "2026-11-30T04:34:53.153Z",
+      "last_success_at": "2026-11-30T04:34:53.153Z",
       "entries": 8,
       "error": null
     },
@@ -552,8 +549,8 @@
       "name": "Samsung 뉴스룸",
       "url": "https://news.samsung.com/global/feed",
       "status": "ok",
-      "checked_at": "2026-11-23T04:08:08.458Z",
-      "last_success_at": "2026-11-23T04:08:08.458Z",
+      "checked_at": "2026-11-30T04:34:53.153Z",
+      "last_success_at": "2026-11-30T04:34:53.153Z",
       "entries": 1,
       "error": null
     },
@@ -562,8 +559,8 @@
       "name": "Semiconductor Engineering",
       "url": "https://semiengineering.com/feed/",
       "status": "ok",
-      "checked_at": "2026-11-23T04:08:08.458Z",
-      "last_success_at": "2026-11-23T04:08:08.458Z",
+      "checked_at": "2026-11-30T04:34:53.153Z",
+      "last_success_at": "2026-11-30T04:34:53.153Z",
       "entries": 8,
       "error": null
     },
@@ -572,8 +569,8 @@
       "name": "SK hynix 뉴스룸",
       "url": "https://news.skhynix.com/feed/",
       "status": "ok",
-      "checked_at": "2026-11-23T04:08:08.458Z",
-      "last_success_at": "2026-11-23T04:08:08.458Z",
+      "checked_at": "2026-11-30T04:34:53.153Z",
+      "last_success_at": "2026-11-30T04:34:53.153Z",
       "entries": 8,
       "error": null
     },
@@ -582,8 +579,8 @@
       "name": "Yosys 공식 릴리스",
       "url": "https://github.com/YosysHQ/yosys/releases.atom",
       "status": "ok",
-      "checked_at": "2026-11-23T04:08:08.458Z",
-      "last_success_at": "2026-11-23T04:08:08.458Z",
+      "checked_at": "2026-11-30T04:34:53.153Z",
+      "last_success_at": "2026-11-30T04:34:53.153Z",
       "entries": 8,
       "error": null
     }
