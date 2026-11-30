@@ -40,10 +40,19 @@
       sideToggle.title = sideToggle.getAttribute("aria-label");
       sideToggle.textContent = collapsed ? "»" : "«";
     }
+    // 손잡이를 메뉴 오른쪽 가장자리, 화면 세로 가운데에 붙인다
+    function placeSide() {
+      if (!sideToggle) return;
+      const r = side.getBoundingClientRect();
+      sideToggle.style.left = Math.round(r.left + r.width - 1) + "px";
+    }
+    window.addEventListener("resize", placeSide);
     try { setSide(localStorage.getItem(sideKey) === "1"); } catch (error) { setSide(false); }
+    placeSide();
     if (sideToggle) sideToggle.addEventListener("click", function () {
       const next = !root.classList.contains("side-collapsed");
       setSide(next);
+      placeSide();
       try { localStorage.setItem(sideKey, next ? "1" : "0"); } catch (error) { /* Keep the in-memory setting. */ }
     });
 
