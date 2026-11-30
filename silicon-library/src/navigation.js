@@ -23,15 +23,12 @@
   } catch (error) { /* Keep the in-memory setting. */ }
 
   document.addEventListener("DOMContentLoaded", function () {
-    const header = document.querySelector(".library-header");
-    const menu = header.querySelector(".library-menu");
-    const nav = document.getElementById(menu.getAttribute("aria-controls"));
-    const sections = nav.querySelector("details");
-    const summary = sections.querySelector("summary");
+    const header = document.querySelector(".site-head");
+    const side = document.getElementById("library-nav");
     const themeToggle = header.querySelector("[data-theme-toggle]");
-    const mobile = matchMedia("(max-width: 860px)");
     const main = document.getElementById("app");
-    const links = nav.querySelectorAll('a[href^="#"]');
+    const links = side.querySelectorAll('a[href^="#"]');
+    const menus = header.querySelectorAll(".site-menu-section details");
     let moveToContent = false;
 
     function paintTheme() {
@@ -59,10 +56,8 @@
     systemTheme.addEventListener("change", paintTheme);
     paintTheme();
 
-    function setMenu(open) {
-      header.classList.toggle("menu-open", open);
-      menu.setAttribute("aria-expanded", String(open));
-      if (!open) sections.open = false;
+    function closeMenus(except) {
+      for (const d of menus) if (d !== except) d.open = false;
     }
     function focusContent() {
       main.focus({ preventScroll: true });
@@ -79,47 +74,38 @@
         if (link.getAttribute("href") === parent) link.setAttribute("aria-current", route === parent ? "page" : "location");
         else link.removeAttribute("aria-current");
       }
-      sections.classList.toggle("is-current", !!sections.querySelector("[aria-current]"));
     }
     updateCurrent();
     window.addEventListener("hashchange", function () {
-      setMenu(false);
+      closeMenus();
       updateCurrent();
       if (moveToContent) focusContent();
       moveToContent = false;
     });
-    menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
-    mobile.addEventListener("change", function () {
-      if (!mobile.matches && document.activeElement === menu) header.querySelector(".library-brand").focus();
-      else if (mobile.matches && nav.contains(document.activeElement)) menu.focus();
-      setMenu(false);
-    });
-    header.addEventListener("click", function (event) {
+    for (const d of menus) d.addEventListener("toggle", function () { if (d.open) closeMenus(d); });
+    function onLink(event) {
       const link = event.target.closest('a[href^="#"]');
       if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-
       if (link.getAttribute("href") === (location.hash || "#")) {
         event.preventDefault();
-        setMenu(false);
+        closeMenus();
         focusContent();
       } else {
         moveToContent = true;
       }
-    });
+    }
+    header.addEventListener("click", onLink);
+    side.addEventListener("click", onLink);
     document.addEventListener("click", function (event) {
-      if (!header.contains(event.target)) setMenu(false);
-      else if (!nav.contains(event.target) && event.target.closest(".library-menu") !== menu) sections.open = false;
+      if (!event.target.closest(".site-menu-section")) closeMenus();
     });
     document.addEventListener("keydown", function (event) {
       if (event.key !== "Escape" || event.defaultPrevented) return;
-      if (sections.open) {
+      const open = [...menus].find((d) => d.open);
+      if (open) {
         event.preventDefault();
-        sections.open = false;
-        summary.focus();
-      } else if (menu.getAttribute("aria-expanded") === "true") {
-        event.preventDefault();
-        setMenu(false);
-        menu.focus();
+        open.open = false;
+        open.querySelector("summary").focus();
       }
     }, true);
   });
