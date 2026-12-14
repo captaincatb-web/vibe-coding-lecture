@@ -1,20 +1,34 @@
 {
   "version": 1,
-  "as_of": "2026-12-07",
-  "last_attempt_at": "2026-12-07T04:43:50.417Z",
-  "last_success_at": "2026-12-07T04:43:50.417Z",
-  "last_content_change_at": "2026-12-07T04:43:50.417Z",
+  "as_of": "2026-12-14",
+  "last_attempt_at": "2026-12-14T11:06:13.194Z",
+  "last_success_at": "2026-12-14T11:06:13.194Z",
+  "last_content_change_at": "2026-12-14T11:06:13.194Z",
   "schedule": "매주 월요일 오전 9시 (한국 시간)",
   "entries": [
     {
-      "id": "063901090674a6383b20",
+      "id": "911133cc21437aaf75f1",
       "source_id": "semiengineering",
       "source_name": "Semiconductor Engineering",
-      "title": "Verifying UCIe.mem: A Scalable Framework For Chiplet-Based Compute And Memory Systems",
-      "url": "https://semiengineering.com/verifying-ucie-mem-a-scalable-framework-for-chiplet-based-compute-and-memory-systems/",
-      "published_at": "2026-12-04T08:01:51.000Z",
+      "title": "New Approaches Open The Door To Mass-Market Chiplets",
+      "url": "https://semiengineering.com/new-approaches-open-the-door-to-mass-market-chiplets/",
+      "published_at": "2026-12-14T08:01:03.000Z",
       "date_kind": "published",
-      "first_seen_at": "2026-12-07T04:43:50.417Z",
+      "first_seen_at": "2026-12-14T11:06:13.194Z",
+      "topics": [
+        "IND"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "45e5d7c2bf855f45ff11",
+      "source_id": "samsung",
+      "source_name": "Samsung 뉴스룸",
+      "title": "[Interview] Making TV Viewing More Inclusive for Everyone: How Sensory-Friendly Mode Is Transforming the Viewing Experience",
+      "url": "https://news.samsung.com/global/interview-making-tv-viewing-more-inclusive-for-everyone-how-sensory-friendly-mode-is-transforming-the-viewing-experience",
+      "published_at": "2026-12-14T08:00:00.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-14T11:06:13.194Z",
       "topics": [
         "IND",
         "MEM"
@@ -22,100 +36,230 @@
       "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
     },
     {
-      "id": "7df9cc1b66c6569945c7",
+      "id": "a7d65fcaeb5672777c19",
+      "source_id": "semiengineering",
+      "source_name": "Semiconductor Engineering",
+      "title": "Integration Of MicroLED Chiplets Using Fluidic Self-Assembly",
+      "url": "https://semiengineering.com/integration-of-microled-chiplets-using-fluidic-self-assembly/",
+      "published_at": "2026-12-14T00:19:15.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-14T11:06:13.194Z",
+      "topics": [
+        "IND"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "c8eb34a6d755aa8128f5",
+      "source_id": "semiengineering",
+      "source_name": "Semiconductor Engineering",
+      "title": "Sandboxed AI Agents Discover GPU Side Channels For Communication",
+      "url": "https://semiengineering.com/sandboxed-ai-agents-discover-gpu-side-channels-for-communication/",
+      "published_at": "2026-12-14T00:10:34.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-14T11:06:13.194Z",
+      "topics": [
+        "IND"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "fdf870246711b3db72d5",
+      "source_id": "semiengineering",
+      "source_name": "Semiconductor Engineering",
+      "title": "Accelerating Processing-Using-DRAM Through Dynamic Number Representation Selection (ETH Zurich, NYU)",
+      "url": "https://semiengineering.com/accelerating-processing-using-dram-through-dynamic-number-representation-selection-eth-zurich-nyu/",
+      "published_at": "2026-12-14T00:02:00.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-14T11:06:13.194Z",
+      "topics": [
+        "IND",
+        "MEM"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "2d031c017ce5e8101961",
+      "source_id": "semiengineering",
+      "source_name": "Semiconductor Engineering",
+      "title": "Accelerating Parallel RTL Simulation With Wafer-Scale Spatial Architectures (U. of Toronto, Cerebras Systems)",
+      "url": "https://semiengineering.com/accelerating-parallel-rtl-simulation-with-wafer-scale-spatial-architectures-u-of-toronto-cerebras-systems/",
+      "published_at": "2026-12-13T23:54:54.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-14T11:06:13.194Z",
+      "topics": [
+        "IND"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "cf81c3946c9f04314654",
+      "source_id": "semiengineering",
+      "source_name": "Semiconductor Engineering",
+      "title": "The Integration Of HBF Into GPU Memory Systems For MoE inference (Oxford)",
+      "url": "https://semiengineering.com/the-integration-of-hbf-into-gpu-memory-systems-for-moe-inference-oxford/",
+      "published_at": "2026-12-13T23:45:18.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-14T11:06:13.194Z",
+      "topics": [
+        "IND",
+        "MEM"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "d1e320bd680284296ac0",
+      "source_id": "skhynix",
+      "source_name": "SK hynix 뉴스룸",
+      "title": "SK hynix Wins Major Honor at GSA Awards for Second Consecutive Year",
+      "url": "https://news.skhynix.com/en/gsa-awards-2026-winner/",
+      "published_at": "2026-12-12T23:30:00.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-14T11:06:13.194Z",
+      "topics": [
+        "MEM",
+        "PKG",
+        "TST"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "5d5552dc064da94e475f",
       "source_id": "semiengineering",
       "source_name": "Semiconductor Engineering",
       "title": "Chip Industry Week In Review",
-      "url": "https://semiengineering.com/chip-industry-week-in-review-166/",
-      "published_at": "2026-12-04T08:01:46.000Z",
+      "url": "https://semiengineering.com/chip-industry-week-in-review-167/",
+      "published_at": "2026-12-11T08:01:36.000Z",
       "date_kind": "published",
-      "first_seen_at": "2026-12-07T04:43:50.417Z",
+      "first_seen_at": "2026-12-14T11:06:13.194Z",
       "topics": [
         "IND"
       ],
       "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
     },
     {
-      "id": "43b033676b22a7174a6c",
+      "id": "78f752d6a5856e018318",
       "source_id": "semiengineering",
       "source_name": "Semiconductor Engineering",
-      "title": "Designing Automotive SoCs For The AI-Defined Vehicle",
-      "url": "https://semiengineering.com/designing-automotive-socs-for-the-ai-defined-vehicle/",
-      "published_at": "2026-12-03T08:06:29.000Z",
+      "title": "From Polygons Back To Geometry: Completing The Silicon Photonics Verification Flow",
+      "url": "https://semiengineering.com/from-polygons-back-to-geometry-completing-the-silicon-photonics-verification-flow/",
+      "published_at": "2026-12-11T08:01:00.000Z",
       "date_kind": "published",
-      "first_seen_at": "2026-12-07T04:43:50.417Z",
+      "first_seen_at": "2026-12-14T11:06:13.194Z",
       "topics": [
         "IND"
       ],
       "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
     },
     {
-      "id": "4e3c033eb9cbf7e73140",
-      "source_id": "semiengineering",
-      "source_name": "Semiconductor Engineering",
-      "title": "Securing Ethernet All The Way To The Automotive Edge",
-      "url": "https://semiengineering.com/securing-ethernet-all-the-way-to-the-automotive-edge/",
-      "published_at": "2026-12-03T08:05:01.000Z",
+      "id": "02ad32b1e54355a6c5d3",
+      "source_id": "skhynix",
+      "source_name": "SK hynix 뉴스룸",
+      "title": "[Tech Note] Powering real-time decisions in robots: memory for the era of physical AI",
+      "url": "https://news.skhynix.com/en/tech-note-series-ep4-8/",
+      "published_at": "2026-12-10T01:11:54.000Z",
       "date_kind": "published",
-      "first_seen_at": "2026-12-07T04:43:50.417Z",
+      "first_seen_at": "2026-12-14T11:06:13.194Z",
       "topics": [
-        "IND"
+        "MEM",
+        "PKG",
+        "TST"
       ],
       "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
     },
     {
-      "id": "eca147491f0400433053",
-      "source_id": "semiengineering",
-      "source_name": "Semiconductor Engineering",
-      "title": "Building A Stronger Foundation For Chiplet Innovation With UCIe 4.0",
-      "url": "https://semiengineering.com/building-a-stronger-foundation-for-chiplet-innovation-with-ucie-4-0/",
-      "published_at": "2026-12-03T08:04:06.000Z",
+      "id": "c1d81531192050c731fe",
+      "source_id": "skhynix",
+      "source_name": "SK hynix 뉴스룸",
+      "title": "[Tech Note] Powering real-time decisions in robots: memory for the era of physical AI",
+      "url": "https://news.skhynix.com/en/tech-note-series-ep4-7/",
+      "published_at": "2026-12-10T01:10:05.000Z",
       "date_kind": "published",
-      "first_seen_at": "2026-12-07T04:43:50.417Z",
+      "first_seen_at": "2026-12-14T11:06:13.194Z",
       "topics": [
-        "IND"
+        "MEM",
+        "PKG",
+        "TST"
       ],
       "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
     },
     {
-      "id": "95ede4d9c823c6a2aa3d",
-      "source_id": "semiengineering",
-      "source_name": "Semiconductor Engineering",
-      "title": "The Peripheral Challenge Of Physical AI",
-      "url": "https://semiengineering.com/the-peripheral-challenge-of-physical-ai/",
-      "published_at": "2026-12-03T08:03:36.000Z",
+      "id": "4bbfe370febf8adfc0d4",
+      "source_id": "skhynix",
+      "source_name": "SK hynix 뉴스룸",
+      "title": "[Tech Note] Powering real-time decisions in robots: memory for the era of physical AI",
+      "url": "https://news.skhynix.com/en/tech-note-series-ep4-6/",
+      "published_at": "2026-12-10T01:07:01.000Z",
       "date_kind": "published",
-      "first_seen_at": "2026-12-07T04:43:50.417Z",
+      "first_seen_at": "2026-12-14T11:06:13.194Z",
       "topics": [
-        "IND"
+        "MEM",
+        "PKG",
+        "TST"
       ],
       "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
     },
     {
-      "id": "ed92be1cec81bed1e93b",
-      "source_id": "semiengineering",
-      "source_name": "Semiconductor Engineering",
-      "title": "Data Center Power Systems Become A Cybersecurity Battleground",
-      "url": "https://semiengineering.com/data-center-power-systems-become-a-cybersecurity-battleground/",
-      "published_at": "2026-12-03T08:02:58.000Z",
+      "id": "f95d41b03f585d993862",
+      "source_id": "skhynix",
+      "source_name": "SK hynix 뉴스룸",
+      "title": "[Tech Note] Powering real-time decisions in robots: memory for the era of physical AI",
+      "url": "https://news.skhynix.com/en/tech-note-series-ep4-5/",
+      "published_at": "2026-12-10T01:04:07.000Z",
       "date_kind": "published",
-      "first_seen_at": "2026-12-07T04:43:50.417Z",
+      "first_seen_at": "2026-12-14T11:06:13.194Z",
       "topics": [
-        "IND"
+        "MEM",
+        "PKG",
+        "TST"
       ],
       "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
     },
     {
-      "id": "3477765197e76a35c85a",
-      "source_id": "semiengineering",
-      "source_name": "Semiconductor Engineering",
-      "title": "Are Automobiles Physical AI?",
-      "url": "https://semiengineering.com/are-automobiles-physical-ai/",
-      "published_at": "2026-12-03T08:01:48.000Z",
+      "id": "f2f73d1757ace4107916",
+      "source_id": "skhynix",
+      "source_name": "SK hynix 뉴스룸",
+      "title": "[Tech Note] Powering real-time decisions in robots: memory for the era of physical AI",
+      "url": "https://news.skhynix.com/en/tech-note-series-ep4-4/",
+      "published_at": "2026-12-10T01:02:14.000Z",
       "date_kind": "published",
-      "first_seen_at": "2026-12-07T04:43:50.417Z",
+      "first_seen_at": "2026-12-14T11:06:13.194Z",
       "topics": [
-        "IND"
+        "MEM",
+        "PKG",
+        "TST"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "3c9d0d72987ca8a218ec",
+      "source_id": "skhynix",
+      "source_name": "SK hynix 뉴스룸",
+      "title": "[Tech Note] Powering real-time decisions in robots: memory for the era of physical AI",
+      "url": "https://news.skhynix.com/en/tech-note-series-ep4-3/",
+      "published_at": "2026-12-10T01:00:11.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-14T11:06:13.194Z",
+      "topics": [
+        "MEM",
+        "PKG",
+        "TST"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "cac89caeb9f8802a2e87",
+      "source_id": "skhynix",
+      "source_name": "SK hynix 뉴스룸",
+      "title": "[Tech Note] Powering real-time decisions in robots: memory for the era of physical AI",
+      "url": "https://news.skhynix.com/en/tech-note-series-ep4-2/",
+      "published_at": "2026-12-10T00:57:16.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-14T11:06:13.194Z",
+      "topics": [
+        "MEM",
+        "PKG",
+        "TST"
       ],
       "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
     },
@@ -131,134 +275,6 @@
       "topics": [
         "IND",
         "MEM"
-      ],
-      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
-    },
-    {
-      "id": "2d6d64229d89c4728232",
-      "source_id": "skhynix",
-      "source_name": "SK hynix 뉴스룸",
-      "title": "“Building the Future AI Ecosystem Around Memory”: SK hynix Presents Its Technology Vision at Super Computing 2026",
-      "url": "https://news.skhynix.com/en/sc26-ai-hpc-exhibition-12/",
-      "published_at": "2026-11-20T07:38:41.000Z",
-      "date_kind": "published",
-      "first_seen_at": "2026-11-23T04:08:08.458Z",
-      "topics": [
-        "MEM",
-        "PKG",
-        "TST"
-      ],
-      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
-    },
-    {
-      "id": "1d3c76b7bb492fff92a9",
-      "source_id": "skhynix",
-      "source_name": "SK hynix 뉴스룸",
-      "title": "“Building the Future AI Ecosystem Around Memory”: SK hynix Presents Its Technology Vision at Super Computing 2026",
-      "url": "https://news.skhynix.com/en/sc26-ai-hpc-exhibition-11/",
-      "published_at": "2026-11-20T07:37:19.000Z",
-      "date_kind": "published",
-      "first_seen_at": "2026-11-23T04:08:08.458Z",
-      "topics": [
-        "MEM",
-        "PKG",
-        "TST"
-      ],
-      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
-    },
-    {
-      "id": "42069a56869ebc703d53",
-      "source_id": "skhynix",
-      "source_name": "SK hynix 뉴스룸",
-      "title": "“Building the Future AI Ecosystem Around Memory”: SK hynix Presents Its Technology Vision at Super Computing 2026",
-      "url": "https://news.skhynix.com/en/sc26-ai-hpc-exhibition-10/",
-      "published_at": "2026-11-20T07:36:09.000Z",
-      "date_kind": "published",
-      "first_seen_at": "2026-11-23T04:08:08.458Z",
-      "topics": [
-        "MEM",
-        "PKG",
-        "TST"
-      ],
-      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
-    },
-    {
-      "id": "b44e333733c5e700c658",
-      "source_id": "skhynix",
-      "source_name": "SK hynix 뉴스룸",
-      "title": "“Building the Future AI Ecosystem Around Memory”: SK hynix Presents Its Technology Vision at Super Computing 2026",
-      "url": "https://news.skhynix.com/en/sc26-ai-hpc-exhibition-9/",
-      "published_at": "2026-11-20T07:35:01.000Z",
-      "date_kind": "published",
-      "first_seen_at": "2026-11-23T04:08:08.458Z",
-      "topics": [
-        "MEM",
-        "PKG",
-        "TST"
-      ],
-      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
-    },
-    {
-      "id": "8efda404bad4c3c0665c",
-      "source_id": "skhynix",
-      "source_name": "SK hynix 뉴스룸",
-      "title": "“Building the Future AI Ecosystem Around Memory”: SK hynix Presents Its Technology Vision at Super Computing 2026",
-      "url": "https://news.skhynix.com/en/sc26-ai-hpc-exhibition-8/",
-      "published_at": "2026-11-20T07:04:31.000Z",
-      "date_kind": "published",
-      "first_seen_at": "2026-11-23T04:08:08.458Z",
-      "topics": [
-        "MEM",
-        "PKG",
-        "TST"
-      ],
-      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
-    },
-    {
-      "id": "fc284bc56b717a07bcfc",
-      "source_id": "skhynix",
-      "source_name": "SK hynix 뉴스룸",
-      "title": "“Building the Future AI Ecosystem Around Memory”: SK hynix Presents Its Technology Vision at Super Computing 2026",
-      "url": "https://news.skhynix.com/en/sc26-ai-hpc-exhibition-7/",
-      "published_at": "2026-11-20T07:03:03.000Z",
-      "date_kind": "published",
-      "first_seen_at": "2026-11-23T04:08:08.458Z",
-      "topics": [
-        "MEM",
-        "PKG",
-        "TST"
-      ],
-      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
-    },
-    {
-      "id": "98f211c804ee0520025e",
-      "source_id": "skhynix",
-      "source_name": "SK hynix 뉴스룸",
-      "title": "“Building the Future AI Ecosystem Around Memory”: SK hynix Presents Its Technology Vision at Super Computing 2026",
-      "url": "https://news.skhynix.com/en/sc26-ai-hpc-exhibition-6/",
-      "published_at": "2026-11-20T07:01:36.000Z",
-      "date_kind": "published",
-      "first_seen_at": "2026-11-23T04:08:08.458Z",
-      "topics": [
-        "MEM",
-        "PKG",
-        "TST"
-      ],
-      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
-    },
-    {
-      "id": "0edac830039de50694ef",
-      "source_id": "skhynix",
-      "source_name": "SK hynix 뉴스룸",
-      "title": "“Building the Future AI Ecosystem Around Memory”: SK hynix Presents Its Technology Vision at Super Computing 2026",
-      "url": "https://news.skhynix.com/en/sc26-ai-hpc-exhibition-5/",
-      "published_at": "2026-11-20T06:59:38.000Z",
-      "date_kind": "published",
-      "first_seen_at": "2026-11-23T04:08:08.458Z",
-      "topics": [
-        "MEM",
-        "PKG",
-        "TST"
       ],
       "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
     },
@@ -540,8 +556,8 @@
       "name": "OpenROAD 공식 릴리스",
       "url": "https://github.com/The-OpenROAD-Project/OpenROAD/releases.atom",
       "status": "ok",
-      "checked_at": "2026-12-07T04:43:50.417Z",
-      "last_success_at": "2026-12-07T04:43:50.417Z",
+      "checked_at": "2026-12-14T11:06:13.194Z",
+      "last_success_at": "2026-12-14T11:06:13.194Z",
       "entries": 8,
       "error": null
     },
@@ -550,9 +566,9 @@
       "name": "Samsung 뉴스룸",
       "url": "https://news.samsung.com/global/feed",
       "status": "ok",
-      "checked_at": "2026-12-07T04:43:50.417Z",
-      "last_success_at": "2026-12-07T04:43:50.417Z",
-      "entries": 1,
+      "checked_at": "2026-12-14T11:06:13.194Z",
+      "last_success_at": "2026-12-14T11:06:13.194Z",
+      "entries": 2,
       "error": null
     },
     {
@@ -560,8 +576,8 @@
       "name": "Semiconductor Engineering",
       "url": "https://semiengineering.com/feed/",
       "status": "ok",
-      "checked_at": "2026-12-07T04:43:50.417Z",
-      "last_success_at": "2026-12-07T04:43:50.417Z",
+      "checked_at": "2026-12-14T11:06:13.194Z",
+      "last_success_at": "2026-12-14T11:06:13.194Z",
       "entries": 8,
       "error": null
     },
@@ -570,8 +586,8 @@
       "name": "SK hynix 뉴스룸",
       "url": "https://news.skhynix.com/feed/",
       "status": "ok",
-      "checked_at": "2026-12-07T04:43:50.417Z",
-      "last_success_at": "2026-12-07T04:43:50.417Z",
+      "checked_at": "2026-12-14T11:06:13.194Z",
+      "last_success_at": "2026-12-14T11:06:13.194Z",
       "entries": 8,
       "error": null
     },
@@ -580,8 +596,8 @@
       "name": "Yosys 공식 릴리스",
       "url": "https://github.com/YosysHQ/yosys/releases.atom",
       "status": "ok",
-      "checked_at": "2026-12-07T04:43:50.417Z",
-      "last_success_at": "2026-12-07T04:43:50.417Z",
+      "checked_at": "2026-12-14T11:06:13.194Z",
+      "last_success_at": "2026-12-14T11:06:13.194Z",
       "entries": 8,
       "error": null
     }
