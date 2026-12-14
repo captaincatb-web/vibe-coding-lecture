@@ -1,0 +1,104 @@
+/* 머리글·왼쪽 메뉴: 본 사이트(소부장 분석)·뉴스레터와 같은 구조 (sobujang-news src/site.py 의 _layout 기준) */
+body:has(> .layout) { padding-left: 0; padding-right: 0; }
+.site-head {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 18px;
+  min-height: 68px;
+  padding: 10px clamp(16px, 3vw, 40px);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--fg);
+}
+.site-head .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--fg); text-decoration: none; white-space: nowrap; }
+.site-head .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--accent); color: var(--paper); font-size: 15px; }
+.site-head .brand-name { font-size: 18px; font-weight: 800; letter-spacing: -.03em; }
+.site-head .site-home-label { padding: 5px 8px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 700; line-height: 1.2; }
+.gnb { justify-self: end; }
+.gnb ul { list-style: none; margin: 0; padding: 0; }
+.site-primary { display: flex; align-items: center; gap: 4px; }
+.site-primary > li > a,
+.site-menu-section summary {
+  display: flex; align-items: center; gap: 5px; min-height: 40px; padding: 0 11px; border-radius: 10px;
+  color: var(--muted); font: 700 15px/1.4 var(--sans); text-decoration: none; white-space: nowrap; cursor: pointer; list-style: none;
+}
+.site-menu-section summary::-webkit-details-marker { display: none; }
+.site-primary > li > a:hover,
+.site-primary > li > a[aria-current],
+.site-menu-section summary:hover,
+.site-menu-section details[open] > summary,
+.site-menu-section .site-section-active > summary { background: var(--accent-soft); color: var(--accent); }
+.site-menu-section { position: relative; }
+.site-subnav {
+  position: absolute; top: 100%; left: 0; z-index: 20; display: grid; gap: 2px; min-width: 190px; padding: 6px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--paper); box-shadow: 0 10px 26px #101a1720;
+}
+.site-subnav a { display: flex; align-items: center; min-height: 40px; padding: 7px 11px; border-radius: 7px; color: var(--muted); font-size: 14px; text-decoration: none; white-space: nowrap; }
+.site-subnav a:hover,
+.site-subnav a[aria-current] { background: var(--accent-soft); color: var(--accent); }
+.site-subnav a[aria-current] { font-weight: 700; }
+.head-actions { display: flex; align-items: center; gap: 6px; }
+.head-search,
+.library-theme {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 12px;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--fg);
+  font: 700 14px/1.4 var(--sans); text-decoration: none; white-space: nowrap; cursor: pointer;
+}
+.library-theme { width: 40px; padding: 0; font: 19px/1 system-ui, sans-serif; }
+.head-search:hover,
+.library-theme:hover { background: var(--accent-soft); color: var(--accent); }
+.site-head :focus-visible,
+.side :focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* 왼쪽 메뉴 */
+.side-toggle { position: fixed; top: 50%; left: 239px; transform: translateY(-50%); z-index: 30; display: flex; align-items: center; justify-content: center; width: 30px; height: 72px; padding: 0; border: 1px solid var(--line); border-left: 0; border-radius: 0 14px 14px 0; background: var(--paper); color: var(--accent); font: 700 22px/1 system-ui, sans-serif; cursor: pointer; box-shadow: 3px 0 10px #1018101a; }
+.side-toggle:hover { background: var(--accent-soft); }
+@media (min-width: 901px) {
+  html.side-collapsed .side > *:not(.side-toggle) { display: none; }
+  html.side-collapsed .side { padding: 0; }
+  html.side-collapsed .layout { grid-template-columns: 20px minmax(0, 1fr); }
+}
+.layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); align-items: start; }
+.layout > main.wrap { min-width: 0; width: 100%; max-width: 1640px; margin: 0; padding: 28px clamp(20px, 2.2vw, 36px) 64px; }
+.side {
+  position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 16px 12px;
+  border-right: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 96%, transparent);
+}
+.side ul { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 2px; }
+.side-title { margin: 14px 10px 6px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.side-title:first-child { margin-top: 4px; }
+.side a { display: flex; align-items: center; min-height: 40px; padding: 8px 12px; border-radius: 12px; color: var(--muted); font-size: 15px; font-weight: 600; text-decoration: none; }
+.side a:hover,
+.side a[aria-current] { background: var(--accent-soft); color: var(--accent); }
+.side a[aria-current] { font-weight: 700; }
+.side-note { margin: 16px 10px 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+
+@media (max-width: 1100px) {
+  .site-primary > li > a,
+  .site-menu-section summary { padding: 0 8px; font-size: 14px; }
+}
+@media (max-width: 900px) {
+  .site-head { grid-template-columns: minmax(0, 1fr) auto; }
+  .gnb { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; overflow-x: auto; scrollbar-width: none; }
+  .site-subnav { position: fixed; left: 16px; right: 16px; top: auto; }
+  .layout { display: block; }
+  .side { position: static; height: auto; display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; border-right: 0; border-bottom: 1px solid var(--line); scrollbar-width: none; }
+  .side-title,
+  .side-note,
+  .side-toggle { display: none; }
+  .side ul { display: flex; gap: 6px; margin: 0; flex: none; }
+  .side a { white-space: nowrap; min-height: 38px; padding: 6px 12px; font-size: 14px; border: 1px solid var(--line); }
+  .layout > main.wrap { padding: 22px 16px 56px; }
+}
+@media (max-width: 380px) {
+  .site-head .brand-name { font-size: 16px; }
+  .site-head .site-home-label { display: none; }
+}
+@media print {
+  .site-head,
+  .side { display: none; }
+  .layout { display: block; }
+}

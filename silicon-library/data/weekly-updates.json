@@ -1,0 +1,605 @@
+{
+  "version": 1,
+  "as_of": "2026-12-14",
+  "last_attempt_at": "2026-12-14T11:06:13.194Z",
+  "last_success_at": "2026-12-14T11:06:13.194Z",
+  "last_content_change_at": "2026-12-14T11:06:13.194Z",
+  "schedule": "매주 월요일 오전 9시 (한국 시간)",
+  "entries": [
+    {
+      "id": "911133cc21437aaf75f1",
+      "source_id": "semiengineering",
+      "source_name": "Semiconductor Engineering",
+      "title": "New Approaches Open The Door To Mass-Market Chiplets",
+      "url": "https://semiengineering.com/new-approaches-open-the-door-to-mass-market-chiplets/",
+      "published_at": "2026-12-14T08:01:03.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-14T11:06:13.194Z",
+      "topics": [
+        "IND"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "45e5d7c2bf855f45ff11",
+      "source_id": "samsung",
+      "source_name": "Samsung 뉴스룸",
+      "title": "[Interview] Making TV Viewing More Inclusive for Everyone: How Sensory-Friendly Mode Is Transforming the Viewing Experience",
+      "url": "https://news.samsung.com/global/interview-making-tv-viewing-more-inclusive-for-everyone-how-sensory-friendly-mode-is-transforming-the-viewing-experience",
+      "published_at": "2026-12-14T08:00:00.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-14T11:06:13.194Z",
+      "topics": [
+        "IND",
+        "MEM"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "a7d65fcaeb5672777c19",
+      "source_id": "semiengineering",
+      "source_name": "Semiconductor Engineering",
+      "title": "Integration Of MicroLED Chiplets Using Fluidic Self-Assembly",
+      "url": "https://semiengineering.com/integration-of-microled-chiplets-using-fluidic-self-assembly/",
+      "published_at": "2026-12-14T00:19:15.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-14T11:06:13.194Z",
+      "topics": [
+        "IND"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "c8eb34a6d755aa8128f5",
+      "source_id": "semiengineering",
+      "source_name": "Semiconductor Engineering",
+      "title": "Sandboxed AI Agents Discover GPU Side Channels For Communication",
+      "url": "https://semiengineering.com/sandboxed-ai-agents-discover-gpu-side-channels-for-communication/",
+      "published_at": "2026-12-14T00:10:34.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-14T11:06:13.194Z",
+      "topics": [
+        "IND"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "fdf870246711b3db72d5",
+      "source_id": "semiengineering",
+      "source_name": "Semiconductor Engineering",
+      "title": "Accelerating Processing-Using-DRAM Through Dynamic Number Representation Selection (ETH Zurich, NYU)",
+      "url": "https://semiengineering.com/accelerating-processing-using-dram-through-dynamic-number-representation-selection-eth-zurich-nyu/",
+      "published_at": "2026-12-14T00:02:00.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-14T11:06:13.194Z",
+      "topics": [
+        "IND",
+        "MEM"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "2d031c017ce5e8101961",
+      "source_id": "semiengineering",
+      "source_name": "Semiconductor Engineering",
+      "title": "Accelerating Parallel RTL Simulation With Wafer-Scale Spatial Architectures (U. of Toronto, Cerebras Systems)",
+      "url": "https://semiengineering.com/accelerating-parallel-rtl-simulation-with-wafer-scale-spatial-architectures-u-of-toronto-cerebras-systems/",
+      "published_at": "2026-12-13T23:54:54.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-14T11:06:13.194Z",
+      "topics": [
+        "IND"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "cf81c3946c9f04314654",
+      "source_id": "semiengineering",
+      "source_name": "Semiconductor Engineering",
+      "title": "The Integration Of HBF Into GPU Memory Systems For MoE inference (Oxford)",
+      "url": "https://semiengineering.com/the-integration-of-hbf-into-gpu-memory-systems-for-moe-inference-oxford/",
+      "published_at": "2026-12-13T23:45:18.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-14T11:06:13.194Z",
+      "topics": [
+        "IND",
+        "MEM"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "d1e320bd680284296ac0",
+      "source_id": "skhynix",
+      "source_name": "SK hynix 뉴스룸",
+      "title": "SK hynix Wins Major Honor at GSA Awards for Second Consecutive Year",
+      "url": "https://news.skhynix.com/en/gsa-awards-2026-winner/",
+      "published_at": "2026-12-12T23:30:00.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-14T11:06:13.194Z",
+      "topics": [
+        "MEM",
+        "PKG",
+        "TST"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "5d5552dc064da94e475f",
+      "source_id": "semiengineering",
+      "source_name": "Semiconductor Engineering",
+      "title": "Chip Industry Week In Review",
+      "url": "https://semiengineering.com/chip-industry-week-in-review-167/",
+      "published_at": "2026-12-11T08:01:36.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-14T11:06:13.194Z",
+      "topics": [
+        "IND"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "78f752d6a5856e018318",
+      "source_id": "semiengineering",
+      "source_name": "Semiconductor Engineering",
+      "title": "From Polygons Back To Geometry: Completing The Silicon Photonics Verification Flow",
+      "url": "https://semiengineering.com/from-polygons-back-to-geometry-completing-the-silicon-photonics-verification-flow/",
+      "published_at": "2026-12-11T08:01:00.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-14T11:06:13.194Z",
+      "topics": [
+        "IND"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "02ad32b1e54355a6c5d3",
+      "source_id": "skhynix",
+      "source_name": "SK hynix 뉴스룸",
+      "title": "[Tech Note] Powering real-time decisions in robots: memory for the era of physical AI",
+      "url": "https://news.skhynix.com/en/tech-note-series-ep4-8/",
+      "published_at": "2026-12-10T01:11:54.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-14T11:06:13.194Z",
+      "topics": [
+        "MEM",
+        "PKG",
+        "TST"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "c1d81531192050c731fe",
+      "source_id": "skhynix",
+      "source_name": "SK hynix 뉴스룸",
+      "title": "[Tech Note] Powering real-time decisions in robots: memory for the era of physical AI",
+      "url": "https://news.skhynix.com/en/tech-note-series-ep4-7/",
+      "published_at": "2026-12-10T01:10:05.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-14T11:06:13.194Z",
+      "topics": [
+        "MEM",
+        "PKG",
+        "TST"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "4bbfe370febf8adfc0d4",
+      "source_id": "skhynix",
+      "source_name": "SK hynix 뉴스룸",
+      "title": "[Tech Note] Powering real-time decisions in robots: memory for the era of physical AI",
+      "url": "https://news.skhynix.com/en/tech-note-series-ep4-6/",
+      "published_at": "2026-12-10T01:07:01.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-14T11:06:13.194Z",
+      "topics": [
+        "MEM",
+        "PKG",
+        "TST"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "f95d41b03f585d993862",
+      "source_id": "skhynix",
+      "source_name": "SK hynix 뉴스룸",
+      "title": "[Tech Note] Powering real-time decisions in robots: memory for the era of physical AI",
+      "url": "https://news.skhynix.com/en/tech-note-series-ep4-5/",
+      "published_at": "2026-12-10T01:04:07.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-14T11:06:13.194Z",
+      "topics": [
+        "MEM",
+        "PKG",
+        "TST"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "f2f73d1757ace4107916",
+      "source_id": "skhynix",
+      "source_name": "SK hynix 뉴스룸",
+      "title": "[Tech Note] Powering real-time decisions in robots: memory for the era of physical AI",
+      "url": "https://news.skhynix.com/en/tech-note-series-ep4-4/",
+      "published_at": "2026-12-10T01:02:14.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-14T11:06:13.194Z",
+      "topics": [
+        "MEM",
+        "PKG",
+        "TST"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "3c9d0d72987ca8a218ec",
+      "source_id": "skhynix",
+      "source_name": "SK hynix 뉴스룸",
+      "title": "[Tech Note] Powering real-time decisions in robots: memory for the era of physical AI",
+      "url": "https://news.skhynix.com/en/tech-note-series-ep4-3/",
+      "published_at": "2026-12-10T01:00:11.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-14T11:06:13.194Z",
+      "topics": [
+        "MEM",
+        "PKG",
+        "TST"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "cac89caeb9f8802a2e87",
+      "source_id": "skhynix",
+      "source_name": "SK hynix 뉴스룸",
+      "title": "[Tech Note] Powering real-time decisions in robots: memory for the era of physical AI",
+      "url": "https://news.skhynix.com/en/tech-note-series-ep4-2/",
+      "published_at": "2026-12-10T00:57:16.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-14T11:06:13.194Z",
+      "topics": [
+        "MEM",
+        "PKG",
+        "TST"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "b201fed62b79da34e64a",
+      "source_id": "samsung",
+      "source_name": "Samsung 뉴스룸",
+      "title": "Samsung Electronics Announces New Leadership",
+      "url": "https://news.samsung.com/global/samsung-electronics-announces-new-leadership-5",
+      "published_at": "2026-11-20T09:01:00.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-11-23T04:08:08.458Z",
+      "topics": [
+        "IND",
+        "MEM"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "01c4c15a185ab84f5d17",
+      "source_id": "yosys",
+      "source_name": "Yosys 공식 릴리스",
+      "title": "Yosys 0.71",
+      "url": "https://github.com/YosysHQ/yosys/releases/tag/v0.71",
+      "published_at": "2026-11-12T07:41:57.000Z",
+      "date_kind": "updated",
+      "first_seen_at": "2026-11-16T03:17:42.905Z",
+      "topics": [
+        "IND",
+        "PRC"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "b697f2f6ddfd3e2763c7",
+      "source_id": "yosys",
+      "source_name": "Yosys 공식 릴리스",
+      "title": "Yosys 0.70",
+      "url": "https://github.com/YosysHQ/yosys/releases/tag/v0.70",
+      "published_at": "2026-10-13T09:20:48.000Z",
+      "date_kind": "updated",
+      "first_seen_at": "2026-11-08T10:20:58.094Z",
+      "topics": [
+        "IND",
+        "PRC"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "53923bd4c7b08f13dc4e",
+      "source_id": "openroad",
+      "source_name": "OpenROAD 공식 릴리스",
+      "title": "26Q4",
+      "url": "https://github.com/The-OpenROAD-Project/OpenROAD/releases/tag/26Q4",
+      "published_at": "2026-10-01T00:02:27.000Z",
+      "date_kind": "updated",
+      "first_seen_at": "2026-11-08T10:20:58.094Z",
+      "topics": [
+        "IND",
+        "PRC"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "60632f82657e7f863b11",
+      "source_id": "yosys",
+      "source_name": "Yosys 공식 릴리스",
+      "title": "Yosys 0.69",
+      "url": "https://github.com/YosysHQ/yosys/releases/tag/v0.69",
+      "published_at": "2026-09-09T05:58:40.000Z",
+      "date_kind": "updated",
+      "first_seen_at": "2026-11-08T10:20:58.094Z",
+      "topics": [
+        "IND",
+        "PRC"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "f244c9752922f0c6c2ff",
+      "source_id": "samsung",
+      "source_name": "Samsung 뉴스룸",
+      "title": "Samsung and Mistral AI Announce Strategic Partnership for Intelligence-Driven Semiconductor Infrastructure",
+      "url": "https://news.samsung.com/global/samsung-and-mistral-ai-announce-strategic-partnership-for-intelligence-driven-semiconductor-infrastructure",
+      "published_at": "2026-09-09T01:00:00.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-11-08T10:36:50.925Z",
+      "topics": [
+        "IND",
+        "MEM"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "3e6fd5cdc55fee7ef227",
+      "source_id": "samsung",
+      "source_name": "Samsung 뉴스룸",
+      "title": "Samsung Electronics and ASML Expand Strategic Collaboration for Next-Generation Semiconductor Manufacturing",
+      "url": "https://news.samsung.com/global/samsung-electronics-and-asml-expand-strategic-collaboration-for-next-generation-semiconductor-manufacturing",
+      "published_at": "2026-09-08T15:03:00.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-11-08T10:36:50.925Z",
+      "topics": [
+        "IND",
+        "MEM",
+        "PRC"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "92b8a70de8c8229db86f",
+      "source_id": "yosys",
+      "source_name": "Yosys 공식 릴리스",
+      "title": "Yosys 0.68",
+      "url": "https://github.com/YosysHQ/yosys/releases/tag/v0.68",
+      "published_at": "2026-08-05T06:08:26.000Z",
+      "date_kind": "updated",
+      "first_seen_at": "2026-11-08T10:20:58.094Z",
+      "topics": [
+        "IND",
+        "PRC"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "ce3f245827e5f9219838",
+      "source_id": "yosys",
+      "source_name": "Yosys 공식 릴리스",
+      "title": "Yosys 0.67",
+      "url": "https://github.com/YosysHQ/yosys/releases/tag/v0.67",
+      "published_at": "2026-07-09T09:12:38.000Z",
+      "date_kind": "updated",
+      "first_seen_at": "2026-11-08T10:20:58.094Z",
+      "topics": [
+        "IND",
+        "PRC"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "62789b88677b928ffc45",
+      "source_id": "openroad",
+      "source_name": "OpenROAD 공식 릴리스",
+      "title": "26Q3",
+      "url": "https://github.com/The-OpenROAD-Project/OpenROAD/releases/tag/26Q3",
+      "published_at": "2026-07-01T00:22:53.000Z",
+      "date_kind": "updated",
+      "first_seen_at": "2026-11-08T10:20:58.094Z",
+      "topics": [
+        "IND",
+        "PRC"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "d1136585a288a52e846d",
+      "source_id": "yosys",
+      "source_name": "Yosys 공식 릴리스",
+      "title": "Yosys 0.66",
+      "url": "https://github.com/YosysHQ/yosys/releases/tag/v0.66",
+      "published_at": "2026-06-01T16:22:15.000Z",
+      "date_kind": "updated",
+      "first_seen_at": "2026-11-08T10:20:58.094Z",
+      "topics": [
+        "IND",
+        "PRC"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "afb8a282fb128d16a22c",
+      "source_id": "yosys",
+      "source_name": "Yosys 공식 릴리스",
+      "title": "Yosys 0.65",
+      "url": "https://github.com/YosysHQ/yosys/releases/tag/v0.65",
+      "published_at": "2026-05-12T10:30:49.000Z",
+      "date_kind": "updated",
+      "first_seen_at": "2026-11-08T10:20:58.094Z",
+      "topics": [
+        "IND",
+        "PRC"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "8ea9c879049e70b6c5d7",
+      "source_id": "yosys",
+      "source_name": "Yosys 공식 릴리스",
+      "title": "Yosys 0.64",
+      "url": "https://github.com/YosysHQ/yosys/releases/tag/v0.64",
+      "published_at": "2026-04-09T05:35:52.000Z",
+      "date_kind": "updated",
+      "first_seen_at": "2026-11-08T10:20:58.094Z",
+      "topics": [
+        "IND",
+        "PRC"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "fd56b49f9feba296020d",
+      "source_id": "openroad",
+      "source_name": "OpenROAD 공식 릴리스",
+      "title": "26Q2",
+      "url": "https://github.com/The-OpenROAD-Project/OpenROAD/releases/tag/26Q2",
+      "published_at": "2026-04-07T14:48:38.000Z",
+      "date_kind": "updated",
+      "first_seen_at": "2026-11-08T10:20:58.094Z",
+      "topics": [
+        "IND",
+        "PRC"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "44e54258a9da420f8b5a",
+      "source_id": "openroad",
+      "source_name": "OpenROAD 공식 릴리스",
+      "title": "26Q1",
+      "url": "https://github.com/The-OpenROAD-Project/OpenROAD/releases/tag/26Q1",
+      "published_at": "2026-01-26T14:58:18.000Z",
+      "date_kind": "updated",
+      "first_seen_at": "2026-11-08T10:20:58.094Z",
+      "topics": [
+        "IND",
+        "PRC"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "b17e2f9194800a8b03a1",
+      "source_id": "openroad",
+      "source_name": "OpenROAD 공식 릴리스",
+      "title": "24Q3: Merge pull request #5704 from titan73/master",
+      "url": "https://github.com/The-OpenROAD-Project/OpenROAD/releases/tag/24Q3",
+      "published_at": "2024-09-10T17:31:58.000Z",
+      "date_kind": "updated",
+      "first_seen_at": "2026-11-08T10:20:58.094Z",
+      "topics": [
+        "IND",
+        "PRC"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "93a64bf661568eee7f29",
+      "source_id": "openroad",
+      "source_name": "OpenROAD 공식 릴리스",
+      "title": "v2.0",
+      "url": "https://github.com/The-OpenROAD-Project/OpenROAD/releases/tag/v2.0",
+      "published_at": "2021-07-16T21:30:52.000Z",
+      "date_kind": "updated",
+      "first_seen_at": "2026-11-08T10:20:58.094Z",
+      "topics": [
+        "IND",
+        "PRC"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "e1b15db51fd8e3baa985",
+      "source_id": "openroad",
+      "source_name": "OpenROAD 공식 릴리스",
+      "title": "2021_03_09_stable",
+      "url": "https://github.com/The-OpenROAD-Project/OpenROAD/releases/tag/2021_03_09_stable",
+      "published_at": "2021-03-09T18:14:44.000Z",
+      "date_kind": "updated",
+      "first_seen_at": "2026-11-08T10:20:58.094Z",
+      "topics": [
+        "IND",
+        "PRC"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "111810e31e06972bf72d",
+      "source_id": "openroad",
+      "source_name": "OpenROAD 공식 릴리스",
+      "title": "v1.0rc2",
+      "url": "https://github.com/The-OpenROAD-Project/OpenROAD/releases/tag/v1.0rc2",
+      "published_at": "2020-10-17T05:00:16.000Z",
+      "date_kind": "updated",
+      "first_seen_at": "2026-11-08T10:20:58.094Z",
+      "topics": [
+        "IND",
+        "PRC"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    }
+  ],
+  "sources": [
+    {
+      "id": "openroad",
+      "name": "OpenROAD 공식 릴리스",
+      "url": "https://github.com/The-OpenROAD-Project/OpenROAD/releases.atom",
+      "status": "ok",
+      "checked_at": "2026-12-14T11:06:13.194Z",
+      "last_success_at": "2026-12-14T11:06:13.194Z",
+      "entries": 8,
+      "error": null
+    },
+    {
+      "id": "samsung",
+      "name": "Samsung 뉴스룸",
+      "url": "https://news.samsung.com/global/feed",
+      "status": "ok",
+      "checked_at": "2026-12-14T11:06:13.194Z",
+      "last_success_at": "2026-12-14T11:06:13.194Z",
+      "entries": 2,
+      "error": null
+    },
+    {
+      "id": "semiengineering",
+      "name": "Semiconductor Engineering",
+      "url": "https://semiengineering.com/feed/",
+      "status": "ok",
+      "checked_at": "2026-12-14T11:06:13.194Z",
+      "last_success_at": "2026-12-14T11:06:13.194Z",
+      "entries": 8,
+      "error": null
+    },
+    {
+      "id": "skhynix",
+      "name": "SK hynix 뉴스룸",
+      "url": "https://news.skhynix.com/feed/",
+      "status": "ok",
+      "checked_at": "2026-12-14T11:06:13.194Z",
+      "last_success_at": "2026-12-14T11:06:13.194Z",
+      "entries": 8,
+      "error": null
+    },
+    {
+      "id": "yosys",
+      "name": "Yosys 공식 릴리스",
+      "url": "https://github.com/YosysHQ/yosys/releases.atom",
+      "status": "ok",
+      "checked_at": "2026-12-14T11:06:13.194Z",
+      "last_success_at": "2026-12-14T11:06:13.194Z",
+      "entries": 8,
+      "error": null
+    }
+  ]
+}
