@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>기본기 2 — Git & GitHub으로 변경 관리</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/theme/black.min.css">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<a class="home-link" href="../index.html">&larr; 허브로</a>
+<div class="reveal">
+<div class="slides">
+
+  <section>
+    <span class="kicker">기본기 2 · 40분</span>
+    <h1>Git &amp; GitHub으로<br/>변경 관리하기</h1>
+    <p class="muted">AI가 바꾼 내용을 안전하게 추적하고 되돌리는 법</p>
+  </section>
+
+  <section>
+    <h2>왜 꼭 필요한가</h2>
+    <p>AI는 빠르게, 그리고 여러 파일을 한 번에 바꿉니다.</p>
+    <p>"방금 뭐가 바뀐 거지?", "어제 멀쩡했던 버전으로 돌아가고 싶다" —<br/>
+    이 질문에 바로 답할 수 있어야 안심하고 맡길 수 있습니다.</p>
+  </section>
+
+  <section>
+    <h2>Git = 작업의 스냅샷 기록</h2>
+    <p>파일이 바뀔 때마다 "이 시점"을 저장해두는 도구입니다.</p>
+    <div class="card-grid" style="--cols:1">
+      <div class="card"><h4>커밋(commit)</h4><p>지금 상태를 하나의 스냅샷으로 저장</p></div>
+      <div class="card"><h4>되돌리기</h4><p>원하는 과거 스냅샷으로 복원</p></div>
+      <div class="card"><h4>비교(diff)</h4><p>두 시점 사이에 뭐가 달라졌는지 확인</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>GitHub = 스냅샷의 저장소</h2>
+    <p>내 컴퓨터뿐 아니라 팀이 함께 보는 온라인 보관함입니다.</p>
+    <ul>
+      <li>다른 사람과 같은 파일을 안전하게 나눠 작업</li>
+      <li>누가, 언제, 무엇을 바꿨는지 이력이 남음</li>
+      <li>문제가 생기면 공용 저장소 기준으로 되돌릴 수 있음</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>하루 흐름, 이렇게 가져가세요</h2>
+    <pre><code># 1. 작업 시작 전, 현재 상태 저장
+git add .
+git commit -m "DRM 정리 작업 전 저장"
+
+# 2. Claude Code에게 작업 지시
+claude
+
+# 3. 결과 확인 후, 바뀐 내용 저장
+git add .
+git commit -m "Metal Layer 정렬 및 노란색 표시 추가"</code></pre>
+  </section>
+
+  <section>
+    <h2>뭐가 바뀌었는지 보기</h2>
+    <pre><code>git diff</code></pre>
+    <p class="muted">AI가 어떤 셀·어떤 줄을 건드렸는지 한눈에 비교해서 보여줍니다. 승인하기 전 꼭 확인하세요.</p>
+  </section>
+
+  <section>
+    <h2>마음에 안 들면 되돌리기</h2>
+    <pre><code># 아직 저장(commit) 전이라면
+git checkout -- 파일명
+
+# 이미 저장했다면, 직전 상태로
+git reset --hard HEAD~1</code></pre>
+    <p class="muted"><code>reset --hard</code>는 되돌릴 수 없는 작업입니다 — 실행 전 한 번 더 확인하세요.</p>
+  </section>
+
+  <section>
+    <h2>실습 — 지금 해봅시다</h2>
+    <p><span class="bignum">①</span>작업 폴더에서 <code>git init</code>, 첫 커밋</p>
+    <p><span class="bignum">②</span>Claude Code로 파일 수정 지시</p>
+    <p><span class="bignum">③</span><code>git diff</code>로 변경 확인 후 커밋</p>
+    <p><span class="bignum">④</span>일부러 되돌려보기</p>
+  </section>
+
+  <section>
+    <h2>오늘의 요약</h2>
+    <p>① 작업 전에는 항상 커밋해서 "돌아올 지점"을 남긴다</p>
+    <p>② AI의 변경은 <code>git diff</code>로 확인하고 승인한다</p>
+    <p>③ 마음에 안 들면 언제든 되돌릴 수 있다는 걸 기억한다</p>
+  </section>
+
+  <section>
+    <span class="kicker">여기까지 핵심 4개</span>
+    <h2>맛보기 → 입문 → 프롬프트<br/>→ Git/GitHub, 완료</h2>
+    <p class="muted">다음 세미나(디버깅, 컨텍스트 엔지니어링, 보안)는 곧 추가됩니다.</p>
+    <p><a class="accent2" href="../index.html">허브로 돌아가기 →</a></p>
+  </section>
+
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script>
+  Reveal.initialize({ hash: true, controls: true, progress: true, center: false, transition: 'slide' });
+</script>
+</body>
+</html>

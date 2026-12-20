@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>기본기 1 — 좋은 지시 내리는 법</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/theme/black.min.css">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<a class="home-link" href="../index.html">&larr; 허브로</a>
+<div class="reveal">
+<div class="slides">
+
+  <section>
+    <span class="kicker">기본기 1 · 40분</span>
+    <h1>좋은 지시<br/>내리는 법</h1>
+    <p class="muted">업무 맥락을 AI에게 정확히 전달하는 프롬프트 작성법</p>
+  </section>
+
+  <section>
+    <h2>같은 일, 다른 결과</h2>
+    <div class="before-after">
+      <div class="box before">
+        <span class="label">모호한 지시</span>
+        <p>"이 로그 파일 정리해줘"</p>
+      </div>
+      <div class="box after">
+        <span class="label">구체적 지시</span>
+        <p>"TCAD_run_0912.log에서 Vth, Ion, Ioff 값만 뽑아서<br/>run_summary.xlsx의 날짜별 표에 한 줄로 추가해줘"</p>
+      </div>
+    </div>
+    <p class="muted">결과물의 형태까지 그려서 말하면, 수정 왕복이 줄어듭니다.</p>
+  </section>
+
+  <section>
+    <h2>좋은 지시의 4요소</h2>
+    <div class="card-grid" style="--cols:2">
+      <div class="card"><h4>① 대상</h4><p>어떤 파일, 어떤 범위를 다룰지</p></div>
+      <div class="card"><h4>② 기준</h4><p>무엇을 기준으로 판단/정렬/분류할지</p></div>
+      <div class="card"><h4>③ 형태</h4><p>결과물이 어떤 모습이어야 하는지</p></div>
+      <div class="card"><h4>④ 제약</h4><p>건드리면 안 되는 것, 지켜야 할 규칙</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>예제 — DRM 정리</h2>
+    <pre><code>DRM_v3.xlsx의 "Metal Layer" 시트를 열어서
+
+[기준] Layer 번호 오름차순으로 정렬하고
+[형태] 변경된 행은 노란색으로 표시해줘
+[제약] "비고" 컬럼의 기존 메모는 지우지 마</code></pre>
+  </section>
+
+  <section>
+    <h2>예제 — 리뷰 코멘트 취합</h2>
+    <pre><code>reviews/ 폴더 안의 코멘트 파일 5개를 읽고
+
+[기준] 심각도(Critical/Major/Minor)별로 묶어서
+[형태] 담당자, 모듈명, 코멘트, 상태 컬럼이 있는
+       표 형태 마크다운으로 정리해줘
+[제약] 이미 "Resolved" 표시된 항목은 요약에서 제외</code></pre>
+  </section>
+
+  <section>
+    <h2>처음부터 완벽할 필요 없음</h2>
+    <p><span class="bignum">①</span>일단 지시하고 결과를 본다</p>
+    <p><span class="bignum">②</span>부족한 부분을 짚어 추가로 요청한다</p>
+    <p><span class="bignum">③</span>"이렇게 바꿔줘" 식의 대화로 다듬어간다</p>
+    <p class="muted">한 번에 완성된 프롬프트보다, 대화로 좁혀가는 게 더 빠를 때가 많습니다.</p>
+  </section>
+
+  <section>
+    <h2>자주 하는 실수</h2>
+    <div class="card-grid" style="--cols:1">
+      <div class="card"><h4>❌ "알아서 잘 해줘"</h4><p>판단 기준이 없으면 AI도 추측만 합니다</p></div>
+      <div class="card"><h4>❌ 한 번에 너무 많은 일</h4><p>여러 작업을 한 문장에 섞으면 일부가 누락되기 쉽습니다</p></div>
+      <div class="card"><h4>❌ 결과를 확인 안 하고 바로 사용</h4><p>특히 숫자·단위·수식은 반드시 직접 검산하세요</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>민감 정보는 이렇게</h2>
+    <p>사내 전용 수치(수율, 미공개 스펙 등)는 외부로 나가는 AI 서비스에<br/>그대로 붙여넣지 않습니다.</p>
+    <p class="muted">사내 승인된 도구/환경에서만 실제 데이터를 다루세요. 자세한 기준은 "보안 &amp; 거버넌스" 세미나에서 다룹니다.</p>
+  </section>
+
+  <section>
+    <h2>오늘의 요약</h2>
+    <p>① 대상·기준·형태·제약, 네 가지를 채워서 지시한다</p>
+    <p>② 완벽한 한 문장보다 대화로 다듬는다</p>
+    <p>③ 결과는 반드시 직접 검증한다</p>
+  </section>
+
+  <section>
+    <span class="kicker">다음 단계</span>
+    <h2>AI가 바꾼 내용을<br/>안전하게 관리합니다</h2>
+    <p><a class="accent2" href="github.html">다음: 기본기 2 — Git &amp; GitHub으로 변경 관리 →</a></p>
+  </section>
+
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script>
+  Reveal.initialize({ hash: true, controls: true, progress: true, center: false, transition: 'slide' });
+</script>
+</body>
+</html>

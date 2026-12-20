@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>입문 세미나 — Claude Code로 시작하기</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/theme/black.min.css">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<a class="home-link" href="../index.html">&larr; 허브로</a>
+<div class="reveal">
+<div class="slides">
+
+  <section>
+    <span class="kicker">STEP 1 · 60분</span>
+    <h1>Claude Code로<br/>시작하기</h1>
+    <p class="muted">설치부터 첫 작업 지시까지, 가장 빠른 입문 경로</p>
+  </section>
+
+  <section>
+    <h2>오늘 다룰 것</h2>
+    <p><span class="bignum">1</span>Claude Code가 뭔지, 뭐가 다른지</p>
+    <p><span class="bignum">2</span>설치하고 내 작업 폴더에서 실행하기</p>
+    <p><span class="bignum">3</span>첫 지시 내려보기 — 실습</p>
+    <p><span class="bignum">4</span>결과를 검증하고 되돌리는 법</p>
+  </section>
+
+  <section>
+    <h2>Claude Code란</h2>
+    <p>터미널에서 실행하는 AI 에이전트입니다. 챗봇처럼 답만 주는 게 아니라,</p>
+    <ul>
+      <li>내 폴더의 파일을 <b>직접 읽고</b></li>
+      <li>엑셀·문서·코드를 <b>직접 수정하고</b></li>
+      <li>명령을 <b>직접 실행</b>해서 결과를 확인합니다</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>왜 챗봇이 아니라 에이전트인가</h2>
+    <div class="before-after">
+      <div class="box before">
+        <span class="label">챗봇에게 물어보기</span>
+        <p>"이 코드 뭐가 문제야?" → 답변을 읽고<br/>내가 직접 파일 찾아서 고침</p>
+      </div>
+      <div class="box after">
+        <span class="label">에이전트에게 맡기기</span>
+        <p>"이 에러 고쳐줘" → 파일을 직접 열어<br/>원인 찾고 고친 뒤 결과까지 보여줌</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>설치하기</h2>
+    <pre><code># Node.js가 설치되어 있다면
+npm install -g @anthropic-ai/claude-code
+
+# 설치 확인
+claude --version</code></pre>
+    <p class="muted">사내 PC는 보안 정책에 따라 IT 지원 창구를 통해 설치를 요청하세요.</p>
+  </section>
+
+  <section>
+    <h2>실행하기</h2>
+    <pre><code># 작업할 폴더로 이동
+cd ~/projects/my-drm-sheet
+
+# Claude Code 실행
+claude</code></pre>
+    <p class="muted">실행한 폴더 안의 파일만 읽고 쓸 수 있습니다 — 범위가 제한되어 안전합니다.</p>
+  </section>
+
+  <section>
+    <h2>첫 지시, 이렇게 내려보세요</h2>
+    <pre><code>이 폴더에 있는 DRM.xlsx 파일을 열어서
+"Min Spacing" 컬럼 기준으로 정렬하고
+변경된 규칙에는 "수정됨" 표시를 추가해줘</code></pre>
+    <p class="muted">파일 이름, 기준, 결과물의 형태까지 구체적으로 말할수록 결과가 좋아집니다.</p>
+  </section>
+
+  <section>
+    <h2>AI가 하는 일을 지켜보세요</h2>
+    <ul>
+      <li>어떤 파일을 열었는지</li>
+      <li>무엇을 바꾸려고 하는지</li>
+      <li>실행 전 확인을 요청하는지</li>
+    </ul>
+    <p class="muted">모든 수정·실행 단계는 화면에 그대로 보입니다. 모르는 채로 진행되는 건 없습니다.</p>
+  </section>
+
+  <section>
+    <h2>실습 — 지금 해봅시다</h2>
+    <p><span class="bignum">①</span>본인 작업 폴더에서 <code>claude</code> 실행</p>
+    <p><span class="bignum">②</span>최근 작업한 문서 하나를 정리해 달라고 요청</p>
+    <p><span class="bignum">③</span>AI가 보여주는 변경 사항을 확인 후 승인</p>
+  </section>
+
+  <section>
+    <h2>결과가 마음에 안 들면</h2>
+    <p>변경 전 상태로 쉽게 되돌릴 수 있습니다.</p>
+    <pre><code># Git으로 관리되는 폴더라면
+git checkout -- 파일명
+
+# 아니라면 되돌리기 전에
+# 항상 원본을 복사해두는 습관을 들이세요</code></pre>
+    <p class="muted">되돌리는 법은 다음 세미나 "Git & GitHub"에서 더 자세히 다룹니다.</p>
+  </section>
+
+  <section>
+    <h2>오늘의 요약</h2>
+    <p>① Claude Code는 내 폴더에서 직접 읽고 쓰는 에이전트</p>
+    <p>② 구체적으로 지시할수록 결과가 좋다</p>
+    <p>③ 모든 변경은 눈으로 확인하고 승인한다</p>
+    <p>④ 되돌릴 수 있게 항상 준비해둔다</p>
+  </section>
+
+  <section>
+    <span class="kicker">다음 단계</span>
+    <h2>더 좋은 지시를<br/>내리는 법을 배웁니다</h2>
+    <p><a class="accent2" href="prompt.html">다음: 기본기 1 — 좋은 지시 내리는 법 →</a></p>
+  </section>
+
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script>
+  Reveal.initialize({ hash: true, controls: true, progress: true, center: false, transition: 'slide' });
+</script>
+</body>
+</html>
