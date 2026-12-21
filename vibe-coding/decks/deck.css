@@ -150,3 +150,55 @@
 
 .reveal .progress { color: var(--accent); }
 .reveal .controls { color: var(--muted); }
+
+/* ---- 2026.12 보강: 표 · 출처 · 강조 박스 ---- */
+.reveal table.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 14px;
+  font-size: 0.6em;
+}
+.reveal table.tbl th, .reveal table.tbl td {
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+.reveal table.tbl th { background: #171a20; color: var(--accent2); font-weight: 600; }
+.reveal table.tbl td { background: var(--panel); color: var(--fg); }
+.reveal .src {
+  display: block;
+  margin-top: 18px;
+  font-family: var(--mono);
+  font-size: 0.42em;
+  color: var(--muted);
+}
+.reveal .callout {
+  margin-top: 18px;
+  border: 1px solid #1d4a36;
+  background: #0d1a15;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 0.72em;
+}
+.reveal .callout.warn { border-color: #4a3a1d; background: #201a0d; }
+.reveal .stat-row { display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); gap: 16px; margin-top: 18px; }
+.reveal .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+.reveal .stat b { display: block; font-family: var(--mono); font-size: 1.5em; color: var(--accent); line-height: 1.1; }
+.reveal .stat span { display: block; margin-top: 6px; font-size: 0.6em; color: var(--muted); line-height: 1.4; }
+.reveal .new-tag {
+  font-family: var(--mono); font-size: 0.38em; color: var(--warn);
+  border: 1px solid #4a3a1d; background: #201a0d; padding: 2px 8px; border-radius: 999px;
+  vertical-align: middle; margin-left: 8px;
+}
+
+/* ---- 2026.12 레이아웃 보정: 우측 잘림 · 코드 글자 크기 ---- */
+.reveal .slides section { box-sizing: border-box; }
+.reveal pre { font-size: 0.62em; width: 100%; }
+.reveal pre code { font-size: 1em; max-height: 440px; }
+.reveal h2 { font-size: 1.5em; margin-bottom: 14px; }
+.reveal p, .reveal li { font-size: 0.78em; }
+.reveal .card { padding: 14px 18px; }
+.reveal .card-grid, .reveal .before-after, .reveal .stat-row { margin-top: 14px; }
+.reveal pre { margin: 12px 0; }
+.reveal .stat b.warn { color: var(--warn); }

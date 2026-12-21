@@ -24,6 +24,9 @@
     <p>AI는 빠르게, 그리고 여러 파일을 한 번에 바꿉니다.</p>
     <p>"방금 뭐가 바뀐 거지?", "어제 멀쩡했던 버전으로 돌아가고 싶다" —<br/>
     이 질문에 바로 답할 수 있어야 안심하고 맡길 수 있습니다.</p>
+    <div class="callout warn">AI 생성 코드의 45%가 보안 점검에서 문제를 보였다는 조사도 있습니다. <b>무엇이 바뀌었는지 기록하고 검토하는 습관</b>이 안전장치입니다.
+      <span class="src" style="margin-top:6px">출처: Veracode 2025 GenAI Code Security Report (100여 개 모델 · 80개 과제)</span>
+    </div>
   </section>
 
   <section>
@@ -44,11 +47,26 @@
       <li>누가, 언제, 무엇을 바꿨는지 이력이 남음</li>
       <li>문제가 생기면 공용 저장소 기준으로 되돌릴 수 있음</li>
     </ul>
+    <p class="muted">사내 자료는 회사가 승인한 저장소(사내 GitHub 등)에만 올리세요.</p>
+  </section>
+
+  <section>
+    <span class="kicker">두 겹의 안전장치 <span class="new-tag">NEW</span></span>
+    <h2>체크포인트 vs Git</h2>
+    <table class="tbl">
+      <tr><th></th><th>체크포인트 (<code>/rewind</code>)</th><th>Git</th></tr>
+      <tr><td>무엇을</td><td>Claude가 직접 편집한 파일</td><td>폴더의 모든 변경</td></tr>
+      <tr><td>범위</td><td>현재 대화(세션) 안에서</td><td>영구 기록, 팀과 공유 가능</td></tr>
+      <tr><td>빈틈</td><td>명령어로 바뀐 파일은 복원 안 됨</td><td>커밋해둬야 돌아갈 지점이 생김</td></tr>
+      <tr><td>쓰는 때</td><td>"방금 그거 취소"</td><td>"어제 버전으로", "이력 남기기"</td></tr>
+    </table>
+    <p class="muted" style="margin-top:14px">공식 문서도 체크포인트는 Git과 <b>함께</b> 쓰는 것이지 대체가 아니라고 말합니다.</p>
   </section>
 
   <section>
     <h2>하루 흐름, 이렇게 가져가세요</h2>
-    <pre><code># 1. 작업 시작 전, 현재 상태 저장
+    <pre><code># 1. 작업 시작 전, 깨끗한 상태로 저장
+git status            # 정리 안 된 변경이 없는지 확인
 git add .
 git commit -m "DRM 정리 작업 전 저장"
 
@@ -56,39 +74,99 @@ git commit -m "DRM 정리 작업 전 저장"
 claude
 
 # 3. 결과 확인 후, 바뀐 내용 저장
+git diff
 git add .
-git commit -m "Metal Layer 정렬 및 노란색 표시 추가"</code></pre>
+git commit -m "Metal Layer 정렬 및 변경 행 표시"</code></pre>
+    <p class="muted">작업 전 변경이 없는 '깨끗한 상태'로 시작해야, AI가 바꾼 것만 정확히 보입니다.</p>
+  </section>
+
+  <section>
+    <span class="kicker">말로 시키기 <span class="new-tag">NEW</span></span>
+    <h2>Git 명령, Claude에게 맡겨도 됩니다</h2>
+    <pre><code>> 지금 뭐가 바뀌었는지 요약해줘
+> 바뀐 내용 확인하고 커밋해줘. 메시지는 한국어로
+> 어제 커밋들 중에 DRM 관련된 것만 보여줘
+> 이 변경 취소하고 마지막 커밋 상태로 돌려줘</code></pre>
+    <p class="muted">Claude는 <code>git diff</code>를 읽고 변경 이유가 담긴 커밋 메시지를 씁니다. 단, <b>되돌리기·삭제 계열은 실행 전 내용을 꼭 확인</b>하세요.</p>
   </section>
 
   <section>
     <h2>뭐가 바뀌었는지 보기</h2>
-    <pre><code>git diff</code></pre>
-    <p class="muted">AI가 어떤 셀·어떤 줄을 건드렸는지 한눈에 비교해서 보여줍니다. 승인하기 전 꼭 확인하세요.</p>
+    <pre><code>git status        # 어떤 파일이 바뀌었나
+git diff          # 무엇이 어떻게 바뀌었나
+git log --oneline # 지금까지의 저장 이력</code></pre>
+    <p class="muted">AI가 어떤 줄을 건드렸는지 한눈에 비교해서 보여줍니다. 승인하기 전 꼭 확인하세요.</p>
+    <p class="muted">엑셀처럼 바이너리 파일은 diff가 안 보이므로, "바뀐 셀 목록을 보여줘"라고 Claude에게 요청하세요.</p>
   </section>
 
   <section>
+    <span class="kicker">더 안전한 되돌리기 <span class="new-tag">수정</span></span>
     <h2>마음에 안 들면 되돌리기</h2>
-    <pre><code># 아직 저장(commit) 전이라면
-git checkout -- 파일명
+    <pre><code># 아직 커밋 전: 특정 파일의 변경 취소
+git restore 파일명
 
-# 이미 저장했다면, 직전 상태로
-git reset --hard HEAD~1</code></pre>
-    <p class="muted"><code>reset --hard</code>는 되돌릴 수 없는 작업입니다 — 실행 전 한 번 더 확인하세요.</p>
+# 이미 커밋했다면: 되돌리는 커밋을 새로 만들기
+git revert HEAD</code></pre>
+    <div class="callout warn">
+      <code>git reset --hard</code>는 기록 자체를 지워 <b>복구가 어렵습니다</b>. 입문 단계에서는 이력이 남는 <code>revert</code>를 쓰세요.
+    </div>
+  </section>
+
+  <section>
+    <span class="kicker">실험은 따로 <span class="new-tag">NEW</span></span>
+    <h2>브랜치 = 원본을 지키는 실험실</h2>
+    <pre><code>git switch -c try/new-summary-format   # 실험용 갈래 만들기
+# ... Claude로 마음껏 시도 ...
+git switch main                         # 원래 버전으로 복귀
+git merge try/new-summary-format        # 결과가 좋을 때만 합치기</code></pre>
+    <p class="muted">"새 양식 시도해볼까?" 싶을 땐 브랜치부터. 실패해도 main은 그대로입니다. Claude에게 "새 브랜치 만들어서 해줘"라고 해도 됩니다.</p>
+  </section>
+
+  <section>
+    <span class="kicker">규칙은 한 번만 <span class="new-tag">NEW</span></span>
+    <h2>커밋 규칙을 CLAUDE.md에</h2>
+    <pre><code>## Git 규칙
+- 커밋 메시지: [종류] 한 줄 요약 (예: [수정] DRM Metal 정렬)
+- 종류: 추가 / 수정 / 정리 / 문서
+- main 브랜치에 직접 커밋 금지, 작업은 브랜치에서
+- *_orig.xlsx, *.env 는 커밋하지 말 것</code></pre>
+    <p class="muted">팀 공통 규칙으로 쓰면 누가 시켜도 이력이 같은 형식으로 쌓입니다.</p>
+  </section>
+
+  <section>
+    <span class="kicker">올리면 안 되는 것 <span class="new-tag">NEW</span></span>
+    <h2><code>.gitignore</code>로 미리 막기</h2>
+    <pre><code># .gitignore
+*.env            # 접속 정보·키
+*_confidential*  # 대외비 표시 파일
+raw_data/        # 원본 측정 데이터
+CLAUDE.local.md  # 개인 메모·설정</code></pre>
+    <p class="muted">한 번 커밋되어 공유된 비밀정보는 지워도 이력에 남습니다. <b>처음부터 안 올리는 것</b>이 유일하게 확실한 방법입니다.</p>
+  </section>
+
+  <section>
+    <span class="kicker">심화 맛보기</span>
+    <h2>여러 작업을 동시에 — worktree</h2>
+    <pre><code>claude --worktree drm-cleanup     # 독립된 작업 폴더에서 세션 시작</code></pre>
+    <p>같은 저장소를 여러 갈래로 펼쳐 놓고, 각각 다른 Claude 세션에 맡기는 방식입니다.</p>
+    <p class="muted">기본기가 익숙해진 뒤 시도하세요. 서로 다른 작업이 섞이지 않아 병렬 작업에 유용합니다.</p>
+    <span class="src">출처: Claude Code 공식 Best practices — Run sessions in parallel</span>
   </section>
 
   <section>
     <h2>실습 — 지금 해봅시다</h2>
     <p><span class="bignum">①</span>작업 폴더에서 <code>git init</code>, 첫 커밋</p>
-    <p><span class="bignum">②</span>Claude Code로 파일 수정 지시</p>
-    <p><span class="bignum">③</span><code>git diff</code>로 변경 확인 후 커밋</p>
-    <p><span class="bignum">④</span>일부러 되돌려보기</p>
+    <p><span class="bignum">②</span><code>git switch -c try/practice</code>로 실험 브랜치 만들기</p>
+    <p><span class="bignum">③</span>Claude Code로 파일 수정 → "바뀐 내용 요약하고 커밋해줘"</p>
+    <p><span class="bignum">④</span><code>git revert HEAD</code>로 일부러 되돌려보기</p>
   </section>
 
   <section>
     <h2>오늘의 요약</h2>
-    <p>① 작업 전에는 항상 커밋해서 "돌아올 지점"을 남긴다</p>
+    <p>① 작업 전 <b>깨끗한 상태로 커밋</b>해서 돌아올 지점을 남긴다</p>
     <p>② AI의 변경은 <code>git diff</code>로 확인하고 승인한다</p>
-    <p>③ 마음에 안 들면 언제든 되돌릴 수 있다는 걸 기억한다</p>
+    <p>③ 되돌리기는 <code>restore</code> · <code>revert</code>, 실험은 브랜치에서</p>
+    <p>④ 비밀정보는 <code>.gitignore</code>로 처음부터 막는다</p>
   </section>
 
   <section>
