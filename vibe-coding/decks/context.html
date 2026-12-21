@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>심화 1 — 컨텍스트 엔지니어링</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/theme/black.min.css">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<a class="home-link" href="../index.html">&larr; 허브로</a>
+<div class="reveal">
+<div class="slides">
+
+  <section>
+    <span class="kicker">심화 1 · 40분</span>
+    <h1>컨텍스트<br/>엔지니어링</h1>
+    <p class="muted">AI에게 우리 팀의 규칙과 문서를 알려주는 법</p>
+  </section>
+
+  <section>
+    <h2>왜 매번 같은 설명을 반복할까</h2>
+    <p>"우리 팀은 파일명을 이렇게 쓰고, 단위는 이걸 쓰고..."</p>
+    <p class="muted">매 대화마다 처음부터 설명하면 비효율적입니다 — 한 번만 적어두고 계속 재사용합시다.</p>
+  </section>
+
+  <section>
+    <h2>CLAUDE.md — 팀의 규칙서</h2>
+    <p>작업 폴더에 <code>CLAUDE.md</code> 파일을 두면, Claude Code가 작업 시작 전 자동으로 읽습니다.</p>
+    <pre><code># CLAUDE.md
+
+## 파일명 규칙
+- DRM 파일: DRM_v{버전}.xlsx
+- 날짜는 YYYYMMDD 형식
+
+## 단위 규칙
+- 길이는 항상 nm 단위로 통일
+
+## 하지 말 것
+- "Final" 폴더의 파일은 직접 수정하지 않는다</code></pre>
+  </section>
+
+  <section>
+    <h2>무엇을 적어두면 좋은가</h2>
+    <div class="card-grid" style="--cols:2">
+      <div class="card"><h4>용어/약어</h4><p>팀에서만 쓰는 줄임말, 공정명 등</p></div>
+      <div class="card"><h4>파일 구조</h4><p>어떤 폴더에 어떤 자료가 있는지</p></div>
+      <div class="card"><h4>절대 규칙</h4><p>건드리면 안 되는 파일, 공유 금지 범위</p></div>
+      <div class="card"><h4>선호하는 형식</h4><p>보고서 양식, 표 스타일 등</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>참고 문서를 직접 알려주기</h2>
+    <pre><code>spec/metal_rule_v3.pdf 문서를 참고해서
+이번 DRM 수정이 규정에 맞는지 확인해줘</code></pre>
+    <p class="muted">AI가 모든 걸 기억하진 못합니다 — 필요한 문서는 그때그때 지정해서 보여주세요.</p>
+  </section>
+
+  <section>
+    <h2>작아도 좋으니, 계속 다듬기</h2>
+    <p><span class="bignum">①</span>처음엔 몇 줄짜리 CLAUDE.md로 시작</p>
+    <p><span class="bignum">②</span>같은 실수가 반복되면 규칙으로 추가</p>
+    <p><span class="bignum">③</span>팀원과 함께 보는 공용 문서로 발전시키기</p>
+  </section>
+
+  <section>
+    <h2>오늘의 요약</h2>
+    <p>① 반복 설명은 CLAUDE.md에 한 번만 적는다</p>
+    <p>② 용어, 파일구조, 절대규칙, 선호형식을 기록한다</p>
+    <p>③ 필요한 참고문서는 그때그때 직접 지정한다</p>
+  </section>
+
+  <section>
+    <span class="kicker">다음 단계</span>
+    <h2>사내 데이터를<br/>안전하게 다루는 기준</h2>
+    <p><a class="accent2" href="security.html">다음: 심화 2 — 보안 &amp; 거버넌스 →</a></p>
+  </section>
+
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script>
+  Reveal.initialize({ hash: true, controls: true, progress: true, center: false, transition: 'slide' });
+</script>
+</body>
+</html>

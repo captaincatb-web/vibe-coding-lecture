@@ -206,24 +206,43 @@
     </a>
   </div>
 
+  <div class="section-title">심화 과정 · 4 → 6</div>
+  <div class="grid">
+    <a class="card" href="decks/debugging.html">
+      <div class="icon">🐛</div>
+      <p class="title">기본기 3 — AI와 함께 원인 찾기</p>
+      <p class="desc">에러 메시지만으로 AI에게 상황을 설명하는 법</p>
+    </a>
+    <a class="card" href="decks/context.html">
+      <div class="icon">🧠</div>
+      <p class="title">심화 1 — 컨텍스트 엔지니어링</p>
+      <p class="desc">AI에게 우리 팀의 규칙과 문서를 알려주는 법</p>
+    </a>
+    <a class="card" href="decks/security.html">
+      <div class="icon">🔐</div>
+      <p class="title">심화 2 — 보안 &amp; 거버넌스</p>
+      <p class="desc">사내 데이터를 안전하게 다루는 기준</p>
+    </a>
+  </div>
+
   <div class="section-title">준비 중</div>
   <div class="grid">
     <div class="card">
-      <div class="icon">🐛</div>
-      <p class="title">디버깅 — AI와 함께 원인 찾기</p>
-      <p class="desc">에러 메시지만으로 AI에게 상황을 설명하는 법</p>
+      <div class="icon">📚</div>
+      <p class="title">지식 주입 — AI에게 매뉴얼 가르치기</p>
+      <p class="desc">사내 문서를 AI가 참고할 수 있게 만드는 법</p>
       <span class="soon">곧 공개</span>
     </div>
     <div class="card">
-      <div class="icon">🧠</div>
-      <p class="title">컨텍스트 엔지니어링</p>
-      <p class="desc">AI에게 우리 팀의 규칙과 문서를 알려주는 법</p>
+      <div class="icon">⚖️</div>
+      <p class="title">검증 &amp; 테스트 — 결과를 믿어도 될까</p>
+      <p class="desc">AI 결과물을 검증하는 체크리스트</p>
       <span class="soon">곧 공개</span>
     </div>
     <div class="card">
-      <div class="icon">🔐</div>
-      <p class="title">보안 &amp; 거버넌스</p>
-      <p class="desc">사내 데이터를 안전하게 다루는 기준</p>
+      <div class="icon">🤖</div>
+      <p class="title">오케스트레이션 — 여러 AI에게 나눠 맡기기</p>
+      <p class="desc">큰 작업을 서브 에이전트로 쪼개는 법</p>
       <span class="soon">곧 공개</span>
     </div>
   </div>
@@ -236,7 +255,7 @@
 
 <script>
   document.addEventListener('keydown', (e) => {
-    const map = { '0':'decks/step0-teaser.html', '1':'decks/intro.html', '2':'decks/prompt.html', '3':'decks/github.html' };
+    const map = { '0':'decks/step0-teaser.html', '1':'decks/intro.html', '2':'decks/prompt.html', '3':'decks/github.html', '4':'decks/debugging.html', '5':'decks/context.html', '6':'decks/security.html' };
     if (map[e.key]) location.href = map[e.key];
   });
 </script>

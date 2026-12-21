@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>기본기 3 — AI와 함께 원인 찾기</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/theme/black.min.css">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<a class="home-link" href="../index.html">&larr; 허브로</a>
+<div class="reveal">
+<div class="slides">
+
+  <section>
+    <span class="kicker">기본기 3 · 30분</span>
+    <h1>AI와 함께<br/>원인 찾기</h1>
+    <p class="muted">에러 메시지만으로 AI에게 상황을 설명하는 법</p>
+  </section>
+
+  <section>
+    <h2>디버깅도 지시의 문제</h2>
+    <p>"안 돼요" 라고만 말하면 AI도 추측만 합니다.</p>
+    <p class="muted">좋은 디버깅 요청 = 증상 + 재현 방법 + 기대 결과</p>
+  </section>
+
+  <section>
+    <h2>나쁜 요청 vs 좋은 요청</h2>
+    <div class="before-after">
+      <div class="box before">
+        <span class="label">나쁜 요청</span>
+        <p>"스크립트 실행하니까 에러나요, 고쳐주세요"</p>
+      </div>
+      <div class="box after">
+        <span class="label">좋은 요청</span>
+        <p>"extract_drm.py를 DRM_v3.xlsx로 실행하면<br/>
+        'KeyError: Metal Layer' 에러가 납니다.<br/>
+        어제까지는 됐는데 오늘부터 이래요."</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>AI에게 건네야 할 3가지</h2>
+    <div class="card-grid" style="--cols:1">
+      <div class="card"><h4>① 에러 메시지 원문</h4><p>그대로 복사해서 전달 — 요약하지 말 것</p></div>
+      <div class="card"><h4>② 재현 방법</h4><p>어떤 파일로, 어떤 명령으로 실행했는지</p></div>
+      <div class="card"><h4>③ 바뀐 것</h4><p>언제부터, 무엇을 바꾼 뒤부터 문제가 생겼는지</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>실전 예시</h2>
+    <pre><code>TCAD 결과 파싱 스크립트가 아래 에러로 멈춥니다.
+
+[에러]
+ValueError: could not convert string to float: 'N/A'
+
+[재현]
+python parse_tcad.py results/run_0912.log
+
+[변경]
+어제 run_0911.log 까지는 정상 동작했습니다.
+오늘 로그 포맷이 바뀐 것 같습니다.</code></pre>
+  </section>
+
+  <section>
+    <h2>AI의 디버깅 방식 지켜보기</h2>
+    <ul>
+      <li>어떤 줄에서 멈추는지 먼저 찾아봅니다</li>
+      <li>원인을 가설로 제시하고 검증합니다 ("N/A 값 때문인 것 같습니다")</li>
+      <li>고치기 전, 어떻게 고칠지 먼저 설명합니다</li>
+    </ul>
+    <p class="muted">설명 없이 바로 코드를 바꾸는 제안은 한 번 더 물어보세요: "왜 이렇게 고치는 거예요?"</p>
+  </section>
+
+  <section>
+    <h2>고친 뒤 반드시 할 일</h2>
+    <p><span class="bignum">①</span>같은 입력으로 다시 실행해서 에러가 사라졌는지 확인</p>
+    <p><span class="bignum">②</span>다른 정상 케이스도 깨지지 않았는지 확인</p>
+    <p><span class="bignum">③</span><code>git diff</code>로 변경 범위가 과하지 않은지 확인</p>
+  </section>
+
+  <section>
+    <h2>오늘의 요약</h2>
+    <p>① 에러 메시지는 원문 그대로, 요약하지 않는다</p>
+    <p>② 재현 방법과 "바뀐 것"을 함께 전달한다</p>
+    <p>③ 고치기 전 원인 설명을 먼저 듣고, 고친 뒤 재현 테스트로 확인한다</p>
+  </section>
+
+  <section>
+    <span class="kicker">다음 단계</span>
+    <h2>AI에게 우리 팀의<br/>규칙을 알려줍니다</h2>
+    <p><a class="accent2" href="context.html">다음: 심화 1 — 컨텍스트 엔지니어링 →</a></p>
+  </section>
+
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script>
+  Reveal.initialize({ hash: true, controls: true, progress: true, center: false, transition: 'slide' });
+</script>
+</body>
+</html>
