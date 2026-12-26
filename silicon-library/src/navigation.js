@@ -81,6 +81,15 @@
     systemTheme.addEventListener("change", paintTheme);
     paintTheme();
 
+    // 휴대폰: 주 메뉴는 접어 두고 '메뉴' 버튼으로 연다(본 사이트와 같은 방식)
+    const menuButton = header.querySelector(".site-menu");
+    function setMenu(open) {
+      header.classList.toggle("open", open);
+      menuButton.setAttribute("aria-expanded", String(open));
+      if (!open) closeMenus();
+    }
+    menuButton.addEventListener("click", function () { setMenu(!header.classList.contains("open")); });
+
     function closeMenus(except) {
       for (const d of menus) if (d !== except) d.open = false;
     }
@@ -99,10 +108,15 @@
         if (link.getAttribute("href") === parent) link.setAttribute("aria-current", route === parent ? "page" : "location");
         else link.removeAttribute("aria-current");
       }
+      // 주 메뉴는 지금 화면이 든 묶음(책장 또는 반도체 자료)을 표시한다
+      const current = header.querySelector(".site-subnav a[aria-current]");
+      if (current) for (const d of menus) d.classList.toggle("site-section-active", d.contains(current));
+      const label = side.querySelector("a[aria-current]");
+      document.title = parent === "#" || !label ? "실리콘 서재" : label.textContent.trim() + " | 실리콘 서재";
     }
     updateCurrent();
     window.addEventListener("hashchange", function () {
-      closeMenus();
+      setMenu(false);
       updateCurrent();
       if (moveToContent) focusContent();
       moveToContent = false;
@@ -113,7 +127,7 @@
       if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       if (link.getAttribute("href") === (location.hash || "#")) {
         event.preventDefault();
-        closeMenus();
+        setMenu(false);
         focusContent();
       } else {
         moveToContent = true;
@@ -122,7 +136,8 @@
     header.addEventListener("click", onLink);
     side.addEventListener("click", onLink);
     document.addEventListener("click", function (event) {
-      if (!event.target.closest(".site-menu-section")) closeMenus();
+      if (!header.contains(event.target)) setMenu(false);
+      else if (!event.target.closest(".site-menu-section") && !menuButton.contains(event.target)) closeMenus();
     });
     document.addEventListener("keydown", function (event) {
       if (event.key !== "Escape" || event.defaultPrevented) return;
@@ -131,6 +146,10 @@
         event.preventDefault();
         open.open = false;
         open.querySelector("summary").focus();
+      } else if (header.classList.contains("open")) {
+        event.preventDefault();
+        setMenu(false);
+        menuButton.focus();
       }
     }, true);
   });
