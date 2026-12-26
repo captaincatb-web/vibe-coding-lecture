@@ -250,10 +250,38 @@ function ok(name, condition) {
     await page.locator("#q").fill("zz-no-profile-expected");
     ok("profile books follow catalog search", (await profileBooks.filter({ visible: true }).count()) === 0);
     await page.locator("#shelf-reset").click();
+    const profileShelves = page.locator("#profile-explain-shelf .pe-shelf");
+    const visibleShelf = profileShelves.filter({ visible: true });
     ok(
-      "catalog reset restores profile books in list view",
-      (await profileBooks.filter({ visible: true }).count()) === (await profileBooks.count()),
+      "catalog reset returns to one profile category in list view",
+      (await visibleShelf.count()) === 1 &&
+        (await visibleShelf.locator(".pe-book").filter({ visible: true }).count()) === (await profileBooks.filter({ visible: true }).count()),
     );
+    let tabbed = 0;
+    for (const tab of await page.locator("[data-pe-tab]").all()) {
+      await tab.click();
+      const fold = visibleShelf.locator(".pe-more:not([open]) > summary");
+      if (await fold.count()) await fold.click();
+      tabbed += await profileBooks.filter({ visible: true }).count();
+      ok(
+        "profile category tab opens only its own shelf",
+        (await tab.getAttribute("aria-pressed")) === "true" &&
+          (await visibleShelf.getAttribute("id")) === (await tab.getAttribute("aria-controls")),
+      );
+    }
+    ok("profile category tabs cover every profile book", tabbed === (await profileBooks.count()));
+    await page.locator("#q").fill("원");
+    ok("catalog search covers every profile category", (await visibleShelf.count()) > 1);
+    await page.locator("#shelf-reset").click();
+    await page.reload();
+    await listMode.waitFor();
+    const folds = page.locator("#profile-explain-shelf .pe-more[open]");
+    const openBefore = await folds.count();
+    await page.locator("#q").fill("케이케이테크");
+    ok("search unfolds companies known only by their filed industry",
+      (await profileBooks.filter({ visible: true }).allInnerTexts()).some((text) => text.includes("케이케이테크")));
+    await page.locator("#shelf-reset").click();
+    ok("clearing the search folds them again", (await folds.count()) === openBefore);
     await page.locator("#q").fill("TSE");
     const bookRow = page.getByRole("button", {
       name: "TSE, Board/소켓 등, 자료 확인",
@@ -337,6 +365,13 @@ function ok(name, condition) {
     const side = page.locator("#library-nav");
     await page.goto(url + "#b0");
     await page.locator(".cover h1").waitFor();
+    const menuButton = header.getByRole("button", { name: "메뉴", exact: true });
+    ok("the site menu is folded on a phone", !(await header.locator(".gnb").isVisible()));
+    await menuButton.click();
+    ok(
+      "the menu button opens the site menu",
+      (await navigation.isVisible()) && (await menuButton.getAttribute("aria-expanded")) === "true",
+    );
     const siteHome = header.getByRole("link", { name: "소부장 정보 홈", exact: true });
     ok(
       "a company book shows the same site header as the other pages",
@@ -358,6 +393,20 @@ function ok(name, condition) {
         (await learning.evaluate((node) => node === document.activeElement)) &&
         (await page.evaluate(() => location.hash)) === "#b0",
     );
+    await page.keyboard.press("Escape");
+    ok(
+      "a second Escape folds the site menu and returns focus to its button",
+      !(await header.locator(".gnb").isVisible()) &&
+        (await menuButton.evaluate((node) => node === document.activeElement)),
+    );
+    await page.goto(url + "#map");
+    await page.locator(".site-section-active").waitFor({ state: "attached" });
+    ok(
+      "the process map is marked under 반도체 자료",
+      (await header.locator(".site-section-active > summary").textContent()).startsWith("반도체 자료") &&
+        (await page.title()).startsWith("공정 지도"),
+    );
+    await page.goto(url + "#b0");
     await side.getByRole("link", { name: "교과서", exact: true }).click();
     await page.locator("#textbook-root").waitFor();
     ok(

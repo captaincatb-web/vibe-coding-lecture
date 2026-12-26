@@ -35,3 +35,10 @@ test("프로필 해설 전체를 열 수 있고 새로 분류한 28곳은 근거
   assert.strictEqual(reviewed.length, 28);
   assert.ok(reviewed.every(e => e.fieldSource.startsWith("https://") && e.role));
 });
+
+test("분야 자료가 없는 기업은 공시 업종만 보여 주고 공정 역할을 만들지 않는다", () => {
+  const plain = companies.filter(c => c.book == null).map(c => [c, E.explain(c)]).filter(([, e]) => e.industry);
+  assert.ok(plain.length > 200);
+  assert.ok(plain.every(([c, e]) => !e.role && (!c.industry || e.industry.includes(c.industry))));
+  assert.ok(companies.every(c => !/&nbsp/.test(c.address || "")));
+});

@@ -1,4 +1,6 @@
 /* 머리글·왼쪽 메뉴: 본 사이트(소부장 분석)·뉴스레터와 같은 구조 (sobujang-news src/site.py 의 _layout 기준) */
+@font-face { font-family: "Pretendard Site"; src: url("https://captaincatb-web.github.io/sobujang-news/vendor/pretendard/PretendardVariable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+.site-head, .side { --sans: "Pretendard Site", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; font-family: var(--sans); letter-spacing: -.02em; }
 body:has(> .layout) { padding-left: 0; padding-right: 0; }
 .site-head {
   position: relative;
@@ -36,19 +38,22 @@ body:has(> .layout) { padding-left: 0; padding-right: 0; }
   position: absolute; top: 100%; left: 0; z-index: 20; display: grid; gap: 2px; min-width: 190px; padding: 6px;
   border: 1px solid var(--line); border-radius: 12px; background: var(--paper); box-shadow: 0 10px 26px #101a1720;
 }
-.site-subnav a { display: flex; align-items: center; min-height: 40px; padding: 7px 11px; border-radius: 7px; color: var(--muted); font-size: 14px; text-decoration: none; white-space: nowrap; }
+.site-subnav a { display: flex; align-items: center; min-height: 40px; padding: 7px 11px; border-radius: 7px; color: var(--muted); font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .site-subnav a:hover,
 .site-subnav a[aria-current] { background: var(--accent-soft); color: var(--accent); }
 .site-subnav a[aria-current] { font-weight: 700; }
 .head-actions { display: flex; align-items: center; gap: 6px; }
 .head-search,
+.site-menu,
 .library-theme {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 12px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 12px;
   border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--fg);
   font: 700 14px/1.4 var(--sans); text-decoration: none; white-space: nowrap; cursor: pointer;
 }
-.library-theme { width: 40px; padding: 0; font: 19px/1 system-ui, sans-serif; }
+.library-theme { width: 40px; padding: 0; border-color: transparent; background: transparent; font: 19px/1 system-ui, sans-serif; }
+.site-menu { display: none; }
 .head-search:hover,
+.site-menu:hover,
 .library-theme:hover { background: var(--accent-soft); color: var(--accent); }
 .site-head :focus-visible,
 .side :focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
@@ -76,14 +81,22 @@ body:has(> .layout) { padding-left: 0; padding-right: 0; }
 .side a[aria-current] { font-weight: 700; }
 .side-note { margin: 16px 10px 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12.5px; line-height: 1.55; color: var(--muted); }
 
-@media (max-width: 1100px) {
+@media (max-width: 1140px) {
   .site-primary > li > a,
   .site-menu-section summary { padding: 0 8px; font-size: 14px; }
+  .head-search span { display: none; }
 }
+@media (min-width: 901px) and (max-width: 1010px) { .site-menu-section .caret { display: none; } }
 @media (max-width: 900px) {
-  .site-head { grid-template-columns: minmax(0, 1fr) auto; }
-  .gnb { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; overflow-x: auto; scrollbar-width: none; }
-  .site-subnav { position: fixed; left: 16px; right: 16px; top: auto; }
+  .site-head { grid-template-columns: minmax(0, 1fr) auto; min-height: 60px; padding-block: 8px; }
+  .site-menu { display: inline-flex; }
+  .gnb { display: none; grid-column: 1 / -1; grid-row: 2; justify-self: stretch; }
+  .site-head.open .gnb { display: block; }
+  .site-primary { display: grid; grid-template-columns: minmax(0, 1fr); padding: 5px 0 8px; }
+  .site-primary > li > a,
+  .site-menu-section summary { justify-content: space-between; min-height: 44px; font-size: 15px; }
+  .site-subnav { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; box-shadow: none; }
+  .site-subnav a { white-space: normal; }
   .layout { display: block; }
   .side { position: static; height: auto; display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; border-right: 0; border-bottom: 1px solid var(--line); scrollbar-width: none; }
   .side-title,
@@ -94,6 +107,8 @@ body:has(> .layout) { padding-left: 0; padding-right: 0; }
   .layout > main.wrap { padding: 22px 16px 56px; }
 }
 @media (max-width: 380px) {
+  .head-actions { gap: 4px; }
+  .head-search, .site-menu { padding: 0 8px; }
   .site-head .brand-name { font-size: 16px; }
   .site-head .site-home-label { display: none; }
 }
