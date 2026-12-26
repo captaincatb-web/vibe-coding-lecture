@@ -255,11 +255,13 @@ function ok(name, condition) {
     ok(
       "catalog reset returns to one profile category in list view",
       (await visibleShelf.count()) === 1 &&
-        (await visibleShelf.locator(".pe-book").count()) === (await profileBooks.filter({ visible: true }).count()),
+        (await visibleShelf.locator(".pe-book").filter({ visible: true }).count()) === (await profileBooks.filter({ visible: true }).count()),
     );
     let tabbed = 0;
     for (const tab of await page.locator("[data-pe-tab]").all()) {
       await tab.click();
+      const fold = visibleShelf.locator(".pe-more:not([open]) > summary");
+      if (await fold.count()) await fold.click();
       tabbed += await profileBooks.filter({ visible: true }).count();
       ok(
         "profile category tab opens only its own shelf",
@@ -271,6 +273,15 @@ function ok(name, condition) {
     await page.locator("#q").fill("원");
     ok("catalog search covers every profile category", (await visibleShelf.count()) > 1);
     await page.locator("#shelf-reset").click();
+    await page.reload();
+    await listMode.waitFor();
+    const folds = page.locator("#profile-explain-shelf .pe-more[open]");
+    const openBefore = await folds.count();
+    await page.locator("#q").fill("케이케이테크");
+    ok("search unfolds companies known only by their filed industry",
+      (await profileBooks.filter({ visible: true }).allInnerTexts()).some((text) => text.includes("케이케이테크")));
+    await page.locator("#shelf-reset").click();
+    ok("clearing the search folds them again", (await folds.count()) === openBefore);
     await page.locator("#q").fill("TSE");
     const bookRow = page.getByRole("button", {
       name: "TSE, Board/소켓 등, 자료 확인",

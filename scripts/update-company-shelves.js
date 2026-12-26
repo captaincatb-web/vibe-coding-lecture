@@ -13,6 +13,23 @@ const normalizeCompany = name => String(name || "").normalize("NFKC").toLowerCas
   .replace(/[^\p{L}\p{N}]/gu, "");
 const allowedGroups = /^g[1-6]$/;
 const metrics = ["매출액", "영업이익", "당기순이익", "총자산", "부채총계", "자본총계"];
+// DART 기업개황의 한국표준산업분류(중분류) 이름. 세부 업종 자료가 없는 기업은 이 공시 업종만 보여 준다.
+const INDUSTRIES = {
+  "13": "섬유제품 제조", "14": "의복 제조", "20": "화학물질·화학제품 제조", "21": "의료용 물질·의약품 제조",
+  "22": "고무·플라스틱제품 제조", "23": "비금속 광물제품 제조", "24": "1차 금속 제조", "25": "금속 가공제품 제조",
+  "26": "전자부품·컴퓨터·통신장비 제조", "27": "의료·정밀·광학기기 제조", "28": "전기장비 제조", "29": "기타 기계·장비 제조",
+  "30": "자동차·트레일러 제조", "34": "산업용 기계·장비 수리", "35": "전기·가스·증기 공급", "41": "종합 건설", "45": "자동차·부품 판매",
+  "46": "도매·상품 중개", "58": "출판(소프트웨어 포함)", "62": "컴퓨터 프로그래밍·시스템 통합", "71": "전문 서비스",
+  "72": "엔지니어링·과학기술 서비스", "73": "기타 전문·과학·기술 서비스",
+};
+const industryOf = code => /^2927/.test(code || "") ? "반도체·디스플레이 제조용 기계 제조" : INDUSTRIES[String(code || "").slice(0, 2)] || "";
+const clean = value => String(value || "").replace(/&nbsp;?/g, " ").replace(/\s+/g, " ").trim();
+// 서재 책 이름과 국내 법인명이 달라 자동으로 이어지지 않는 같은 회사(국내 법인)
+const BOOK_ALIASES = {
+  "다이킨첨단머티리얼즈코리아": "다이킨첨단머티리얼즈", "칸토덴카코리아": "칸토덴카",
+  "닛폰산소메티슨코리아": "Nippon Sanso Matheson", "JSR전자재료코리아": "JSR",
+  "솔스티스코리아": "Solstice", "린데에이엠티": "린데",
+};
 const receipt = value => /^\d{14}$/.test(value || "");
 
 function reportingPeriods(profile, years, audited) {
@@ -93,9 +110,12 @@ function records() {
       for (const alias of [name, profile.stock_name, profile.corp_name, profile.corp_name_eng]) {
         for (const index of names.get(normalizeCompany(alias)) || []) related.add(index);
       }
+      const alias = BOOK_ALIASES[name];
+      if (alias) for (const index of names.get(normalizeCompany(alias)) || []) related.add(index);
       const company = {corp, name};
-      const facts = {ticker, legal: profile.corp_name, english: profile.corp_name_eng, category, specialty,
-        address: profile.adres, founded: /^\d{8}$/.test(profile.est_dt || "") ? profile.est_dt : "",
+      const facts = {ticker, legal: profile.corp_name, english: clean(profile.corp_name_eng), category, specialty,
+        industry: specialty ? "" : industryOf(profile.induty_code),
+        address: clean(profile.adres), founded: /^\d{8}$/.test(profile.est_dt || "") ? profile.est_dt : "",
         website: safeWebsite(profile.hm_url), book: related.size === 1 ? [...related][0] : undefined};
       for (const [key, value] of Object.entries(facts)) if (value || value === 0) company[key] = value;
       const annual = profile.financials;

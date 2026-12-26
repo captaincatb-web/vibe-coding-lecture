@@ -367,3 +367,9 @@ button.pe-sum-card { width: 100%; font: inherit; text-align: left; cursor: point
 .library-home .is-list .pe-case { display: block; }
 .library-home .is-list .pe-case .pe-field + .pe-field { margin-top: 18px; }
 @media (max-width: 600px) { .library-home .pe-case { padding: 14px 10px; } }
+
+/* 공시 업종만 확인한 기업: 접어 두는 칸 */
+.pe-more { margin-top: 18px; }
+.pe-more > summary { padding: 12px 14px; border: 1px solid var(--line, #d8d2c4); border-radius: 8px; cursor: pointer; font-weight: 700; }
+.pe-more > summary span { font-weight: 400; }
+.pe-more[open] > summary { margin-bottom: 14px; }

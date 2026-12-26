@@ -93,10 +93,14 @@
   const companies = data.groups.flatMap(g => g.companies.map(c => Object.assign({group: g.id, groupLabel: g.label}, c)));
   const groupLabel = c => c.groupLabel || ((data.groups.find(g => g.id === c.group) || {}).label) || "";
   const catOf = c => { const gl = groupLabel(c).split(" · ")[1]; return c.category || (gl === "원자재" ? "소재" : gl) || "기타"; };
-  const fieldOf = c => FIELD_REVIEW[c.corp]?.[0] || FIELD[c.corp] || "분야 미분류";
+  // 분야 자료가 없으면 공시 업종(한국표준산업분류)을 그대로 쓰고, 공정 역할은 지어내지 않는다
+  const byIndustry = c => !FIELD_REVIEW[c.corp] && !FIELD[c.corp] && !c.specialty;
+  const fieldOf = c => FIELD_REVIEW[c.corp]?.[0] || FIELD[c.corp] || c.specialty || (c.industry ? "업종: " + c.industry : "분야 미분류");
   const row = (c, name) => ((c.annual && c.annual.rows) || []).find(r => r[0] === name);
   const fmt = v => Number(v).toLocaleString("ko-KR");
   const pct = (a, b) => (a == null || b == null || !b ? null : (a / b - 1) * 100);
+  // 이름 끝 글자의 받침에 맞춘 조사(한글이 아니면 함께 적는다)
+  const topic = name => { const code = name.charCodeAt(name.length - 1) - 0xac00; return name + (code < 0 || code > 11171 ? "은(는)" : code % 28 ? "은" : "는"); };
   const clean = s => String(s || "").replace(/&nbsp;?/g, " ").replace(/\s+/g, " ").trim();
 
   function explain(c) {
@@ -105,9 +109,14 @@
     const year = /^\d{8}$/.test(c.founded || "") ? c.founded.slice(0, 4) + "년 설립" : "";
     const reviewed = FIELD_REVIEW[c.corp];
     const field = fieldOf(c);
-    out.intro = `${c.name}은(는) ${c.specialty ? c.specialty + " 분야의 " : field !== "분야 미분류" ? field + " 분야의 " : ""}${cat} 기업입니다.` + [year, city && `본사 ${city}`].filter(Boolean).map(s => " " + s).join(",") + (year || city ? "." : "");
+    out.intro = `${topic(c.name)} ${c.specialty ? c.specialty + " 분야의 " : field !== "분야 미분류" ? field + " 분야의 " : ""}${cat} 기업입니다.` + [year, city && `본사 ${city}`].filter(Boolean).map(s => " " + s).join(",") + (year || city ? "." : "");
     if (reviewed) out.intro = `${c.name}의 기업 해설 분야는 ${field}입니다.`;
-    out.role = reviewed?.[1] || ROLE[c.specialty] || CATEGORY_ROLE[cat] || "";
+    if (byIndustry(c)) {
+      out.intro = `${topic(c.name)} 소부장 분석에서 ${cat}${cat === "부품" ? "으로" : "로"} 분류한 기업입니다.` + [year, city && `본사 ${city}`].filter(Boolean).map(s => " " + s).join(",") + (year || city ? "." : "");
+      out.role = "";
+      out.industry = c.book != null ? `${c.industry ? `공시 업종은 ‘${c.industry}’입니다. ` : ""}공급 품목은 연결된 서재 해설에서 볼 수 있습니다.` : c.industry ? `공시 업종은 ‘${c.industry}’입니다. 반도체 공정에 공급하는 품목은 아직 확인하지 않았습니다.` : "공시 업종과 반도체 공정에 공급하는 품목은 아직 확인하지 않았습니다.";
+      out.questions = ["반도체 공정에 공급하는 제품이나 서비스는 무엇인가? (회사 홈페이지)", "주요 매출처와 매출 구성은 어떠한가? (감사보고서 주석)"];
+    } else out.role = reviewed?.[1] || ROLE[c.specialty] || CATEGORY_ROLE[cat] || "";
     if (reviewed) out.fieldSource = reviewed[2];
     const s = row(c, "매출액"), o = row(c, "영업이익"), debt = row(c, "부채총계"), eq = row(c, "자본총계");
     const ys = (c.annual && c.annual.years) || [];
@@ -145,6 +154,7 @@
     node.className = "profile-book-section profile-explain";
     node.innerHTML = `<h3>기업 해설</h3><p class="pe-intro">${esc(e.intro)}</p>`
       + (e.role ? `<h4>공정 속 역할</h4><p>${esc(e.role)}</p>` : "")
+      + (e.industry ? `<h4>공시 업종</h4><p>${esc(e.industry)}</p>` : "")
       + (e.fieldSource ? `<p class="pe-note"><a href="${esc(e.fieldSource)}" target="_blank" rel="noopener">분야 확인 자료 (새 탭)</a></p>` : "")
       + `<h4>숫자로 본 최근 3년</h4><ul>${e.perf.map(s => `<li>${esc(s)}</li>`).join("")}</ul>`
       + `<h4>더 확인할 질문</h4><ol>${e.questions.map(s => `<li>${esc(s)}</li>`).join("")}</ol>`
@@ -153,6 +163,7 @@
   }
 
   // 기업 해설 책장: 서재 해설(46권)이 없는 프로필 기업을 분류별 책등으로 꽂는다
+  const folded = f => f.startsWith("업종: ") || f === "분야 미분류";
   const SHELF = [["소재", "소재 · 원자재"], ["부품", "부품"], ["장비", "장비"], ["기타", "유통·기타"]];
   const COLORS = {"소재": ["#2f5d50", "#e9d8a6"], "부품": ["#5b3a6b", "#f1d4e5"], "장비": ["#22476b", "#cfe3f5"], "기타": ["#6b4a2b", "#f3e1c7"]};
 
@@ -182,7 +193,7 @@
   function tabs(by) {
     return `<div class="profile-group-grid pe-sum-grid" role="group" aria-label="분류 고르기">` + SHELF.filter(([k]) => by[k]).map(([k, label]) => {
       const rows = by[k], fields = {};
-      rows.forEach(c => { const f = fieldOf(c); fields[f] = (fields[f] || 0) + 1; });
+      rows.filter(c => !byIndustry(c)).forEach(c => { const f = fieldOf(c); fields[f] = (fields[f] || 0) + 1; });
       const top = Object.entries(fields).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ko"));
       return `<button type="button" class="profile-group-card pe-sum-card" data-pe-tab="${k}" aria-pressed="false" aria-controls="pe-shelf-${k}" style="--shelf-edge:${COLORS[k][0]}">`
         + `<span class="profile-group-meta"><strong>${esc(label)}</strong><span>${rows.length}권 · 상장 ${rows.filter(c => c.ticker).length}곳</span></span>`
@@ -203,16 +214,18 @@
       if (!rows.length) return;
       const fields = {};
       rows.forEach(c => { const f = fieldOf(c); (fields[f] = fields[f] || []).push(c); });
-      const order = (FIELD_ORDER[k] || []).concat(Object.keys(fields).filter(f => !(FIELD_ORDER[k] || []).includes(f)));
+      const known = (FIELD_ORDER[k] || []).filter(f => f !== "분야 미분류");
+      const order = known.concat(Object.keys(fields).filter(f => !known.includes(f) && f !== "분야 미분류").sort((a, b) => fields[b].length - fields[a].length || a.localeCompare(b, "ko")), "분야 미분류");
       h += `<section class="pe-shelf" id="pe-shelf-${k}"><div class="library-section-title"><h2 tabindex="-1">${esc(label)}</h2><span>${rows.length}권</span></div>`
-        + `<nav class="pe-fields" aria-label="${esc(label)} 분야 바로가기">${order.filter(f => fields[f]).map(f => `<a href="#pe-f-${k}-${encodeURIComponent(f)}" data-pe-field="pe-f-${k}-${esc(f)}">${esc(f)} <span>${fields[f].length}</span></a>`).join("")}</nav>`;
-      h += `<div class="pe-case">`;
-      order.filter(f => fields[f]).forEach(f => {
-        h += `<div class="pe-field" id="pe-f-${k}-${esc(f)}"><h3>${esc(f)} <span>${fields[f].length}</span></h3><div class="spine-rack pe-rack">`
-        + fields[f].map(c => book(c, k, f)).join("")
- + `</div></div>`;
-      });
-      h += `</div></section>`;
+        + `<nav class="pe-fields" aria-label="${esc(label)} 분야 바로가기">${order.filter(f => fields[f] && !folded(f)).map(f => `<a href="#pe-f-${k}-${encodeURIComponent(f)}" data-pe-field="pe-f-${k}-${esc(f)}">${esc(f)} <span>${fields[f].length}</span></a>`).join("")}</nav>`;
+      const cases = names => `<div class="pe-case">` + names.map(f =>
+        `<div class="pe-field" id="pe-f-${k}-${esc(f)}"><h3>${esc(f.replace(/^업종: /, ""))} <span>${fields[f].length}</span></h3><div class="spine-rack pe-rack">`
+        + fields[f].map(c => book(c, k, f)).join("") + `</div></div>`).join("") + `</div>`;
+      const shown = order.filter(f => fields[f] && !folded(f)), rest = order.filter(f => fields[f] && folded(f));
+      if (shown.length) h += cases(shown);
+      // 공급 품목을 확인하지 못한 기업은 공시 업종별로 묶어 접어 둔다. 찾을 때는 펼친다.
+      if (rest.length) h += `<details class="pe-more"${shown.length ? "" : " open"}><summary>공시 업종만 확인한 기업 <span>${rest.reduce((n, f) => n + fields[f].length, 0)}곳</span></summary>${cases(rest)}</details>`;
+      h += `</section>`;
     });
     host.innerHTML = h;
     host.querySelectorAll("[data-pe-field]").forEach(a => a.addEventListener("click", ev => {
@@ -242,6 +255,7 @@
     const books = host.querySelectorAll(".pe-spine");
     const fields = host.querySelectorAll(".pe-field");
     const countLabel = host.querySelector(".pe-count");
+    const folds = [...host.querySelectorAll(".pe-more")].map(node => ({node, open: node.open}));
     return function filter(query) {
       const term = query.trim().toLowerCase();
       let shown = 0;
@@ -251,6 +265,11 @@
         if (!book.hidden) shown++;
       });
       fields.forEach(field => { field.hidden = !field.querySelector(".pe-spine:not([hidden])"); });
+      folds.forEach(fold => {
+        if (term && !searching) fold.open = fold.node.open;
+        fold.node.hidden = !fold.node.querySelector(".pe-spine:not([hidden])");
+        if (term || searching) fold.node.open = term ? true : fold.open;
+      });
       searching = !!term;
       showTab();
       countLabel.textContent = term ? `${shown}/${total}권` : `${total}권`;

@@ -262,7 +262,8 @@ function ok(name, condition) {
     await page.goto(url + "#explore?type=profile");
     await page.locator("#explorer-status").waitFor();
     ok("all profile results are discoverable with progressive loading",
-      /검색 결과 223건/.test(await page.locator("#explorer-status").innerText()));
+      (await page.locator("#explorer-status").innerText()).includes(
+        "검색 결과 " + (await page.evaluate(() => window.SiliconCompanyShelvesData.groups.reduce((sum, group) => sum + group.companies.length, 0))) + "건"));
     const firstBatch = await page.locator(".explorer-results button").count();
     await page.getByRole("button",{name:"검색 결과 더 보기"}).click();
     ok("more results can be loaded without leaving search", await page.locator(".explorer-results button").count() > firstBatch);

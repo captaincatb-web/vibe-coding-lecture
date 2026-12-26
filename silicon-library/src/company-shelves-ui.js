@@ -272,6 +272,7 @@
       ["영문 법인명", company.english],
       ["소부장 분석 분류", company.category === groupCategory ? "" : company.category],
       ["세부 업종", company.specialty === company.category ? "" : company.specialty],
+      ["공시 업종", company.industry],
       ["종목코드", company.ticker],
       ["DART 고유번호", company.corp],
       ["설립일", formatDate(company.founded)],
