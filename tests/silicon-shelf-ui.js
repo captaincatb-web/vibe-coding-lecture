@@ -400,6 +400,7 @@ function ok(name, condition) {
         (await menuButton.evaluate((node) => node === document.activeElement)),
     );
     await page.goto(url + "#map");
+    await page.waitForFunction(() => document.title.startsWith("공정 지도"));
     await page.locator(".site-section-active").waitFor({ state: "attached" });
     ok(
       "the process map is marked under 반도체 자료",

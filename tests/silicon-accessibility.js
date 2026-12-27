@@ -43,7 +43,7 @@ const url = process.env.SL_TEST_URL || "http://127.0.0.1:8767/silicon-library/";
           r.fulfill({ status: 200, contentType: "text/css", body: "" }),
         );
       // 기술 백과 본문 검사는 '이어서 보기'로 한다. 책 넘김은 silicon-tech-reader-ui.js가 맡는다.
-      await ctx.addInitScript(() => localStorage.setItem('siliconLibrary:techReader:v1', 'scroll'));
+      await ctx.addInitScript(() => { if (!localStorage.getItem('siliconLibrary:techReader:v1')) localStorage.setItem('siliconLibrary:techReader:v1', 'scroll'); });
       const page = await ctx.newPage();
       for (const hash of new Set([
         "",
