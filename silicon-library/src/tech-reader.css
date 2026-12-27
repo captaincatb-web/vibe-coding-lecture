@@ -1,0 +1,84 @@
+/* 기술 백과: 책처럼 읽기 */
+.tr-bar { display: flex; margin: 12px 0; }
+.tr-modes { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 8px; background: var(--wall); }
+.tr-modes button { min-height: 40px; padding: 0 16px; border: 0; border-radius: 6px; background: none; color: var(--muted); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.tr-modes button[aria-pressed="true"] { background: var(--paper); color: var(--fg); box-shadow: 0 1px 3px rgba(0,0,0,.14); }
+.tr-modes button:focus-visible, .tr-toc button:focus-visible, .tr-view:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.tr-cover { padding: 28px 26px; border-radius: 4px 8px 8px 4px; background: var(--tr-color); color: #fbf8f1; }
+.tr-cover .tr-series, .tr-cover .tr-lib { display: block; font-size: 13px; opacity: .85; }
+.tr-cover .ttl { margin: 14px 0 10px; font-size: 1.9rem; line-height: 1.25; color: inherit; text-wrap: balance; word-break: keep-all; }
+.tr-cover .ttl small { display: block; margin-top: 8px; color: inherit; opacity: .8; }
+.tr-cover .tr-lead { max-width: 30ch; margin: 0 0 20px; font-family: var(--serif); font-size: 1.05rem; line-height: 1.7; word-break: keep-all; }
+.tr-toc { margin: 22px 0; }
+.tr-toc h3 { margin: 0 0 8px; font-family: var(--serif); font-size: 1.25rem; }
+.tr-toc ol { margin: 0; padding: 0; list-style: none; }
+.tr-toc button { display: flex; align-items: baseline; gap: 10px; width: 100%; min-height: 36px; padding: 5px 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--fg); font: inherit; font-family: var(--serif); text-align: left; cursor: pointer; }
+.tr-toc button:hover { color: var(--accent); }
+.tr-toc .sub button { padding-left: 1.1em; font-size: 14px; }
+.tr-name { flex: 1; word-break: keep-all; }
+.tr-no { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+.nt-ch h3 small { margin-right: 6px; color: var(--accent); font-family: var(--sans); font-size: .8em; }
+.nt-ch figure { margin: 0 0 14px; }
+.nt-ch img { display: block; width: 100%; height: auto; border-radius: 6px; background: #07080a; }
+.nt-ch figcaption { margin-top: 6px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.nt-q, .nt-a { margin: 14px 0; padding: 12px 16px; border-radius: 6px; background: var(--accent-soft); }
+:is(.nt-q, .nt-a) b { color: var(--accent); font-size: 13.5px; } :is(.nt-q, .nt-a) p { margin: 4px 0 0; } .nt-q p { font-size: 1.08em; font-weight: 700; }
+.nt-v a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.nt-w { margin: 0; } .nt-w div { padding: 8px 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+.nt-w dt { font-weight: 700; } .nt-w dd { margin: 2px 0 0; color: var(--muted); }
+.next-card { display: grid; grid-template-columns: 180px minmax(0, 1fr); align-items: center; gap: 4px 20px; margin: 10px 0; padding: 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--fg); text-decoration: none; }
+.next-card:hover, .next-card:focus-visible { border-color: var(--accent); outline: none; }
+.next-card img { width: 100%; height: auto; border-radius: 6px; background: #07080a; }
+.next-card b { font-family: var(--serif); font-size: 1.3rem; } .next-card p { margin: 4px 0 6px; } .next-card em { color: var(--accent); font-style: normal; font-weight: 600; font-size: 14px; }
+
+/* 책 모양 */
+.tr-book.is-paged { overflow: hidden; border: 1px solid var(--line); border-radius: 6px 10px 10px 6px; background: var(--paper); box-shadow: 0 14px 34px rgba(0,0,0,.09), inset 7px 0 9px -7px rgba(0,0,0,.2); }
+.is-paged .tr-view { overflow: hidden; overflow: clip; height: clamp(500px, calc(100dvh - 366px), 800px); margin: 30px 40px 12px; }
+.is-paged .tr-flow { height: 100%; column-fill: auto; font-family: var(--serif); font-size: 16px; line-height: 1.85; }
+.is-spread .tr-flow.fit1 { font-size: 15.5px; line-height: 1.72; } .is-spread .tr-flow.fit2 { font-size: 15px; line-height: 1.62; }
+.is-spread .tr-flow.fit2 :is(.nt-q, .nt-a) { margin: 10px 0; padding: 9px 14px; }
+.is-paged .tr-view.fwd { animation: turnF .32s ease; }
+.is-paged .tr-view.back { animation: turnB .32s ease; }
+.is-spread { position: relative; }
+.is-spread::before { content: ""; position: absolute; z-index: 1; left: 50%; top: 0; bottom: 65px; width: 60px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, rgba(0,0,0,.075) 48%, rgba(0,0,0,.13) 50%, rgba(0,0,0,.05) 53%, transparent); pointer-events: none; }
+.is-paged .tr-cover { display: flex; flex-direction: column; box-sizing: border-box; height: 100%; padding: 40px 34px; break-after: column; break-inside: avoid; }
+.is-paged .tr-cover .ttl { margin: auto 0 14px; font-size: 2.2rem; }
+.is-paged .tr-cover .tr-lead { margin: 0 0 auto; }
+.is-paged .tr-toc { margin: 0; break-after: column; }
+.is-paged .tr-toc li { break-inside: avoid; }
+.is-paged .tsec { max-width: none; padding: 0 0 14px; border-top: 0; }
+.is-paged .tsec > h3, .is-paged .deepbox > h2 { margin: 0 0 12px; font-size: 1.32rem; line-height: 1.4; }
+.is-paged .nt-ch { break-before: column; }
+.is-paged .nt-ch h3 { font-size: 1.6rem; } .is-paged .nt-ch h3 small { display: block; margin-bottom: 4px; font-size: 14px; }
+.is-paged :is(.nt-ch, .nt-body) > p { margin: 0; text-indent: 1em; } .is-paged .nt-body > .nt-v { margin-top: 6px; text-indent: 0; }
+.is-paged .nt-ch figure img { width: auto; max-width: 100%; max-height: max(170px, calc(var(--tr-h, 500px) - 250px)); margin: 0 auto; }
+/* 두 쪽 보기: 왼쪽은 그림과 질문, 오른쪽은 글 */
+.is-spread .nt-body { break-before: column; }
+.tr-blank { display: none; } .is-spread .tr-blank { display: block; height: 100%; break-before: column; }
+.is-paged .tsec p, .is-paged .tsec li { max-width: none; word-break: keep-all; overflow-wrap: anywhere; }
+.is-paged .deepbox { margin: 0; padding: 0; border: 0; background: none; }
+.is-paged .deepbox > h2 { break-before: column; }
+.is-paged .tri, .is-paged .tri.two { display: block; } .is-paged .tri > div { break-inside: avoid; margin-bottom: 12px; }
+.is-paged .rt { max-width: none; font-family: var(--sans); font-size: 13.5px; line-height: 1.6; } .is-paged .rt tr { break-inside: avoid; }
+.is-paged :is(h2, h3, h4) { break-after: avoid; }
+.is-paged :is(figure, .nt-q, .nt-a, .note, .dlist li, .dsrc li, .steps li) { break-inside: avoid; }
+.is-paged :is(.note, .qd, .asl, .lv, .ctag, .vtag, .dref, small, .kchips, .chips) { font-family: var(--sans); }
+.tr-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 16px; border-top: 1px solid var(--line); }
+.tr-foot[hidden] { display: none; }
+.tr-foot .btn { min-height: 44px; } .tr-foot .btn:disabled { opacity: .4; cursor: default; }
+.tr-pos { display: grid; flex: 0 1 260px; justify-items: center; gap: 6px; color: var(--muted); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.tr-track { width: 100%; height: 3px; overflow: hidden; border-radius: 2px; background: var(--line); }
+.tr-track span { display: block; height: 100%; transform-origin: 0 50%; background: var(--accent); transition: transform .3s; }
+@media (max-width: 760px) {
+  .is-paged .tr-view { height: max(500px, calc(100dvh - 392px)); margin: 24px 20px 12px; }
+  .is-paged .tr-flow { line-height: 1.8; }
+  .is-paged .tr-cover { padding: 30px 24px; }
+  .tr-foot { padding: 8px 10px; }
+  .next-card { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .is-paged .tr-view.fwd, .is-paged .tr-view.back { animation: none; } .tr-track span { transition: none; } }
+@media print { .is-paged .tr-view { height: auto; overflow: visible; } .is-paged .tr-flow { columns: auto !important; transform: none !important; } .tr-bar, .tr-foot { display: none; } }
+.is-paged .nt-src { break-before: column; }
+.nt-body .rt td:nth-child(2) { min-width: 5.2em; }

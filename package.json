@@ -12,7 +12,7 @@
     "test:explorer": "node tests/silicon-explorer-ui.js",
     "test:labs": "node tests/silicon-labs-ui.js",
     "test:study": "node tests/silicon-study-ui.js",
-    "test:reading": "node tests/silicon-reading-ui.js",
+    "test:reading": "node tests/silicon-reading-ui.js && node tests/silicon-tech-reader-ui.js",
     "update:company-shelves": "node scripts/update-company-shelves.js",
     "test:company-shelves": "node tests/silicon-company-shelves-ui.js",
     "test:companies": "node tests/silicon-company-ui.js",
