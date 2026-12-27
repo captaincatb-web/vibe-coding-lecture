@@ -23,6 +23,8 @@ function ok(name, condition) {
       await context.route("https://fonts.googleapis.com/**", (route) =>
         route.fulfill({ status: 200, contentType: "text/css", body: "" }),
       );
+    // 공용 메뉴는 실제 주소에서만 #주소로 바뀌므로 로컬 검사에서는 이 사이트의 메뉴를 쓴다
+    await context.route("**/shared-nav.js", (route) => route.fulfill({ contentType: "text/javascript", body: "" }));
     const page = await context.newPage(),
       errors = [];
     page.on("pageerror", (error) => errors.push(String(error)));
