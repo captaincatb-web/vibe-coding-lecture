@@ -23,6 +23,8 @@ function ok(name, condition) {
       await context.route("https://fonts.googleapis.com/**", (route) =>
         route.fulfill({ status: 200, contentType: "text/css", body: "" }),
       );
+    // 공용 메뉴는 실제 주소에서만 #주소로 바뀌므로 로컬 검사에서는 이 사이트의 메뉴를 쓴다
+    await context.route("**/shared-nav.js", (route) => route.fulfill({ contentType: "text/javascript", body: "" }));
     const page = await context.newPage(),
       errors = [];
     page.on("pageerror", (error) => errors.push(String(error)));
@@ -400,6 +402,7 @@ function ok(name, condition) {
         (await menuButton.evaluate((node) => node === document.activeElement)),
     );
     await page.goto(url + "#map");
+    await page.waitForFunction(() => document.title.startsWith("공정 지도"));
     await page.locator(".site-section-active").waitFor({ state: "attached" });
     ok(
       "the process map is marked under 반도체 자료",

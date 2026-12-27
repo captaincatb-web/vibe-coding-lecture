@@ -102,7 +102,7 @@
       let parent = route;
       if (/^#b\d+$/.test(route)) parent = "#";
       else if (route === "#textbook") parent = "#textbooks";
-      else if (/^#[gtx]-/.test(route)) parent = "#tech";
+      else if (/^#[gntx]-/.test(route)) parent = "#tech";
 
       for (const link of links) {
         if (link.getAttribute("href") === parent) link.setAttribute("aria-current", route === parent ? "page" : "location");

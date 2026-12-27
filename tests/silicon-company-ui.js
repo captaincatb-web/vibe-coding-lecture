@@ -26,6 +26,8 @@ function ok(name, condition) {
       await context.route("https://fonts.googleapis.com/**", (r) =>
         r.fulfill({ contentType: "text/css", body: "" }),
       );
+    // 기술 백과 본문 검사는 '이어서 보기'로 한다. 책 넘김은 silicon-tech-reader-ui.js가 맡는다.
+    await context.addInitScript(() => { if (!localStorage.getItem('siliconLibrary:techReader:v1')) localStorage.setItem('siliconLibrary:techReader:v1', 'scroll'); });
     const page = await context.newPage(),
       errors = [];
     page.on("pageerror", (e) => errors.push(String(e)));
