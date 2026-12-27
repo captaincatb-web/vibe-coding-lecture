@@ -64,6 +64,7 @@
           q: "'전력 75% 절감'만 보고 전기 요금이 4분의 1이 된다고 말해도 될까요?", a: "안 됩니다. 메모리 쪽 전력을 특정 세대와 견준 목표이고, AI 서버 전체의 전기 사용량이 아닙니다." }
       ],
       words: [["대역폭", "1초에 보낼 수 있는 자료의 양"], ["인터포저", "칩과 메모리를 나란히 올려 잇는 얇은 실리콘 판"], ["I/O", "자료가 드나드는 길, 또는 문"], ["TSV", "실리콘을 뚫어 위아래 층을 잇는 전극"], ["하이브리드 본딩", "납땜 없이 구리와 절연층을 함께 붙이는 방법"], ["웨이퍼 본딩", "자르기 전의 웨이퍼를 통째로 붙이는 방법"], ["수율", "만든 것 가운데 쓸 수 있는 것의 비율"], ["베이스 다이", "HBM 맨 아래층에서 D램과 칩을 이어 주는 층"]],
+      deep: [["심화 1강 · 대역폭과 전력", "deep-bandwidth"], ["심화 2강 · 하이브리드 본딩", "deep-bonding"], ["심화 3강 · 열저항", "deep-thermal"], ["함께 읽을 책과 논문", "study"]],
       src: [["지디넷코리아, 송재혁 삼성전자 CTO 세미콘 코리아 2026 기조연설(2026.02.11)", "https://zdnet.co.kr/view/?no=20260211122505"],
         ["삼성전자 반도체 뉴스룸(영문), Memory Innovation: Powering a New AI Infrastructure Cycle, Part 2", "https://news.samsungsemiconductor.com/global/memory-innovation-powering-a-new-ai-infrastructure-cycle-part-2/"],
         ["Wccftech, 핫칩스 2026 삼성전자 HBM 발표 정리(2026.08.23)", "https://wccftech.com/samsung-leverages-advanced-logic-processes-to-advance-hbm-works-on-3d-stacked-zhbm/"],
@@ -93,6 +94,7 @@
     }).join("") +
       '<section class="tsec nt-ch nt-end"><h3>낱말 풀이</h3><dl class="nt-w">' + x.words.map(function (w) { return "<div><dt>" + esc(w[0]) + "</dt><dd>" + esc(w[1]) + "</dd></div>"; }).join("") + "</dl></section>" +
       '<section class="tsec nt-src"><h3>출처와 이어 읽기</h3><ol class="dsrc">' + x.src.map(function (s) { return '<li><a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + "</a></li>"; }).join("") + '</ol><p>번호가 있는 문장은 위 자료의 내용이고, 번호가 없는 문장은 이해를 돕는 일반 원리와 비유입니다. 그림은 이해를 돕는 3D 재현이며 실제 크기와 층수가 아닙니다.</p>' +
+      '<h4>더 깊이</h4><ul class="nt-deep">' + x.deep.map(function (s) { return '<li><a href="' + VIDEO + s[1] + '">' + esc(s[0]) + "</a></li>"; }).join("") + "</ul>" +
       '<div class="kchips"><a class="kchip p" href="#t-hbm">범핑·TSV·HBM</a><a class="kchip p" href="#t-pkg">패키징</a><a class="kchip" href="#textbook?book=MEM">교과서 · 메모리의 구조</a></div></section>';
   }
   return { topics: topics, get: get, html: html, keys: function () { return Object.keys(topics); } };

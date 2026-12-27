@@ -184,6 +184,7 @@ const ok = (name, cond, extra) => { results.push([name, !!cond, extra || '']); c
   /* 즐겨찾기 */
   await page.goto(URL);
   await page.evaluate(() => localStorage.setItem('semiPartners:fav:v1', JSON.stringify(['삼화전기', '린데', '에이텍솔루션 (세정)', '덕산테코피아'])));
+  await page.waitForTimeout(500); // file:// 저장값이 디스크로 넘어간 뒤 새로 연다
   await page.goto(URL); await page.reload();
   ok('기존 즐겨찾기 저장 데이터 유지(별 4개)', (await page.locator('.spine .star').count()) === 4, await page.locator('.spine .star').count());
   await page.goto(URL + '#b' + sw);
