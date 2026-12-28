@@ -40,7 +40,7 @@
     foot.append(first, prev, toToc, mid, jump, fwd, last); book.append(foot);
     crumb.after(bar, book);
 
-    var heads = Array.prototype.filter.call(flow.querySelectorAll(".tsec > h3, .txc, .deepbox > h2, .concept-reading, .reading-guide"), function (h) { return h.offsetParent !== null || true; }).map(function (h) {
+    var heads = Array.prototype.filter.call(flow.querySelectorAll(".tsec > h3, .nt-l > h3, .txc, .deepbox > h2, .concept-reading, .reading-guide"), function (h) { return h.offsetParent !== null || true; }).map(function (h) {
       var label = /^H\d$/.test(h.tagName) ? h : h.querySelector("h2, h3, h4");
       if (!label) return h.classList.contains("txc") ? { at: h, text: "무엇이고 어떻게 작동하나" } : null;
       var copy = label.cloneNode(true); copy.querySelectorAll(".lv").forEach(function (x) { x.remove(); });
@@ -72,13 +72,21 @@
       var dir = p > at ? "fwd" : "back"; at = p; share = at / total; write(sessionStorage, posKey, String(share)); paint();
       if (move !== false) { view.classList.remove("fwd", "back"); void view.offsetWidth; view.classList.add(dir); }
     }
+    /* 표와 계산기는 두 쪽 보기에서 왼쪽으로, 한 쪽 보기와 이어서 보기에서는 글 뒤로 */
+    function place(left) {
+      flow.querySelectorAll(".nt-part").forEach(function (p) {
+        p.classList.remove("fit1", "fit2", "fit3");
+        var s = p.querySelector(".nt-side"), to = p.querySelector(left ? ".nt-l" : ".nt-body");
+        if (s && s.parentNode !== to) to.append(s);
+      });
+    }
     function layout() {
       book.classList.toggle("is-paged", on); app.classList.toggle("tr-paged", on);
       paged.setAttribute("aria-pressed", String(on)); long.setAttribute("aria-pressed", String(!on));
       foot.hidden = !on;
       flow.style.transform = "";
       flow.style.width = "";
-      if (!on) { heads.forEach(function (h) { h.no.textContent = ""; }); return; }
+      if (!on) { flow.querySelectorAll(".tr-blank").forEach(function (b) { b.remove(); }); place(false); heads.forEach(function (h) { h.no.textContent = ""; }); return; }
       /* 소수점 폭이 쌓이면 뒤쪽에서 글자가 잘리므로 짝수 정수로 맞춘다 */
       var width = Math.floor(view.getBoundingClientRect().width / 2) * 2, gap = 0;
       per = width >= 860 ? 2 : 1;
@@ -88,19 +96,21 @@
       flow.style.columnGap = gap + "px"; flow.style.columnWidth = Math.floor((width - (per - 1) * gap) / per) + "px";
       step = width + gap;
       flow.style.setProperty("--tr-h", view.clientHeight + "px");
-      /* 두 쪽 보기에서는 장이 늘 왼쪽에서 시작하도록 필요한 곳에 빈 쪽을 넣는다 */
+      /* 두 쪽 보기의 기준: 왼쪽은 제목과 그림과 표, 오른쪽은 글. 넘치는 펼침면만 글자를 조금 줄인다 */
       flow.querySelectorAll(".tr-blank").forEach(function (b) { b.remove(); });
-      flow.classList.remove("fit1", "fit2");
-      if (per === 2) ["fit1", "fit2"].some(function (c, i, list) {
-        var spill = Array.prototype.some.call(flow.querySelectorAll(".nt-ch"), function (s) { return s.getBoundingClientRect().width > width + 4; });
-        if (!spill) return true;
-        if (i) flow.classList.remove(list[i - 1]);
-        flow.classList.add(c); return false;
-      });
-      if (per === 2) flow.querySelectorAll(".nt-ch, .nt-end").forEach(function (c) {
-        var h = c.querySelector("h3"), n = Math.floor((h.getBoundingClientRect().left - flow.getBoundingClientRect().left + 2) / (step / 2));
-        if (n % 2) c.before(el("div", "tr-blank"));
-      });
+      place(per === 2);
+      if (per === 2) {
+        var col = (width - gap) / 2, parts = Array.prototype.slice.call(flow.querySelectorAll(".nt-part"));
+        ["fit1", "fit2", "fit3"].forEach(function (c, i, list) {
+          parts = parts.filter(function (p) { return Array.prototype.some.call(p.children, function (n) { return n.getBoundingClientRect().width > col + 4; }); });
+          parts.forEach(function (p) { p.classList.remove(list[i - 1]); p.classList.add(c); });
+        });
+        /* 그래도 넘치면 빈 쪽을 넣어 왼쪽과 오른쪽이 바뀌지 않게 한다 */
+        flow.querySelectorAll(".nt-l, .nt-body, .nt-end").forEach(function (n) {
+          var k = Math.floor((n.getBoundingClientRect().left - flow.getBoundingClientRect().left + 2) / (step / 2));
+          if (k % 2 !== (n.classList.contains("nt-body") ? 1 : 0)) n.before(el("div", "tr-blank"));
+        });
+      }
       total = Math.max(1, Math.ceil((flow.scrollWidth + gap - 4) / step));
       heads.forEach(function (h) { var r = h.at.getBoundingClientRect().left - flow.getBoundingClientRect().left; h.no.textContent = String(Math.floor((r + 2) / (step / per)) + 1); });
       at = Math.max(0, Math.min(total - 1, Math.round(share * total))); paint();
