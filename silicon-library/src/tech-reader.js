@@ -30,9 +30,14 @@
     while (node) { var next = node.nextSibling; if (node !== nav) rest.push(node); node = next; }
     flow.append(cover, toc); rest.forEach(function (n) { flow.append(n); });
     view.append(flow); book.append(view);
-    var foot = el("div", "tr-foot"), prev = button("btn", "‹ 앞쪽"), fwd = button("btn", "뒤쪽 ›"), mid = el("div", "tr-pos"), num = el("span", "", ""), track = el("span", "tr-track"), fill = el("span");
-    num.setAttribute("aria-live", "polite"); track.setAttribute("aria-hidden", "true"); track.append(fill); mid.append(num, track);
-    foot.append(prev, mid, fwd); book.append(foot);
+    var foot = el("div", "tr-foot"), prev = button("btn", "‹ 앞쪽"), fwd = button("btn", "뒤쪽 ›"), mid = el("div", "tr-pos"), num = el("span", "", ""), slide = el("input", "tr-slide");
+    var first = button("btn tr-first", "« 처음"), last = button("btn tr-last", "끝 »"), toToc = button("btn tr-totoc", "차례"), jump = el("form", "tr-jump"), want = el("input"), hop = el("button", "btn", "이동");
+    slide.type = "range"; slide.min = "1"; slide.setAttribute("aria-label", "끌어서 쪽 이동");
+    want.type = "text"; want.inputMode = "numeric"; want.maxLength = 4; want.autocomplete = "off"; want.placeholder = "쪽 번호"; want.setAttribute("aria-label", "이동할 쪽 번호");
+    hop.type = "submit"; jump.append(want, hop); prev.classList.add("tr-prev"); fwd.classList.add("tr-next");
+    num.setAttribute("aria-live", "polite"); mid.append(num, slide);
+    foot.setAttribute("role", "group"); foot.setAttribute("aria-label", "쪽 이동");
+    foot.append(first, prev, toToc, mid, jump, fwd, last); book.append(foot);
     crumb.after(bar, book);
 
     var heads = Array.prototype.filter.call(flow.querySelectorAll(".tsec > h3, .txc, .deepbox > h2, .concept-reading, .reading-guide"), function (h) { return h.offsetParent !== null || true; }).map(function (h) {
@@ -52,13 +57,14 @@
 
     toc.classList.toggle("is-long", heads.length > 13);
     var on = read(localStorage, MODE) !== "scroll", at = 0, total = 1, per = 1, step = 1, posKey = "siliconLibrary:techPage:" + opt.key, share = Number(read(sessionStorage, posKey)) || 0;
-    view.tabIndex = 0; view.setAttribute("role", "group"); view.setAttribute("aria-label", "본문. 왼쪽과 오른쪽 화살표 키로 쪽을 넘깁니다");
+    view.tabIndex = 0; view.setAttribute("role", "group"); view.setAttribute("aria-label", "본문. 왼쪽과 오른쪽 화살표 키로 쪽을 넘기고 Home과 End 키로 처음과 끝에 갑니다");
     function pageOf(n) { return Math.max(0, Math.min(total - 1, Math.floor((n.getBoundingClientRect().left - flow.getBoundingClientRect().left + 2) / step))); }
     function paint() {
       flow.style.transform = on ? "translateX(" + (-at * step) + "px)" : "";
-      prev.disabled = at === 0; fwd.disabled = at >= total - 1;
+      first.disabled = prev.disabled = at === 0; last.disabled = fwd.disabled = at >= total - 1;
       num.textContent = per === 2 ? (at * 2 + 1) + "–" + (at * 2 + 2) + " / " + total * 2 + "쪽" : (at + 1) + " / " + total + "쪽";
-      fill.style.transform = "scaleX(" + (at + 1) / total + ")";
+      slide.max = String(total); slide.value = String(at + 1); slide.setAttribute("aria-valuetext", num.textContent);
+      first.textContent = per === 2 ? "« 처음·차례" : "« 처음";
     }
     function go(p, move) {
       p = Math.max(0, Math.min(total - 1, p));
@@ -102,10 +108,23 @@
     function setMode(next) { on = next; write(localStorage, MODE, on ? "book" : "scroll"); layout(); }
     paged.onclick = function () { setMode(true); }; long.onclick = function () { setMode(false); };
     prev.onclick = function () { go(at - 1); }; fwd.onclick = function () { go(at + 1); };
+    first.onclick = function () { go(0); }; last.onclick = function () { go(total - 1); };
+    toToc.onclick = function () { go(pageOf(toc)); };
+    slide.oninput = function () { go(Number(slide.value) - 1, false); };
+    /* 두 쪽 보기에서는 입력한 쪽이 들어 있는 펼침면으로 간다. 범위를 넘으면 첫 쪽이나 마지막 쪽으로 간다 */
+    jump.onsubmit = function (e) {
+      e.preventDefault();
+      var n = parseInt(want.value.replace(/[^0-9]/g, ""), 10);
+      want.value = "";
+      if (isNaN(n)) { want.focus(); return; }
+      go(Math.floor((n - 1) / per)); want.blur();
+    };
     function key(e) {
       if (!on || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || /input|select|textarea/i.test(e.target.tagName)) return;
       if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); go(at + 1); }
       else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(at - 1); }
+      else if (e.key === "Home") { e.preventDefault(); go(0); }
+      else if (e.key === "End") { e.preventDefault(); go(total - 1); }
     }
     document.addEventListener("keydown", key);
     /* 탭 키로 다른 쪽의 링크에 닿으면 그 쪽으로 넘긴다 */

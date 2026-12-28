@@ -7,7 +7,7 @@ const URL = process.env.SL_TEST_URL || 'http://127.0.0.1:8767/silicon-library/';
 (async () => {
   const browser = await chromium.launch(process.env.SL_BROWSER_EXECUTABLE ? { executablePath: process.env.SL_BROWSER_EXECUTABLE } : {});
   try {
-    for (const [book, chapters] of [['hbm', 30], ['zhbm', 14]])
+    for (const [book, chapters] of [['hbm', 32], ['zhbm', 15]])
     for (const [width, height, spread] of [[1440, 950, true], [1280, 800, true], [390, 844, false]]) {
       const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' });
       const page = await context.newPage(), errors = [];
@@ -24,6 +24,20 @@ const URL = process.env.SL_TEST_URL || 'http://127.0.0.1:8767/silicon-library/';
       assert.notEqual(await pos(), first, '화살표로 넘김');
       await page.getByRole('button', { name: /앞/ }).click();
       assert.equal(await pos(), first, '앞쪽 단추');
+      // 끝, 쪽 번호 입력, 범위 밖 입력, 끌기, 처음
+      await page.getByRole('button', { name: /끝/ }).click();
+      const lastText = await pos(), pages = +lastText.match(/\/ (\d+)쪽/)[1];
+      assert.equal(await page.locator('.tr-next').isDisabled(), true, '끝에서는 뒤쪽 단추가 꺼짐');
+      const want = page.getByLabel('이동할 쪽 번호');
+      await want.fill('21'); await want.press('Enter');
+      assert.match(await pos(), /^21\D/, '쪽 번호로 이동');
+      await want.fill('9999'); await page.getByRole('button', { name: '이동', exact: true }).click();
+      assert.equal(await pos(), lastText, '범위를 넘으면 마지막 쪽 (' + pages + '쪽)');
+      await page.getByLabel('끌어서 쪽 이동').fill('3');
+      assert.match(await pos(), spread ? /^5\D/ : /^3\D/, '끌어서 이동');
+      if (!spread) { await page.getByRole('button', { name: '차례', exact: true }).click(); assert.match(await pos(), /^2\D/, '차례로 이동'); }
+      await page.getByRole('button', { name: /처음/ }).click();
+      assert.equal(await pos(), first, '처음으로');
       const numbers = await page.locator('.tr-toc .tr-no').allInnerTexts();
       assert.equal(numbers.every((n, i) => !i || +n > +numbers[i - 1]), true, '차례 쪽 번호가 커짐: ' + numbers);
       if (spread) assert.equal(numbers.slice(0, chapters + 1).every((n) => +n % 2 === 1), true, '장은 왼쪽에서 시작: ' + numbers);
