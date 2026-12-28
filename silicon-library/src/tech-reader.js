@@ -50,6 +50,7 @@
       };
     });
 
+    toc.classList.toggle("is-long", heads.length > 16);
     var on = read(localStorage, MODE) !== "scroll", at = 0, total = 1, per = 1, step = 1, posKey = "siliconLibrary:techPage:" + opt.key, share = Number(read(sessionStorage, posKey)) || 0;
     view.tabIndex = 0; view.setAttribute("role", "group"); view.setAttribute("aria-label", "본문. 왼쪽과 오른쪽 화살표 키로 쪽을 넘깁니다");
     function pageOf(n) { return Math.max(0, Math.min(total - 1, Math.floor((n.getBoundingClientRect().left - flow.getBoundingClientRect().left + 2) / step))); }

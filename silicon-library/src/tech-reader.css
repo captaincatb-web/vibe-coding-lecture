@@ -83,5 +83,9 @@
 .is-paged .nt-src { break-before: column; }
 .nt-body .rt td:nth-child(2) { min-width: 5.2em; }
 .nt-body .rt :is(th, td) { word-break: keep-all; overflow-wrap: anywhere; }
+.is-spread .nt-body .rt :is(th, td) { overflow-wrap: break-word; }
 .is-paged .nt-src h4 { margin: 14px 0 4px; } .nt-deep a { display: inline-block; padding: 4px 0; }
 .is-spread .nt-src h4 { margin-top: 0; break-before: column; }
+/* 장이 많은 책은 차례를 두 줄로 나누어 한 쪽에 담는다 */
+.is-spread .tr-toc.is-long ol { columns: 2; column-gap: 26px; }
+.is-spread .tr-toc.is-long button { min-height: 32px; padding: 4px 0; font-size: 14.5px; line-height: 1.4; }
