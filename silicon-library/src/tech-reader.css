@@ -89,3 +89,13 @@
 /* 장이 많은 책은 차례를 두 줄로 나누어 한 쪽에 담는다 */
 .is-spread .tr-toc.is-long ol { columns: 2; column-gap: 26px; }
 .is-spread .tr-toc.is-long button { min-height: 32px; padding: 4px 0; font-size: 14.5px; line-height: 1.4; }
+/* 한 줄 요약과 직접 해 보기 */
+.nt-k { margin: 0 0 12px; font-weight: 700; color: var(--accent); }
+.is-paged .nt-ch > .nt-k { margin: -4px 0 10px; text-indent: 0; }
+.nt-lab { margin: 14px 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 6px; font-family: var(--sans); font-size: 14.5px; line-height: 1.5; break-inside: avoid; }
+.nt-lab label { display: block; margin-top: 6px; } .nt-lab label span { display: flex; justify-content: space-between; } .nt-lab output { font-weight: 700; font-variant-numeric: tabular-nums; }
+.nt-lab input { display: block; width: 100%; height: 28px; margin: 0; accent-color: var(--accent); touch-action: pan-y; cursor: pointer; }
+.nt-lab .nt-out, .is-paged .nt-lab .nt-out { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; margin: 6px 0; text-indent: 0; } .nt-out strong { color: var(--accent); font-size: 1.1em; } .nt-out span { color: var(--muted); }
+.nt-bar { display: block; height: 6px; overflow: hidden; border-radius: 3px; background: var(--line); } .nt-bar i { display: block; height: 100%; transform-origin: 0 50%; background: var(--accent); }
+.is-paged .nt-ch figure img { max-height: max(170px, calc(var(--tr-h, 500px) - 290px)); }
+.nt-body .rt :is(th, td):first-child { min-width: 5.6em; }

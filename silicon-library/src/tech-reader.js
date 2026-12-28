@@ -50,7 +50,7 @@
       };
     });
 
-    toc.classList.toggle("is-long", heads.length > 16);
+    toc.classList.toggle("is-long", heads.length > 13);
     var on = read(localStorage, MODE) !== "scroll", at = 0, total = 1, per = 1, step = 1, posKey = "siliconLibrary:techPage:" + opt.key, share = Number(read(sessionStorage, posKey)) || 0;
     view.tabIndex = 0; view.setAttribute("role", "group"); view.setAttribute("aria-label", "본문. 왼쪽과 오른쪽 화살표 키로 쪽을 넘깁니다");
     function pageOf(n) { return Math.max(0, Math.min(total - 1, Math.floor((n.getBoundingClientRect().left - flow.getBoundingClientRect().left + 2) / step))); }
@@ -111,7 +111,7 @@
     /* 탭 키로 다른 쪽의 링크에 닿으면 그 쪽으로 넘긴다 */
     flow.addEventListener("focusin", function (e) { if (on) { view.scrollLeft = 0; go(pageOf(e.target), false); } });
     var sx = null, sy = 0;
-    view.addEventListener("touchstart", function (e) { sx = e.touches.length === 1 ? e.touches[0].clientX : null; sy = e.touches[0].clientY; }, { passive: true });
+    view.addEventListener("touchstart", function (e) { sx = e.touches.length === 1 && !e.target.closest("input") ? e.touches[0].clientX : null; sy = e.touches[0].clientY; }, { passive: true });
     view.addEventListener("touchend", function (e) {
       if (!on || sx === null) return;
       var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
