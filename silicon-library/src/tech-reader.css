@@ -82,5 +82,6 @@
 @media print { .is-paged .tr-view { height: auto; overflow: visible; } .is-paged .tr-flow { columns: auto !important; transform: none !important; } .tr-bar, .tr-foot { display: none; } }
 .is-paged .nt-src { break-before: column; }
 .nt-body .rt td:nth-child(2) { min-width: 5.2em; }
+.nt-body .rt :is(th, td) { word-break: keep-all; overflow-wrap: anywhere; }
 .is-paged .nt-src h4 { margin: 14px 0 4px; } .nt-deep a { display: inline-block; padding: 4px 0; }
 .is-spread .nt-src h4 { margin-top: 0; break-before: column; }
