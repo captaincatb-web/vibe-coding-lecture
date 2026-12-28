@@ -92,6 +92,28 @@ const ok = (name, v) => { assert.ok(v, name); console.log("PASS " + name); };
     await p.locator('[data-key="tab"][data-value="type"]').click(); ok("⑤ 분류", /연결 규격[\s\S]*CXL[\s\S]*연산 방식[\s\S]*PIM/.test(await p.locator(".ml-groups").innerText()));
     await p.locator('select[data-key="y"]').selectOption("cxl"); ok("⑤ 둘을 비교", /이 구조가 필요한 이유/.test(await p.locator('[data-part="pair"]').innerText()) && /분류가 다른/.test(await p.locator('[data-part="pair"]').innerText()));
 
+    await p.locator('[data-act="clear"]').click(); ok("⑤ 선택 해제", /하나를 고르면/.test(await p.locator(".ml-node").innerText()) && (await p.locator("g.node.sel").count()) === 0);
+    await p.locator('[data-key="tab"][data-value="place"]').click(); await p.locator('[data-act="all"]').click(); ok("⑤ 전체 보기", (await p.locator("g.node.used").count()) === 0 && (await p.locator("g.node").count()) === 13);
+    await p.reload(); await p.locator(".ml").waitFor(); ok("⑤ 전체 보기 상태도 주소로 복원", /하나를 고르면/.test(await p.locator(".ml-node").innerText()) && (await p.locator("g.node.used").count()) === 0);
+
+    /* 지시문의 첫 질문, 입체 그림, 쓰지 못한 양품, 양품률, 확대 */
+    for (const [id, first] of [["ai-inference", /첫 글자를 보여 주기까지/], ["bonding-yield", /왜 웨이퍼를 통째로/], ["memory-map", /자주 쓰는 데이터와 큰 데이터/]]) { await lab(p, id); ok(id + " 첫 질문", first.test(await p.locator(".ml-ask").innerText())); }
+    for (const id of IDS) { await lab(p, id); await p.evaluate(() => scrollTo(0, 0)); const b = await p.locator(".ml-obs").boundingBox(); ok(id + " 첫 화면에 그림·조작·결과", b.y + 30 < 900); }
+    await lab(p, "memory-structure&view=iso"); const s8 = await p.locator(".ml-fig svg").innerHTML(); await slide(p, "layers", 12);
+    ok("④ 입체 그림이 층수를 따름", (await p.locator(".ml-fig svg .die").count()) > 0 && s8 !== (await p.locator(".ml-fig svg").innerHTML()));
+    await lab(p, "bonding-yield&step=3"); await p.locator(".ml-eng summary").click();
+    const waste = Number((await p.locator(".ml-out .ml-small").innerText()).match(/버린 칩 (\d+)/)[1]);
+    ok("③ 쓰지 못한 양품 수가 그림과 같음", waste === 94 && (await p.locator(".ml-fig svg [class^=idle-]").count()) === 94 + 1 + 3);
+    ok("③ 완성 양품과 양품률", /완성 양품\s+28개\s+43개/.test(await p.locator('[data-part="cost"]').innerText()) && /53\.8%\s+82\.7%/.test(await p.locator('[data-part="cost"]').innerText()));
+    const m = await open({ viewport: { width: 360, height: 800 } });
+    for (const id of IDS) {
+      await lab(m, id); const w0 = await m.locator(".ml-fig svg").evaluate((n) => n.getBoundingClientRect().width); await m.locator('[data-zoom="1"]').click(); await m.locator('[data-zoom="1"]').click();
+      const w2 = await m.locator(".ml-fig svg").evaluate((n) => n.getBoundingClientRect().width); assert.ok(w2 > w0 * 1.9 && (await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth)), id + " 확대");
+      const small = await m.evaluate(() => { document.querySelectorAll(".ml details").forEach((d) => (d.open = true)); return [...document.querySelectorAll(".ml button, .ml select, .ml summary, .ml a, .lab-tabs a, .lab-quiz label")].map((n) => [n.innerText, n.getBoundingClientRect()]).filter(([, r]) => r.width && (r.width < 23.5 || r.height < 23.5)).map(([t, r]) => t + Math.round(r.width) + "x" + Math.round(r.height)); });
+      assert.deepEqual(small, [], id + " 터치 크기"); await m.locator('[data-act="reset"]').click(); assert.equal(await m.locator('[data-part="zoom"]').innerText(), "100%");
+    }
+    ok("휴대폰에서 확대·축소와 터치 크기", true); await m.context().close();
+
     /* 이동과 정리 */
     await lab(p, "ai-inference"); await p.locator('[data-act="play"]').click();
     for (let i = 0; i < 3; i++) for (const id of IDS) await p.locator('.lab-tabs a[href="#labs?lab=' + id + '"]').click();

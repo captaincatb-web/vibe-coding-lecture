@@ -26,7 +26,7 @@
     { t: "질문을 토큰으로 나누기", out: 0, kv: 0, act: "", s: "AI는 문장을 토큰이라는 조각으로 나누어 읽습니다. 아직 큰 계산은 시작하지 않았습니다." },
     { t: "프리필: 질문을 한꺼번에 계산", out: 0, kv: 0, act: "cw", s: "질문의 토큰 7개를 한꺼번에 계산합니다. 가중치를 한 번 읽어 여러 토큰에 함께 쓰므로 GPU가 바쁘게 일합니다." },
     { t: "KV 캐시에 적어 두기", out: 0, kv: 7, act: "k", s: "계산한 내용을 KV 캐시에 적어 둡니다. 다음 토큰을 만들 때 앞 문장을 처음부터 다시 계산하지 않으려는 것입니다." },
-    { t: "첫 토큰이 나옴", out: 1, kv: 7, act: "c", s: "첫 토큰 ‘서울’이 나왔습니다. 질문이 길수록 프리필이 오래 걸려 첫 글자가 늦게 보입니다." },
+    { t: "첫 토큰이 나옴", out: 1, kv: 7, act: "c", s: "다음에 올 토큰의 후보마다 점수를 매겨 ‘서울’을 골랐습니다. 질문이 길수록 프리필이 오래 걸려 첫 글자가 늦게 보입니다." },
     { t: "디코드: 가중치와 KV 캐시 읽기", out: 1, kv: 7, act: "wr", s: "이제 토큰은 하나뿐인데 가중치는 처음부터 끝까지 다시 읽습니다. 계산할 양은 적고 읽을 양은 많아 GPU가 데이터를 기다립니다." },
     { t: "다음 토큰 계산, 캐시 추가", out: 2, kv: 8, act: "ck", s: "‘서울’을 계산해 다음 토큰 ‘입니다’를 만들고, 캐시에 한 칸을 더합니다." },
     { t: "한 토큰씩 되풀이", out: 3, kv: 9, act: "cwrk", s: "토큰 하나마다 ‘읽기 → 계산 → 적기’를 되풀이합니다. 그래서 이 단계의 속도는 메모리 대역폭에 크게 좌우됩니다." },
@@ -179,9 +179,9 @@
   }
 
   /* ───── ③ 웨이퍼 ───── */
-  function wmap(pts, n, x, y, d, cls, ok, removed) {
+  function wmap(pts, n, x, y, d, cls, ok, removed, idle) {
     var c = d / (n + 1), h = O(x + d / 2, y + d / 2, d / 2, "wf"); x += c / 2; y += c / 2;
-    pts.forEach(function (p, i) { var X = x + p[0] * c, Y = y + p[1] * c, g = ok[i]; h += R(X + 0.4, Y + 0.4, c - 0.8, c - 0.8, g ? cls : removed ? "gone" : "dead") + (!g && !removed ? P("M" + f(X + 1.5) + " " + f(Y + 1.5) + "L" + f(X + c - 1.5) + " " + f(Y + c - 1.5), "x") : ""); });
+    pts.forEach(function (p, i) { var X = x + p[0] * c, Y = y + p[1] * c, g = ok[i]; h += R(X + 0.4, Y + 0.4, c - 0.8, c - 0.8, g ? (idle && idle[i] ? "idle-" + cls : cls) : removed ? "gone" : "dead") + (!g && !removed ? P("M" + f(X + 1.5) + " " + f(Y + 1.5) + "L" + f(X + c - 1.5) + " " + f(Y + c - 1.5), "x") : ""); });
     return h;
   }
   function result(pts, n, x, y, d, cells, pick, stage) {
@@ -204,7 +204,14 @@
       var w = kind === "w2w", h = T(0, 16, w ? "W2W · 웨이퍼를 통째로" : "D2W · 양품을 골라서", "b"), early = s.stage < 2, box = early ? ph - 66 : L > 7 ? 134 : 68, per = 1, d = 0, i, y = 28;
       /* 자리에 맞는 가장 큰 웨이퍼로 늘어놓는다 */
       for (i = 1; i <= L + 1; i++) { var fit = Math.min((pw - 4) / i - 6, box / Math.ceil((L + 1) / i) - 15); if (fit > d) { d = fit; per = i; } }
-      for (i = 0; i <= L; i++) { var x = (i % per) * (d + 5), yy = y + Math.floor(i / per) * (d + 15); h += wmap(pts, n, x, yy, d, i ? "dram" : "logic", i ? r.lot.dram[i - 1] : r.lot.logic, !w && s.stage >= 1); h += T(x + d / 2, yy + d + 11, i ? "D램" + i : "로직", early && d > 70 ? "sm" : "xs", "middle"); }
+      /* 붙이고 난 뒤 쓰이지 못한 양품은 테두리만 남긴다 */
+      var left = r[kind].assembled * L, K = r[kind].assembled;
+      function idle(k) {
+        if (s.stage < 2) return null;
+        if (w) return r.w2w.cells.map(function (c) { return c.state === "logic" || c.state === "dram"; });
+        return (k ? r.lot.dram[k - 1] : r.lot.logic).map(function (ok) { return !ok ? false : k ? left-- <= 0 : K-- <= 0; });
+      }
+      for (i = 0; i <= L; i++) { var x = (i % per) * (d + 5), yy = y + Math.floor(i / per) * (d + 15); h += wmap(pts, n, x, yy, d, i ? "dram" : "logic", i ? r.lot.dram[i - 1] : r.lot.logic, !w && s.stage >= 1, idle(i)); h += T(x + d / 2, yy + d + 11, i ? "D램" + i : "로직", early && d > 70 ? "sm" : "xs", "middle"); }
       var note = s.stage === 0 ? "두 방식의 웨이퍼와 불량 위치는 같습니다" : w ? "통째로 붙이므로 불량을 뺄 수 없습니다" : "불량을 뺐습니다. 남은 D램 양품 " + r.d2w.pool + "개";
       h += T(0, early ? 28 + Math.ceil((L + 1) / per) * (d + 15) + 12 : 28 + box + 12, note, "sm");
       if (early) return h;
@@ -285,15 +292,52 @@
       } else {
         h += B + R(22, 20, 296, 196, "inter", 4) + R(116, 40, 108, 156, "gpu", 4) + T(170, 123, "GPU", "b on-gpu", "middle"); var u = [[40, 48], [40, 126], [252, 48], [252, 126]];
         u.forEach(function (v) { h += R(v[0], v[1], 48, 62, kind === "custom" ? "die customline" : "die", 2) + T(v[0] + 24, v[1] + 35, "HBM", "sm on-mem", "middle"); });
-        if (d) { u.forEach(function (v) { for (i = 0; i < Math.min(lanes, 14); i++) { var y = v[1] + 4 + i * (54 / Math.min(lanes, 14)); h += v[0] < 100 ? P("M88 " + f(y) + "H116", "wire") : P("M224 " + f(y) + "H252", "wire"); } h += v[0] < 100 ? flow([[90, v[1] + 31], [114, v[1] + 31]], "d") : flow([[250, v[1] + 31], [226, v[1] + 31]], "d"); }); h += T(170, 34, "가장자리로만 통로가 지남", "sm b", "middle"); }
+        if (d) { u.forEach(function (v) { for (i = 0; i < Math.min(lanes, 14); i++) { var y = v[1] + 4 + i * (54 / Math.min(lanes, 14)); h += v[0] < 100 ? P("M88 " + f(y) + "H116", "wire") : P("M224 " + f(y) + "H252", "wire"); } h += v[0] < 100 ? flow([[90, v[1] + 31], [114, v[1] + 31]], "d") : flow([[250, v[1] + 31], [226, v[1] + 31]], "d"); }); h += T(170, 34, "데이터 배선은 GPU 가장자리를 지남", "sm b", "middle"); }
         if (p) h += flow([[170, 224], [170, 190]], "p") + flow([[64, 224], [64, 180]], "p") + flow([[276, 224], [276, 180]], "p"); if (t) h += O(145, 80, 11, "hot") + O(195, 160, 11, "hot") + u.map(function (v) { return O(v[0] + 24, v[1] + 50, 6, "hot"); }).join("");
       }
     }
     return h;
   }
+  /* 비스듬히 내려다본 모양. 바닥은 100×100, 뒤쪽부터 그린다 */
+  function iso(kind, path, layers, io) {
+    var h = "", OX = 170, OY = 56, S = 1.6, d = path === "data", p = path === "power", t = path === "heat", lh = Math.min(2.3, 24 / layers);
+    function q(x, y, z) { return [OX + (x - y) * 0.866 * S, OY + (x + y) * 0.5 * S - z * S]; }
+    function face(list, c) { return P("M" + list.map(function (v) { var a = q(v[0], v[1], v[2]); return f(a[0]) + " " + f(a[1]); }).join("L") + "Z", c); }
+    function box(x, y, z, w, dd, hh, c) {
+      var X = x + w, Y = y + dd, Z = z + hh, top = [[x, y, Z], [X, y, Z], [X, Y, Z], [x, Y, Z]], l = [[x, Y, Z], [X, Y, Z], [X, Y, z], [x, Y, z]], r = [[X, y, Z], [X, Y, Z], [X, Y, z], [X, y, z]];
+      return face(top, c + " edge") + face(l, c) + face(l, "shade1") + face(r, c) + face(r, "shade2");
+    }
+    function stack(x, y, z, w, dd, custom) {
+      var g = box(x, y, z, w, dd, 4, custom ? "base custom" : "base"), Z = z + 4;
+      for (var i = 0; i < layers; i++) { g += box(x + 1, y + 1, Z + 0.6, w - 2, dd - 2, lh - 0.6, "die"); Z += lh; }
+      return [g, Z];
+    }
+    function line(points, c) { return flow(points.map(function (v) { return q(v[0], v[1], v[2]); }), c); }
+    function name(x, y, z, s, c) { var a = q(x, y, z); return T(a[0], a[1] + 4, s, c, "middle"); }
+    if (kind === "ddr") {
+      h += box(0, 0, 0, 100, 100, 3, "board") + box(12, 34, 3, 32, 36, 6, "gpu") + name(28, 52, 9, "CPU", "b on-gpu");
+      for (var i = 0; i < 4; i++) { var x = 60 + i * 10; h += box(x, 10, 3, 1.6, 80, 26, "board"); for (var j = 0; j < 4; j++) h += box(x + 1.6, 14 + j * 19, 8, 1.6, 14, 16, "die"); }
+      if (d) h += line([[60, 94, 4], [28, 94, 4], [28, 71, 4]], "d"); if (p) h += line([[28, 100, -14], [28, 100, 3], [28, 71, 3]], "p") + line([[70, 100, -14], [70, 100, 3], [70, 91, 6]], "p"); if (t) h += line([[28, 42, 12], [28, 42, 40]], "h") + line([[75, 50, 32], [75, 50, 58]], "h");
+    } else if (kind === "gddr") {
+      h += box(0, 0, 0, 100, 100, 3, "board"); var m = [[34, 8, 1], [54, 8, 1], [8, 34], [8, 54], [78, 34], [78, 54], [34, 80, 1], [54, 80, 1]];
+      m.slice(0, 4).forEach(function (c) { h += box(c[0], c[1], 3, 14, 12, 3, "die"); }); h += box(34, 34, 3, 32, 32, 6, "gpu") + name(50, 50, 9, "GPU", "b on-gpu"); m.slice(4).forEach(function (c) { h += box(c[0], c[1], 3, 14, 12, 3, "die"); });
+      if (d) h += line([[41, 79, 4], [41, 67, 5]], "d") + line([[61, 79, 4], [61, 67, 5]], "d") + line([[77, 40, 4], [67, 40, 5]], "d") + line([[77, 60, 4], [67, 60, 5]], "d"); if (p) h += line([[50, 100, -14], [50, 100, 3], [50, 67, 4]], "p") + line([[100, 60, -14], [100, 60, 3], [93, 60, 5]], "p"); if (t) h += line([[50, 42, 12], [50, 42, 42]], "h") + line([[41, 86, 8], [41, 86, 26]], "h") + line([[85, 60, 8], [85, 60, 26]], "h");
+    } else if (kind === "zhbm") {
+      h += box(0, 0, 0, 100, 100, 3, "sub") + box(12, 12, 3, 76, 76, 8, "gpu"); var z = stack(18, 18, 13, 64, 64, false), n = Math.max(6, Math.min(20, Math.round(io / 256)));
+      h += face([[18, 82, 13], [82, 82, 13], [82, 82, 11], [18, 82, 11]], "gap") + face([[82, 18, 13], [82, 82, 13], [82, 82, 11], [82, 18, 11]], "gap");
+      for (var k = 0; k < n; k++) { var u = 20 + (k + 0.5) * 60 / n, a = q(u, 82, 13), b = q(u, 82, 11), c = q(82, u, 13), e = q(82, u, 11); h += P("M" + f(a[0]) + " " + f(a[1]) + "L" + f(b[0]) + " " + f(b[1]) + "M" + f(c[0]) + " " + f(c[1]) + "L" + f(e[0]) + " " + f(e[1]), "wire"); }
+      h += z[0] + name(50, 50, z[1], "zHBM", "b on-mem");
+      if (d) h += [34, 50, 66].map(function (v) { return line([[v, 82, z[1] - 2], [v, 82, 8]], "d"); }).join(""); if (p) h += line([[30, 88, -16], [30, 88, 4], [30, 82, z[1] - 2]], "p") + line([[70, 88, -16], [70, 88, 4], [70, 82, z[1] - 2]], "p"); if (t) h += line([[32, 86, 7], [32, 86, z[1] + 24]], "h") + line([[86, 32, 7], [86, 32, z[1] + 24]], "h");
+    } else {
+      h += box(0, 0, 0, 100, 100, 3, "sub") + box(5, 5, 3, 90, 90, 3, "inter"); var cu = kind === "custom", s1 = stack(9, 14, 6, 17, 30, cu), s2 = stack(9, 56, 6, 17, 30, cu), s3 = stack(74, 14, 6, 17, 30, cu), s4 = stack(74, 56, 6, 17, 30, cu);
+      h += s1[0] + s2[0] + box(33, 18, 6, 34, 64, 6, "gpu") + name(42, 60, 12, "GPU", "b on-gpu") + s3[0] + s4[0] + name(17, 71, s2[1], "HBM", "xs on-mem");
+      if (d) h += line([[17, 90, s2[1] - 3], [17, 90, 6], [45, 90, 6], [45, 83, 8]], "d") + line([[82, 90, s4[1] - 3], [82, 90, 6], [57, 90, 6], [57, 83, 8]], "d"); if (p) h += line([[17, 100, -14], [17, 100, 3], [17, 87, 12]], "p") + line([[50, 100, -14], [50, 100, 3], [50, 83, 9]], "p"); if (t) h += line([[50, 34, 15], [50, 34, 52]], "h") + line([[17, 71, s2[1] + 6], [17, 71, s2[1] + 28]], "h") + line([[82, 71, s4[1] + 4], [82, 71, s4[1] + 26]], "h");
+    }
+    return h;
+  }
   function structureFig(s, narrow) {
-    function one(k) { return T(4, 14, D.kinds[k].t, "b") + T(336, 14, D.kinds[k].scope, "faint sm", "end") + G(0, 22, structure(k, s.view, s.path, s.layers, s.io)); }
-    var label = D.kinds[s.a].t + "와 " + D.kinds[s.c].t + "의 " + (s.view === "side" ? "단면" : "윗면") + " 비교";
+    function one(k) { return T(4, 14, D.kinds[k].t, "b") + T(336, 14, D.kinds[k].scope, "faint sm", "end") + G(0, 22, s.view === "iso" ? iso(k, s.path, s.layers, s.io) : structure(k, s.view, s.path, s.layers, s.io)); }
+    var label = D.kinds[s.a].t + "와 " + D.kinds[s.c].t + "의 " + ({ side: "단면", top: "윗면", iso: "입체" })[s.view] + " 비교";
     return narrow ? wrap(LW, 530, one(s.a) + G(0, 270, one(s.c)), label) : wrap(720, 260, one(s.a) + G(380, 0, one(s.c)) + P("M360 6V254", "idle"), label);
   }
 

@@ -24,7 +24,7 @@
       layers: { min: 1, max: 200, int: true, def: 80 }, heads: { min: 1, max: 128, int: true, def: 8 }, dim: { min: 1, max: 1024, int: true, def: 128 }, bytes: { of: [2, 1, 0.5], def: 2 }, batch: { min: 1, max: 128, int: true, def: 1 }, ctx: { of: [1, 2, 4, 8, 16, 32, 64, 128], def: 8 } },
     name: function (s) { return F.INFER[s.step].t; },
     fig: F.inference, obs: function (s) { return F.INFER[s.step].s; },
-    caption: "토큰을 나눈 위치와 답변은 이해를 돕기 위한 예시입니다. 실제로는 모델마다 다르게 나눕니다.",
+    caption: "토큰을 나눈 위치와 답변은 이해를 돕기 위한 예시입니다. 글자 수와 토큰 수는 같지 않으며, 나누는 방법은 모델마다 다릅니다.",
     presets: [["기준: 70B, 8비트", { b: 70, bits: 8, bw: 3.35, other: 10 }], ["4비트로 줄이기", { bits: 4 }], ["대역폭 두 배", function (s) { return { bw: Math.min(30, s.bw * 2) }; }], ["큰 모델 405B", { b: 405 }]],
     controls: function (sp) { return choice("b", "모델 크기", [[8, "8B"], [70, "70B"], [405, "405B"]]) + choice("bits", "정밀도", [[16, "16비트"], [8, "8비트"], [4, "4비트"]]) + range("bw", "메모리 대역폭", sp.bw, "TB/s", 0.05) + range("other", "연산·통신 등 그 밖의 시간(예시)", sp.other, "ms", 1); },
     calc: function (s) { var t = C.tokenTime(s.b, s.bits, s.bw, s.other); t.kv = C.kvCache({ layers: s.layers, heads: s.heads, dim: s.dim, tokens: s.ctx * 1024, batch: s.batch, bytes: s.bytes }); return t; },
@@ -49,9 +49,9 @@
   /* ───── ④ ───── */
   var K = Object.keys(D.kinds).map(function (k) { return [k, D.kinds[k].t]; });
   LAB["memory-structure"] = {
-    spec: { a: { of: Object.keys(D.kinds), def: "hbm" }, c: { of: Object.keys(D.kinds), def: "zhbm" }, view: { of: ["side", "top"], def: "side" }, path: { of: ["data", "power", "heat"], def: "data" }, real: { of: ["", "0", "1", "2", "3"], def: "" }, layers: { min: 4, max: 16, int: true, def: 8 }, io: { min: 512, max: 8192, int: true, def: 1024 }, pin: { min: 1, max: 16, def: 9.6 }, die: { min: 1, max: 4, def: 3 } },
+    spec: { a: { of: Object.keys(D.kinds), def: "hbm" }, c: { of: Object.keys(D.kinds), def: "zhbm" }, view: { of: ["side", "top", "iso"], def: "side" }, path: { of: ["data", "power", "heat"], def: "data" }, real: { of: ["", "0", "1", "2", "3"], def: "" }, layers: { min: 4, max: 16, int: true, def: 8 }, io: { min: 512, max: 8192, int: true, def: 1024 }, pin: { min: 1, max: 16, def: 9.6 }, die: { min: 1, max: 4, def: 3 } },
     fig: F.structure,
-    main: function () { return choice("path", "지나는 길", [["data", "데이터"], ["power", "전력"], ["heat", "열"]]) + choice("view", "보는 방향", [["side", "단면"], ["top", "윗면"]]); },
+    main: function () { return choice("path", "지나는 길", [["data", "데이터"], ["power", "전력"], ["heat", "열"]]) + choice("view", "보는 방향", [["side", "단면"], ["top", "윗면"], ["iso", "입체"]]); },
     obs: function (s) {
       var pair = [s.a, s.c].map(function (k) { return D.kinds[k]; }), txt = { data: function (k) { return k.t + ": " + k.link + "으로 이어집니다."; }, power: function (k) { return k.t + ": " + (k === D.kinds.zhbm ? "전력이 연산 칩을 지나 메모리까지 올라가야 합니다." : k.scope === "보드 범위" ? "보드에서 칩마다 따로 받습니다." : "기판에서 GPU와 메모리가 따로 받습니다."); }, heat: function (k) { return k.t + ": " + k.heat + "."; } }[s.path];
       return pair[0] === pair[1] ? txt(pair[0]) : txt(pair[0]) + " " + txt(pair[1]);
@@ -74,7 +74,7 @@
       var a = D.kinds[s.a], b = D.kinds[s.c], rows = [["놓인 곳", "place"], ["연결", "link"], ["데이터 통로", "io"], ["열", "heat"], ["쓰는 곳", "use"], ["지금 단계", "stage"], ["알아 둘 점", "note"]];
       return '<h3>두 구조 비교</h3><table class="ml-table"><thead><tr><th scope="col">항목</th><th scope="col">' + a.t + '</th><th scope="col">' + b.t + "</th></tr></thead><tbody>" + rows.map(function (r) { return '<tr><th scope="row">' + r[0] + "</th><td>" + a[r[1]] + "</td><td>" + b[r[1]] + "</td></tr>"; }).join("") + "</tbody></table><p>종류가 다른 메모리는 서로를 차례로 대체하는 관계가 아닙니다. 쓰는 곳과 가격, 용량이 달라 함께 쓰입니다.</p>";
     },
-    engineer: function (sp, ref) { return "<p>대역폭(GB/s) = 데이터 I/O 수 × 핀당 속도(Gb/s) ÷ 8입니다. HBM4 표준은 I/O를 2,048개로 늘리고 핀당 8Gb/s로 정했습니다." + ref("jedec4") + " 삼성전자는 HBM4의 기본 속도를 11.7Gb/s로 발표했습니다." + ref("ss4") + " 마이크론의 HBM3E는 8단과 12단 모두 I/O가 1,024개이고 대역폭은 1.2TB/s를 넘습니다." + ref("mu3e") + "</p><p>" + kind("기업 목표") + "삼성전자는 zHBM에서 연결을 면 전체에 나누는 분산형 입출력과 구리 직접 접합을 제시했습니다. 위로 열을 빼는 구조에서는 연산 칩의 열이 메모리를 지나야 하므로 층의 높이를 함께 최적화해야 한다고 설명합니다." + ref("zhbm2") + " 개수와 속도는 공개하지 않아 이 실험에서 zHBM의 대역폭을 계산하지 않습니다.</p><p>" + kind("연구 시뮬레이션") + "위로 쌓는 구조를 모의 계산한 논문은 같은 크기의 칩에서 옆에 놓을 때보다 대역폭이 커질 수 있다고 보았지만, 전압 강하가 한계를 정한다고 지적했습니다." + ref("shore") + " 모의 계산의 조건은 실제 제품과 다릅니다.</p>"; },
+    engineer: function (sp, ref) { return "<p>대역폭(GB/s) = 데이터 I/O 수 × 핀당 속도(Gb/s) ÷ 8입니다. HBM4 표준은 I/O를 2,048개로 늘리고 핀당 8Gb/s로 정했습니다." + ref("jedec4") + " 삼성전자는 HBM4의 기본 속도를 11.7Gb/s로 발표했습니다." + ref("ss4") + " 마이크론의 HBM3E는 8단과 12단 모두 I/O가 1,024개이고 대역폭은 1.2TB/s를 넘습니다." + ref("mu3e") + "</p><p>옆에 놓는 구조에서는 데이터 배선이 GPU의 가장자리를 지나 인터포저 위를 옆으로 갑니다. 그래서 나란히 놓을 수 있는 배선의 수가 가장자리의 길이와 배선 간격에 묶입니다. 범프가 가장자리에만 있다는 뜻은 아닙니다. 전력과 접지 등을 잇는 범프는 칩 아래 면 전체에 있습니다. zHBM은 마주 보는 면에 통로를 나누어 놓아 이 제약을 덜려는 구조입니다.</p><p>" + kind("기업 목표") + "삼성전자는 zHBM에서 연결을 면 전체에 나누는 분산형 입출력과 구리 직접 접합을 제시했습니다. 위로 열을 빼는 구조에서는 연산 칩의 열이 메모리를 지나야 하므로 층의 높이를 함께 최적화해야 한다고 설명합니다." + ref("zhbm2") + " 개수와 속도는 공개하지 않아 이 실험에서 zHBM의 대역폭을 계산하지 않습니다.</p><p>" + kind("연구 시뮬레이션") + "위로 쌓는 구조를 모의 계산한 논문은 같은 크기의 칩에서 옆에 놓을 때보다 대역폭이 커질 수 있다고 보았지만, 전압 강하가 한계를 정한다고 지적했습니다." + ref("shore") + " 모의 계산의 조건은 실제 제품과 다릅니다.</p>"; },
   };
 
   /* ───── ② ───── */
@@ -123,7 +123,7 @@
     metrics: function (s, r) { return [["W2W 양품", r.w2w.good, "개"], ["D2W 양품", r.d2w.good, "개"], ["W2W 개당 비용", r.cw.unit, ""], ["D2W 개당 비용", r.cd.unit, ""]]; },
     panel: function (s, r) {
       var i = s.pick - 1, st = { good: "정상 완성품", logic: "로직이 불량", dram: "D램 가운데 불량이 있음", bond: "접합 실패", short: "쌓을 D램 양품이 모자람" }, col = [r.lot.logic[i]].concat(r.lot.dram.map(function (w) { return w[i]; }));
-      return '<h4>칩 하나 따라가기</h4><p>그림의 칸을 누르거나 아래 막대로 위치를 고르세요.</p><div class="ml-col" aria-hidden="true">' + col.map(function (ok, k) { return '<span class="' + (ok ? k ? "c-mem" : "c-gpu" : "dead") + '">' + (k ? "D" + k : "로직") + (ok ? "" : " ✕") + "</span>"; }).join("") + "</div><p>" + s.pick + "번 자리: W2W는 <b>" + st[r.w2w.cells[i].state] + "</b>, D2W는 <b>" + st[r.d2w.cells[i].state] + '</b>입니다.</p><ul class="ml-legend"><li><i class="s-good">✓</i>정상</li><li><i class="s-logic">✕</i>로직 불량</li><li><i class="s-dram">／</i>D램 불량</li><li><i class="s-bond">○</i>접합 실패</li><li><i class="s-short"></i>D램 부족</li></ul>';
+      return '<h4>칩 하나 따라가기</h4><p>그림의 칸을 누르거나 아래 막대로 위치를 고르세요.</p><div class="ml-col" aria-hidden="true">' + col.map(function (ok, k) { return '<span class="' + (ok ? k ? "c-mem" : "c-gpu" : "dead") + '">' + (k ? "D" + k : "로직") + (ok ? "" : " ✕") + "</span>"; }).join("") + "</div><p>" + s.pick + "번 자리: W2W는 <b>" + st[r.w2w.cells[i].state] + "</b>, D2W는 <b>" + st[r.d2w.cells[i].state] + '</b>입니다.</p><ul class="ml-legend"><li><i class="s-good">✓</i>정상</li><li><i class="s-logic">✕</i>로직 불량</li><li><i class="s-dram">／</i>D램 불량</li><li><i class="s-bond">○</i>접합 실패</li><li><i class="s-short"></i>D램 부족</li><li><i class="s-idle"></i>쓰지 못한 양품</li></ul><p class="ml-small">쓰지 못한 양품: W2W는 같은 자리의 다른 칩이 불량이라 함께 버린 칩 ' + r.w2w.wasted + '개, D2W는 짝이 모자라 남은 칩 ' + (r.d2w.unusedDram + r.d2w.unusedLogic) + '개입니다.</p>';
     },
     panelKeep: function (sp) { return range("pick", "살펴볼 위치", sp.pick, "번"); },
     cause: { L: "층이 늘면 W2W에서는 모든 층이 정상인 자리가 줄고, D2W에서는 필요한 양품 다이가 늘어납니다.", p: "로직이 불량인 자리는 두 방식 모두 완성할 수 없습니다.", q: "W2W는 D램 수율이 층수만큼 거듭 곱해져 빠르게 줄어듭니다.", bW: "한 층이라도 접합에 실패하면 묶음 전체를 쓰지 못합니다.", bD: "한 층이라도 접합에 실패하면 묶음 전체를 쓰지 못합니다.", seed: "불량의 위치가 바뀌었습니다. 수율은 같습니다.", common: "두 방식에 똑같이 드는 비용입니다.", batch: "W2W는 층마다 한 번씩만 붙입니다.", sort: "D2W에만 드는 검사와 절단 비용입니다.", each: "D2W는 다이마다 따로 붙이므로 이 비용이 묶음 수와 층수만큼 곱해집니다.", tW: "시간만 바뀌며 양품 수는 같습니다.", tD: "시간만 바뀌며 양품 수는 같습니다." },
@@ -137,26 +137,27 @@
     extra: function (s, r) { return "<p>" + kind("직접 계산") + "W2W 기대값 " + pts.length + " × " + n2(s.p / 100) + " × " + n2(s.q / 100) + "<sup>" + s.L + "</sup> × " + n2(s.bW / 100) + "<sup>" + s.L + "</sup> = <b>" + n1(r.ew) + "개</b>, 이번 결과 " + r.w2w.good + "개</p><p>" + kind("직접 계산") + "D2W 구성 가능 min(" + r.d2w.logicGood + ", ⌊" + r.d2w.pool + " ÷ " + s.L + "⌋) = " + r.d2w.assembled + "묶음, 기대값 <b>" + n1(r.ed) + "개</b>, 이번 결과 " + r.d2w.good + "개</p>"; },
     cost: function (s, r) {
       function u(v) { return v === null ? "계산 불가" : n1(v); }
-      return '<table class="ml-table"><thead><tr><th scope="col">항목</th><th scope="col">W2W</th><th scope="col">D2W</th></tr></thead><tbody>' + [["접합 횟수", n1(r.cw.ops), n1(r.cd.ops)], ["총비용", n1(r.cw.total), n1(r.cd.total)], ["양품 하나의 비용", u(r.cw.unit), u(r.cd.unit)], ["접합 시간", n1(r.cw.time), n1(r.cd.time)], ["시간 1단위에 나오는 양품", r.cw.rate === null ? "계산 불가" : n2(r.cw.rate), r.cd.rate === null ? "계산 불가" : n2(r.cd.rate)]].map(function (x) { return '<tr><th scope="row">' + x[0] + "</th><td>" + x[1] + "</td><td>" + x[2] + "</td></tr>"; }).join("") + "</tbody></table>";
+      return '<table class="ml-table"><thead><tr><th scope="col">항목</th><th scope="col">W2W</th><th scope="col">D2W</th></tr></thead><tbody>' + [["완성 양품", r.w2w.good + "개", r.d2w.good + "개"], ["투입한 로직 자리 대비 양품률", n1(r.w2w.good / pts.length * 100) + "%", n1(r.d2w.good / pts.length * 100) + "%"], ["접합 횟수", n1(r.cw.ops), n1(r.cd.ops)], ["총비용", n1(r.cw.total), n1(r.cd.total)], ["양품 하나의 비용", u(r.cw.unit), u(r.cd.unit)], ["접합 시간", n1(r.cw.time), n1(r.cd.time)], ["시간 1단위에 나오는 양품", r.cw.rate === null ? "계산 불가" : n2(r.cw.rate), r.cd.rate === null ? "계산 불가" : n2(r.cd.rate)]].map(function (x) { return '<tr><th scope="row">' + x[0] + "</th><td>" + x[1] + "</td><td>" + x[2] + "</td></tr>"; }).join("") + "</tbody></table>";
     },
   };
 
   /* ───── ⑤ ───── */
   var NK = Object.keys(D.nodes).map(function (k) { return [k, D.nodes[k].t]; });
   LAB["memory-map"] = {
-    spec: { tab: { of: ["place", "type"], def: "place" }, route: { of: ["", "load", "token", "long", "short"], def: "token" }, node: { of: Object.keys(D.nodes), def: "hbm" }, look: { of: ["", "map", "list"], def: "" }, x: { of: Object.keys(D.nodes), def: "hbm" }, y: { of: Object.keys(D.nodes), def: "ddr" } },
-    main: function () { return choice("tab", "보는 방법", [["place", "물리적 위치"], ["type", "기능과 기술 분류"]]) + choice("route", "데이터가 가는 길", Object.keys(D.routes).map(function (k) { return [k, D.routes[k].t]; })); },
+    spec: { tab: { of: ["place", "type"], def: "place" }, route: { of: ["", "load", "token", "long", "short"], def: "token" }, node: { of: [""].concat(Object.keys(D.nodes)), def: "hbm" }, look: { of: ["", "map", "list"], def: "" }, x: { of: Object.keys(D.nodes), def: "hbm" }, y: { of: Object.keys(D.nodes), def: "ddr" } },
+    main: function () { return choice("tab", "보는 방법", [["place", "물리적 위치"], ["type", "기능과 기술 분류"]]) + choice("route", "데이터가 가는 길", Object.keys(D.routes).map(function (k) { return [k, D.routes[k].t]; })) + '<div class="ml-choice"><button type="button" data-act="all">전체 보기</button><button type="button" data-act="clear">선택 해제</button></div>'; },
     fig: function (s, narrow) {
       if (s.tab === "type") return '<div class="ml-groups">' + D.groups.map(function (g) { return "<section><h3>" + g[0] + "</h3><p>" + g[1] + "</p>" + g[2].map(nodeButton(s)).join("") + "</section>"; }).join("") + "</div>";
-      var list = s.look === "list" || (s.look === "" && narrow);
+      var list = s.look === "list" && narrow;
       if (!list) return F.map(s, narrow);
       var R = s.route && D.routes[s.route];
-      return (R ? '<ol class="ml-path">' + R.path.map(function (e) { return "<li>" + F.short[e[0]][0] + ' <span aria-hidden="true">→</span><span class="visually-hidden">에서</span> ' + F.short[e[1]][0] + "</li>"; }).join("") + "</ol>" : "") + '<div class="ml-groups is-list">' + [["연산 칩 안", ["gpu", "sram", "npu"]], ["AI 가속기 패키지와 카드", ["hbm", "zhbm", "hbf", "gddr"]], ["서버 보드", ["cpu", "ddr", "socamm2", "cxl", "ssd"]], ["여러 메모리에 넣을 수 있는 방식", ["pim"]]].map(function (g) { return "<section><h3>" + g[0] + "</h3>" + g[1].map(nodeButton(s)).join("") + "</section>"; }).join("") + "</div>";
+      return (R ? '<ol class="ml-path">' + R.path.map(function (e) { return "<li>" + F.short[e[0]][0] + '<span class="visually-hidden">에서</span> <span aria-hidden="true">→</span> ' + F.short[e[1]][0] + "</li>"; }).join("") + "</ol>" : "") + '<div class="ml-groups is-list">' + [["연산 칩 안", ["gpu", "sram", "npu"]], ["AI 가속기 패키지와 카드", ["hbm", "zhbm", "hbf", "gddr"]], ["서버 보드", ["cpu", "ddr", "socamm2", "cxl", "ssd"]], ["여러 메모리에 넣을 수 있는 방식", ["pim"]]].map(function (g) { return "<section><h3>" + g[0] + "</h3>" + g[1].map(nodeButton(s)).join("") + "</section>"; }).join("") + "</div>";
     },
     obs: function (s) { return s.tab === "type" ? "CXL은 연결 규격이고 PIM은 연산 방식입니다. SRAM, DRAM, NAND 같은 저장 원리와는 다른 기준입니다." : s.route ? D.routes[s.route].t + ": " + D.routes[s.route].s : "길을 하나 고르면 데이터가 지나는 순서를 보여 줍니다."; },
     caption: "테두리가 점선이면 아직 양산하기 전인 기술입니다. 초록 테두리는 데이터가 지나는 곳입니다. 한 서버에 모두 들어 있다는 뜻은 아닙니다.",
     look: true,
     panel0: function (s) {
+      if (!s.node) return '<section class="ml-node" aria-live="polite"><p>그림이나 목록에서 하나를 고르면 놓이는 곳과 하는 일을 보여 줍니다.</p></section>';
       var n = D.nodes[s.node], b = n.book.split(".");
       return '<section class="ml-node" aria-live="polite"><h3>' + n.t + ' <small>' + n.kind + " · " + n.stage + "</small></h3><p>" + n.how + '</p><dl class="ml-dl"><div><dt>놓이는 곳</dt><dd>' + n.place + "</dd></div><div><dt>AI에서 하는 일</dt><dd>" + n.role + "</dd></div><div><dt>속도와 용량</dt><dd>" + (n.data || "공개 자료 미확인") + "</dd></div><div><dt>한계</dt><dd>" + n.limit + "</dd></div></dl>" + (n.src.length ? '<p class="ml-small">근거: ' + n.src.map(function (k) { return '<a href="' + D.src[k][2] + '" target="_blank" rel="noopener">' + D.src[k][0] + "</a> (" + D.src[k][1] + ")"; }).join(", ") + "</p>" : '<p class="ml-small">일반 원리만 적었습니다. 수치는 넣지 않았습니다.</p>') +
         '<p><a href="#n-' + b[0] + "/" + b[1] + '">책에서 읽기</a>' + n.links.filter(function (l) { return l !== "memory-map"; }).map(function (l) { return ' · <a href="#labs?lab=' + l + '">실험: ' + D.get(l).t + "</a>"; }).join("") + "</p></section>";
@@ -182,24 +183,26 @@
   function leave() { if (stop) { stop(); stop = null; } }
   function mount(host, id, params, api) {
     leave();
-    var L = LAB[id], M = D.get(id), S = L.spec, base = {}, s, before = null, touched = null, dirty = null, timer = 0, media = window.matchMedia("(max-width: 700px)"), from = D.chapter(id, params.get("from")), used = M.src.slice();
+    var L = LAB[id], M = D.get(id), S = L.spec, base = {}, s, before = null, touched = null, dirty = null, zoom = 0, timer = 0, media = window.matchMedia("(max-width: 700px)"), from = D.chapter(id, params.get("from")), used = M.src.slice();
     Object.keys(S).forEach(function (k) { base[k] = S[k].def; });
     s = C.read(params, S);
     if (L.fix) L.fix(s, "");
     function ref(k) { return '<sup class="dref"><a href="' + D.src[k][2] + '" target="_blank" rel="noopener" aria-label="출처 ' + (used.indexOf(k) + 1) + ": " + esc(D.src[k][0]) + '">[' + (used.indexOf(k) + 1) + "]</a></sup>"; }
     var order = D.ids.indexOf(id), next = D.labs[order + 1], book = (from || M.home).split("."), art = document.createElement("article");
     art.className = "ml"; art.dataset.lab = id;
-    art.innerHTML = '<header class="ml-head"><p class="ml-no">AI 메모리 실험 ' + (order + 1) + " / " + D.labs.length + '</p><h2 tabindex="-1">' + M.t + '</h2><p class="ml-ask">' + M.ask + "</p></header>" +
-      '<figure class="ml-fig"><div data-part="fig"></div><figcaption>' + kind("설명용 개념도") + L.caption + "</figcaption></figure>" +
-      '<div class="ml-main">' + (L.steps ? '<div class="ml-step" role="group" aria-label="단계 이동"><button type="button" data-act="prev">‹ 이전</button><button type="button" data-act="play" aria-pressed="false">▶ 이어 보기</button><button type="button" data-act="next">다음 ›</button><button type="button" data-act="first">처음부터</button><strong data-part="step"></strong></div>' : "") + (L.ticks ? '<ol class="ml-ticks" aria-label="공정 단계">' + D.steps.map(function (x, i) { return '<li><button type="button" data-step="' + i + '" aria-label="' + (i + 1) + "단계 " + x[0] + '">' + (i + 1) + "</button></li>"; }).join("") + "</ol>" : "") + (L.main ? L.main() : "") + (L.look ? '<div class="ml-choice ml-narrow" role="group" aria-label="지도 모양"><button type="button" data-look="list">목록</button><button type="button" data-look="map">그림</button></div>' : "") + '<p class="ml-obs" id="lab-result" role="status" data-part="obs"></p></div>' +
+    art.innerHTML = '<header class="ml-head"><p class="ml-no">AI 메모리 실험 ' + (order + 1) + " / " + D.labs.length + '</p><h2 tabindex="-1">' + M.t + '</h2><p class="ml-ask">' + M.open + "</p></header>" +
+      '<figure class="ml-fig"><div data-part="fig"></div><figcaption>' + kind("설명용 개념도") + L.caption + '</figcaption><div class="ml-zoom" role="group" aria-label="그림 크기"><button type="button" data-zoom="-1" aria-label="그림 작게">−</button><output data-part="zoom">100%</output><button type="button" data-zoom="1" aria-label="그림 크게">＋</button></div></figure>' +
+      '<div class="ml-main">' + (L.steps ? '<div class="ml-step" role="group" aria-label="단계 이동"><button type="button" data-act="prev">‹ 이전</button><button type="button" data-act="play" aria-pressed="false">▶ 이어 보기</button><button type="button" data-act="next">다음 ›</button><button type="button" data-act="first">처음부터</button><strong data-part="step"></strong></div>' : "") + (L.ticks ? '<ol class="ml-ticks" aria-label="공정 단계">' + D.steps.map(function (x, i) { return '<li><button type="button" data-step="' + i + '" aria-label="' + (i + 1) + "단계 " + x[0] + '">' + (i + 1) + "</button></li>"; }).join("") + "</ol>" : "") + (L.main ? L.main() : "") + (L.look ? '<div class="ml-choice ml-narrow" role="group" aria-label="지도 모양"><button type="button" data-look="map">그림</button><button type="button" data-look="list">목록</button></div>' : "") + '<p class="ml-obs" id="lab-result" role="status" data-part="obs"></p></div>' +
       (L.panel0 ? '<div class="ml-info" data-part="panel0"></div>' : "") +
       (L.controls ? '<section class="ml-try"><h3>조건을 바꿔 보기</h3>' + (L.lead || "") + presets(L.presets) + '<div class="ml-two"><div class="ml-controls">' + L.controls(S) + '</div><div class="ml-out"><div data-part="diff"></div><div data-part="panel"></div>' + (L.panelKeep ? L.panelKeep(S) : "") + "</div></div></section>" : "") +
       (L.after ? '<section class="ml-after" data-part="after"></section>' : "") + (L.afterKeep ? '<section class="ml-after">' + L.afterKeep(S) + "</section>" : "") +
       '<p class="ml-reset"><button type="button" data-act="reset">모두 처음 값으로</button> <span class="study-status" role="status" id="study-save-status"></span></p>' +
       '<details class="ml-eng"><summary>엔지니어 해설</summary><div>' + L.engineer(S, ref) + "</div></details>" +
-      '<fieldset class="lab-quiz"><legend>' + M.quiz.question + "</legend>" + M.quiz.options.map(function (o, i) { return '<label><input type="radio" name="lab-quiz" value="' + i + '"> ' + o + "</label>"; }).join("") + '<p role="status" data-part="quiz"></p></fieldset>' +
+      '<p class="ml-goal"><b>스스로 답해 보기</b> ' + M.ask + '</p><fieldset class="lab-quiz"><legend>' + M.quiz.question + "</legend>" + M.quiz.options.map(function (o, i) { return '<label><input type="radio" name="lab-quiz" value="' + i + '"> ' + o + "</label>"; }).join("") + '<p role="status" data-part="quiz"></p></fieldset>' +
       '<details class="ml-src"><summary>근거 자료 ' + used.length + "건</summary><ol>" + used.map(function (k) { var r = D.src[k]; return '<li><a href="' + r[2] + '" target="_blank" rel="noopener">' + esc(r[0]) + "</a> <small>" + r[1] + " · " + r[3] + "</small></li>"; }).join("") + "</ol><p>제품과 규격의 수치는 각 자료가 나온 때의 내용입니다. 이 화면은 자동으로 갱신되지 않습니다.</p></details>" +
       '<nav class="ml-nav" aria-label="이어서 볼 곳"><a data-nav="book" href="#n-' + book[0] + "/" + book[1] + '"><small>' + (from ? "읽던 장으로" : "책에서 읽기") + "</small>" + esc(bookTitle(from || M.home)) + "</a>" + (next ? '<a data-nav="next" href="#labs?lab=' + next.id + '"><small>다음 실험</small>' + next.t + "</a>" : '<a data-nav="next" href="#tech"><small>다섯 가지 실험을 마쳤습니다</small>기술 백과로 돌아가기</a>') + "</nav>";
+    /* 첫 조작 바로 아래에서 결과를 볼 수 있게 한다 */
+    var first = art.querySelector(".ml-main"); first.insertBefore(first.querySelector(".ml-obs"), first.children[1]);
     host.append(art);
     var part = function (k) { return art.querySelector('[data-part="' + k + '"]'); }, status = art.querySelector("#study-save-status"), res;
     function put(k, html) { var n = part(k); if (n && n.innerHTML !== html) { var a = document.activeElement, sel = n.contains(a) ? a.dataset.node ? '[data-node="' + a.dataset.node + '"]' : a.dataset.key && a.dataset.value !== undefined ? '[data-key="' + a.dataset.key + '"][data-value="' + a.dataset.value + '"]' : "" : ""; n.innerHTML = html; if (sel && n.querySelector(sel)) n.querySelector(sel).focus({ preventScroll: true }); } }
@@ -211,9 +214,15 @@
       var now = L.metrics(s, res), rows = now.map(function (m, i) { var o = before && before[i][1], v = m[1] === null ? "계산 불가" : n2(m[1]) + m[2]; return '<tr><th scope="row">' + m[0] + "</th><td>" + (before ? o === null ? "계산 불가" : n2(o) + m[2] : "–") + "</td><td><b>" + v + "</b>" + (before && o && m[1] !== null && Math.abs(m[1] / o - 1) > 0.0005 ? " <small>" + n2(m[1] / o) + "배</small>" : before && o === m[1] ? " <small>같음</small>" : "") + "</td></tr>"; }).join("");
       put("diff", '<table class="ml-table ml-diff"><thead><tr><th scope="col">결과</th><th scope="col">바꾸기 전</th><th scope="col">지금</th></tr></thead><tbody>' + rows + "</tbody></table>" + '<p class="ml-cause">' + (before && L.cause[touched] ? L.cause[touched] : "조건을 하나 바꾸면 전과 후를 비교해 보여 줍니다.") + "</p>");
     }
+    function scale() {
+      var z = [100, 150, 200, 300][zoom], n = part("fig"), svg = n.querySelector("svg"), row = art.querySelector(".ml-zoom");
+      row.hidden = !svg; part("zoom").textContent = z + "%"; n.classList.toggle("zoomed", !!svg && zoom > 0); n.style.setProperty("--z", z / 100);
+      if (svg && zoom) { n.tabIndex = 0; n.setAttribute("role", "region"); n.setAttribute("aria-label", "확대한 그림. 밀어서 볼 수 있습니다."); } else { n.removeAttribute("tabindex"); n.removeAttribute("role"); n.removeAttribute("aria-label"); }
+      row.children[0].disabled = zoom === 0; row.children[2].disabled = zoom === 3;
+    }
     function draw() {
       res = L.calc ? L.calc(s) : null;
-      put("fig", L.fig(s, media.matches, res)); put("obs", esc(L.obs(s, res)));
+      put("fig", L.fig(s, media.matches, res)); put("obs", esc(L.obs(s, res))); scale();
       if (L.steps) { part("step").textContent = (s.step + 1) + " / " + L.steps + " " + L.name(s); art.querySelector('[data-act="prev"]').disabled = s.step === 0; art.querySelector('[data-act="next"]').disabled = s.step === L.steps - 1; }
       if (L.panel0) put("panel0", L.panel0(s)); diff();
       if (L.panel) put("panel", L.panel(s, res, before && before.map(function (m) { return m[1]; })));
@@ -222,7 +231,7 @@
       art.querySelectorAll("button[data-key]").forEach(function (b) { b.setAttribute("aria-pressed", String(String(s[b.dataset.key]) === b.dataset.value)); });
       art.querySelectorAll("button[data-step]").forEach(function (b) { var i = Number(b.dataset.step); b.classList.toggle("done", i < s.step); if (i === s.step) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
       art.querySelectorAll("button[data-flip]").forEach(function (b) { b.setAttribute("aria-pressed", String(!!s[b.dataset.flip])); });
-      art.querySelectorAll("button[data-look]").forEach(function (b) { b.setAttribute("aria-pressed", String((s.look || (media.matches ? "list" : "map")) === b.dataset.look)); });
+      art.querySelectorAll("button[data-look]").forEach(function (b) { b.setAttribute("aria-pressed", String((s.look || "map") === b.dataset.look)); });
       art.querySelectorAll("input[data-key], select[data-key]").forEach(function (n) { if (n !== document.activeElement || n.type !== "number") n.value = String(s[n.dataset.key]); });
       art.querySelectorAll("output[data-out], b[data-out]").forEach(function (n) { var i = art.querySelector('input[data-key="' + n.dataset.out + '"]'); n.textContent = n2(s[n.dataset.out]) + (i && i.dataset.unit ? i.dataset.unit : ""); });
     }
@@ -241,6 +250,7 @@
       if (cellNode) return set("pick", Number(cellNode.dataset.cell) + 1);
       if (node) return set("node", node.dataset.node);
       if (!b) return;
+      if (b.dataset.zoom) { zoom = Math.max(0, Math.min(3, zoom + Number(b.dataset.zoom))); return scale(); }
       if (b.dataset.act !== "play") pause();
       if (b.dataset.key) { var v = parse(b.dataset.key, b.dataset.value); if (v === null) return; dirty = null; if ((b.dataset.key === "route" || b.dataset.key === "zone") && s[b.dataset.key] === v) v = ""; return set(b.dataset.key, v); }
       if (b.dataset.step) return set("step", Number(b.dataset.step));
@@ -250,8 +260,9 @@
       var act = b.dataset.act;
       if (act === "prev") set("step", Math.max(0, s.step - 1)); else if (act === "next") set("step", Math.min(L.steps - 1, s.step + 1)); else if (act === "first") set("step", 0);
       else if (act === "play") { if (timer) pause(); else play(); }
+      else if (act === "all" || act === "clear") { s.node = ""; if (act === "all") s.route = ""; draw(); save(); }
       else if (act === "seed") { dirty = null; set("seed", s.seed % 999999 + 1); }
-      else if (act === "reset") { s = Object.assign({}, base); before = touched = dirty = null; draw(); save(); }
+      else if (act === "reset") { s = Object.assign({}, base); before = touched = dirty = null; zoom = 0; draw(); save(); }
     });
     art.addEventListener("keydown", function (e) { var g = e.target.closest && e.target.closest("g[data-node]"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); set("node", g.dataset.node); } });
     art.addEventListener("input", function (e) {

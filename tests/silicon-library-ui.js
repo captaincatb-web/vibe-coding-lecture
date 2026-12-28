@@ -108,23 +108,48 @@ const ok = (name, cond, extra) => { results.push([name, !!cond, extra || '']); c
   await page.goto(URL + '#b0'); t = await text();
   ok('대조하지 않은 기업은 "대조한 사실 없음" 표시', /대조한 사실 없음/.test(t));
 
+  /* 공정 백과는 먼저 그림과 연습 문제를 보여 준다. */
+  await page.goto(URL + '#tech');
+  const guide = page.locator('.pg-index');
+  ok('공정 목록 13개', await guide.locator('.pg-group a').count() === 13);
+  for (let i = 0; i < 3; i++) {
+    await guide.locator('[data-story]').nth(i).click();
+    const steps = guide.locator('[data-step]');
+    await steps.last().click();
+    ok('학습 사례 마지막 단계 ' + i, await steps.last().getAttribute('aria-pressed') === 'true' && await guide.locator('.pg-art svg').count() === 1);
+  }
+  for (const id of await page.evaluate(() => window.ProcessGuide.ids)) {
+    await page.goto(URL + '#t-' + id);
+    const q = page.locator('.pg-quiz');
+    const answer = await page.evaluate(key => window.ProcessGuide.topics[key].answer, id);
+    await q.locator('button').nth(1 - answer).click();
+    const retry = await q.getAttribute('data-ok') === 'false';
+    await q.locator('button').nth(answer).click();
+    ok('공정 그림·오답·다시 풀기 ' + id, retry && await q.getAttribute('data-ok') === 'true' && await page.locator('.pg-figs figure svg').count() === 3);
+  }
+  async function readResearch() {
+    for (const s of await page.locator('details.pg-extra > summary').all()) await s.click();
+    return text();
+  }
   /* PR2: 공정 심화 해설 */
   const SEC7 = ['기본 개념', '동작 원리', '핵심 소재·부품·장비', '주요 공정 변수', '품질·불량 메커니즘', '기술 발전 방향', '산업·기업 연계'];
   const AREAS = { dep: '증착', etch: '식각 및 세정', cmp: 'CMP', hbm: 'HBM 및 첨단 패키징', test: '반도체 테스트' };
   for (const [pid, nm] of Object.entries(AREAS)) {
-    await page.goto(URL + '#t-' + pid); t = await text();
+    await page.goto(URL + '#t-' + pid);
+    ok('심화 해설은 선택해서 읽기 ' + pid, await page.locator('details.pg-research:not([open])').count() === 1);
+    t = await readResearch();
     const hs = await page.$$eval('.deepbox section.tsec > h3', (l) => l.map((x) => x.innerText));
     ok('심화 해설(' + nm + '): 7개 관점이 순서대로 표시', JSON.stringify(hs.slice(0, 7)) === JSON.stringify(SEC7), hs.join('|'));
     ok('심화 해설(' + nm + '): 출처 목록과 열람 상태 표시', /출처 \d+건/.test(t) && /검색 발췌 열람/.test(t) && /해결되지 않은 불확실성/.test(t));
     ok('심화 해설(' + nm + '): 기업 신뢰도와 별개라는 안내', /기업 신뢰도 A\/B\/C와 별개/.test(t));
     ok('심화 해설(' + nm + '): 서재 속 책 연결 표', (await page.locator('.deepbox table.rt .mchip').count()) > 0);
   }
-  await page.goto(URL + '#t-dep'); t = await text();
+  await page.goto(URL + '#t-dep'); t = await readResearch();
   ok('증착: ALD 단순화 정정 문장', /과도한 단순화/.test(t) && /nm²당 7~9개/.test(t));
   ok('증착: 기존 해설 보존(CVD·ALD·PVD 흐름 단계)', /ALD: 전구체와 반응가스를 번갈아 넣어/.test(t));
-  await page.goto(URL + '#t-cmp'); t = await text();
+  await page.goto(URL + '#t-cmp'); t = await readResearch();
   ok('CMP: 디싱·에로전·선택비·Preston 설명', /Preston/.test(t) && /디싱/.test(t) && /에로전/.test(t) && /선택비/.test(t));
-  await page.goto(URL + '#t-hbm'); t = await text();
+  await page.goto(URL + '#t-hbm'); t = await readResearch();
   ok('HBM: TSV·본딩·언더필·열·수율·검사 연결', /TSV/.test(t) && /MR-MUF/.test(t) && /열저항/.test(t) && /거듭제곱/.test(t) && /KGSD/.test(t));
   ok('HBM: 제3자 매체 정량 주장은 쓰지 않았다는 불확실성 표시', /Nomad Semi/.test(t) && /쓰지 않았습니다/.test(t));
   await page.goto(URL + '#t-clean'); t = await text();
@@ -134,6 +159,7 @@ const ok = (name, cond, extra) => { results.push([name, !!cond, extra || '']); c
   await page.goto(URL + '#t-photo'); t = await text();
   ok('심화 해설이 없는 공정(노광)은 기존 그대로 표시', (await page.locator('.deepbox').count()) === 0 && /포토/.test(t));
   await page.goto(URL + '#t-dep');
+  await readResearch();
   await page.locator('.deepbox table.rt .mchip').first().click();
   ok('심화 해설의 연결 표에서 회사 책으로 이동', /^#b\d+$/.test(await page.evaluate(() => location.hash)));
   await page.goto(URL + '#tech'); t = await text();
@@ -156,22 +182,22 @@ const ok = (name, cond, extra) => { results.push([name, !!cond, extra || '']); c
   await page.goto(URL + '#x-pre'); t = await text();
   ok('전구체: 단순화 문장 정정(원자 1층 0.1nm 표현 제거)', !/원자 1층 두께\(약 0\.1nm\)/.test(t) && /보통 한 원자층 이하/.test(t));
   ok('전구체: 출처 없는 기존 수치를 미검증으로 표시', /수치 검증 상태/.test(t) && /99\.9999%/.test(t) && (await page.locator('.ctag.unc', { hasText: '미검증' }).count()) > 0);
-  await page.goto(URL + '#t-dep'); t = await text();
+  await page.goto(URL + '#t-dep'); t = await readResearch();
   ok('증착: 기존 공정 문장도 조건부 표현으로 정정', !/깊은 홈도 균일(?!하)/.test(t.replace(/깊은 홈도 비교적 고르게/, '')) && /노출량·반응물 조건에 따라 달라짐/.test(t));
   ok('증착: CVD 반응 율속·물질 전달 율속 구분', /반응 율속/.test(t) && /물질 전달 율속/.test(t));
   ok('증착: ALD 피복이 조건에 따라 달라진다는 설명(5:1~1750:1)', /5:1에서 1750:1/.test(t) && /보장한다는 뜻이 아닙니다/.test(t));
   ok('증착: 정량 문장에 유형·조건·한계 표시', /유형 리뷰 재인용/.test(t) && /조건·범위/.test(t) && /원 자료/.test(t));
   ok('문장별 확인 상태 표시(원문 확인·발췌 확인·출처 등록)', /원문 확인/.test(t) && /발췌 확인/.test(t) && /출처 등록 · 문장 대조 전/.test(t));
   ok('서재 속 회사 연결이 납품 관계가 아니라는 안내(공정 페이지)', /실제 납품·공급 관계를 뜻하지 않습니다/.test(t));
-  await page.goto(URL + '#t-hbm'); t = await text();
+  await page.goto(URL + '#t-hbm'); t = await readResearch();
   ok('HBM: 수율 모델 가정 명시와 양산 예측식 금지', (await page.locator('.asl li').count()) >= 3 && /양산 수율 예측 공식으로 쓰면 안 됩니다/.test(t) && /독립/.test(t));
   ok('HBM: ISSCC 논문 저자 SK hynix로 정정', /Cho 외\(SK hynix\)/.test(t) && !/Samsung, A 1\.2V/.test(t));
   ok('HBM: 열람 상태 구분 표시(원문 열람·원문 일부·검색 발췌)', /원문 열람 \d+건/.test(t) && /검색 발췌 열람 \d+건/.test(t));
   ok('HBM: 열저항 수치의 인용 구조(리뷰 재인용·시뮬레이션) 명시', /Mehta 외/.test(t) && /비교 대상이 다르고/.test(t) && /HBM4 [^\n]*12Gbps/.test(t) || /12Gbps/.test(t));
-  await page.goto(URL + '#t-cmp'); t = await text();
+  await page.goto(URL + '#t-cmp'); t = await readResearch();
   ok('CMP: 디싱 0.65배는 서로 다른 연구 간 비교·실험 조건 명시', /pH 7/.test(t) || /중성 pH/.test(t)) ;
   ok('CMP: 0.65배의 한계 표시(2001년·비교 대상)', /서로 다른 연구 간 비교/.test(t) && /Park 외 1999/.test(t));
-  await page.goto(URL + '#t-etch'); t = await text();
+  await page.goto(URL + '#t-etch'); t = await readResearch();
   ok('식각·세정: SC1 실험 조건·연도 한계 표시', /HF-last/.test(t) && /1990년대 실험실 조건/.test(t) && /표준 성능/.test(t));
   ok('식각·세정: RIE lag 사례의 조건(QALE, low-k)과 한계', /준-ALE\(QALE\)/.test(t) && /ALE 일반의 성능이 아닙니다/.test(t));
   await page.goto(URL + '#t-clean'); t = await text();
