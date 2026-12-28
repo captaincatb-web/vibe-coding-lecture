@@ -6,7 +6,7 @@ const c = require("../silicon-library/src/study-core");
 test("learning paths have stable unique IDs and the existing public destinations", () => {
   assert.deepEqual(
     c.paths.map((p) => p.id),
-    ["intro", "practice", "advanced", "industry"],
+    ["intro", "practice", "advanced", "industry", "memory"],
   );
   assert.deepEqual(
     c.paths.map((p) => p.title),
@@ -15,6 +15,7 @@ test("learning paths have stable unique IDs and the existing public destinations
       "실무 · 품목과 공정 잇기",
       "심화 · 적층과 검사 이해하기",
       "산업 · 기업과 근거 따라가기",
+      "AI 메모리 · 다섯 가지 실험",
     ],
   );
   assert.deepEqual(
@@ -24,11 +25,12 @@ test("learning paths have stable unique IDs and the existing public destinations
       ["#x-pre", "#t-etch", "#t-cmp", "#labs?lab=sequence"],
       ["#t-hbm", "#t-test", "#labs?lab=packaging", "#labs?lab=ald"],
       ["#explore", "#explore?type=company", "#explore?type=product", "#map"],
+      ["#labs?lab=ai-inference", "#labs?lab=memory-structure", "#labs?lab=hbm-process", "#labs?lab=bonding-yield", "#labs?lab=memory-map"],
     ],
   );
   const ids = c.paths.flatMap((p) => p.steps.map((s) => s.id));
-  assert.equal(ids.length, 16);
-  assert.equal(new Set(ids).size, 16);
+  assert.equal(ids.length, 21);
+  assert.equal(new Set(ids).size, 21);
   assert.throws(() => {
     c.paths[0].steps[0].id = "replacement";
   }, TypeError);
@@ -234,9 +236,20 @@ test("UMD browser export exposes the same pure API without CommonJS", () => {
     sandbox,
   );
   assert.equal(typeof sandbox.SiliconStudyCore.toggle, "function");
-  assert.equal(sandbox.SiliconStudyCore.paths.length, 4);
+  assert.equal(sandbox.SiliconStudyCore.paths.length, 5);
   assert.equal(
     sandbox.SiliconStudyCore.resume(null, "ald", "#labs?lab=ald").lastLab.id,
     "ald",
   );
+});
+
+test("AI memory labs join the study record without losing earlier answers", () => {
+  const old = c.parse({ version: 1, completed: ["intro-wafer"], answers: { ald: 1 }, lastLab: { id: "ald", hash: "#labs?lab=ald&cycles=120" } });
+  for (const id of ["ai-inference", "memory-structure", "hbm-process", "bonding-yield", "memory-map"]) {
+    const next = c.resume(c.answer(old, id, 1), id, "#labs?lab=" + id + "&step=2");
+    assert.equal(next.answers[id], 1);
+    assert.equal(next.answers.ald, 1);
+    assert.deepEqual(next.completed, ["intro-wafer"]);
+    assert.deepEqual(c.parse(JSON.stringify(next)), next);
+  }
 });

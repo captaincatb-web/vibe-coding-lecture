@@ -25,7 +25,7 @@
     title.classList.add("tr-title");
     cover.append(el("span", "tr-series", "기술 백과 · " + opt.series), title, el("p", "tr-lead", opt.lead), el("span", "tr-lib", "실리콘 서재"));
     var toc = el("nav", "tr-toc"); toc.setAttribute("aria-label", "차례"); toc.append(el("h3", "", "차례"));
-    var list = el("ol"); toc.append(list);
+    var list = el("ol", "tr-list"); toc.append(list);
     var node = crumb.nextSibling, rest = [];
     while (node) { var next = node.nextSibling; if (node !== nav) rest.push(node); node = next; }
     flow.append(cover, toc); rest.forEach(function (n) { flow.append(n); });
@@ -46,7 +46,17 @@
       var copy = label.cloneNode(true); copy.querySelectorAll(".lv").forEach(function (x) { x.remove(); });
       return { at: h, text: copy.textContent.replace(/\s+/g, " ").trim(), sub: !!h.closest(".deepbox") && h.tagName === "H3" };
     }).filter(Boolean);
+    /* 부가 있는 책은 차례 앞쪽에 전체 구성을, 차례 안에는 부 제목을 넣는다 */
+    var parts = flow.querySelector(".nt-parts");
+    if (parts) {
+      toc.classList.add("has-parts"); toc.prepend(parts);
+      parts.querySelectorAll("[data-goto]").forEach(function (b) {
+        b.onclick = function () { var h = heads.filter(function (x) { return x.id === b.dataset.goto; })[0]; if (on) { go(pageOf(h.at)); view.focus({ preventScroll: true }); } else h.at.scrollIntoView({ block: "start" }); };
+      });
+    }
     heads.forEach(function (h) {
+      var chapter = h.at.closest("[data-chapter]"), mark = parts && chapter && parts.querySelector('[data-goto="' + (h.id = chapter.dataset.chapter) + '"]');
+      if (mark) list.append(el("li", "tr-part", mark.dataset.part));
       var li = el("li", h.sub ? "sub" : ""), b = button("", ""); h.no = el("span", "tr-no");
       b.append(el("span", "tr-name", h.text), h.no); li.append(b); list.append(li);
       b.onclick = function () {
@@ -55,8 +65,8 @@
       };
     });
 
-    toc.classList.toggle("is-long", heads.length > 13);
-    var on = read(localStorage, MODE) !== "scroll", at = 0, total = 1, per = 1, step = 1, posKey = "siliconLibrary:techPage:" + opt.key, share = Number(read(sessionStorage, posKey)) || 0;
+    toc.classList.toggle("is-long", !parts && heads.length > 13);
+    var on = read(localStorage, MODE) !== "scroll", at = 0, pin = null, total = 1, per = 1, step = 1, posKey = "siliconLibrary:techPage:" + opt.key, share = Number(read(sessionStorage, posKey)) || 0;
     view.tabIndex = 0; view.setAttribute("role", "group"); view.setAttribute("aria-label", "본문. 왼쪽과 오른쪽 화살표 키로 쪽을 넘기고 Home과 End 키로 처음과 끝에 갑니다");
     function pageOf(n) { return Math.max(0, Math.min(total - 1, Math.floor((n.getBoundingClientRect().left - flow.getBoundingClientRect().left + 2) / step))); }
     function paint() {
@@ -67,7 +77,7 @@
       first.textContent = per === 2 ? "« 처음·차례" : "« 처음";
     }
     function go(p, move) {
-      p = Math.max(0, Math.min(total - 1, p));
+      p = Math.max(0, Math.min(total - 1, p)); pin = null;
       if (p === at) return;
       var dir = p > at ? "fwd" : "back"; at = p; share = at / total; write(sessionStorage, posKey, String(share)); paint();
       if (move !== false) { view.classList.remove("fwd", "back"); void view.offsetWidth; view.classList.add(dir); }
@@ -114,6 +124,8 @@
       total = Math.max(1, Math.ceil((flow.scrollWidth + gap - 4) / step));
       heads.forEach(function (h) { var r = h.at.getBoundingClientRect().left - flow.getBoundingClientRect().left; h.no.textContent = String(Math.floor((r + 2) / (step / per)) + 1); });
       at = Math.max(0, Math.min(total - 1, Math.round(share * total))); paint();
+      /* 실험에서 돌아온 장은 글꼴이 들어와 쪽이 다시 나뉘어도 놓치지 않는다 */
+      if (pin) { at = pageOf(pin); share = at / total; write(sessionStorage, posKey, String(share)); paint(); }
     }
     function setMode(next) { on = next; write(localStorage, MODE, on ? "book" : "scroll"); layout(); }
     paged.onclick = function () { setMode(true); }; long.onclick = function () { setMode(false); };
@@ -153,7 +165,9 @@
     var lastWidth = 0, ro = new ResizeObserver(function () { var w = book.clientWidth; if (w && w !== lastWidth) { lastWidth = w; layout(); } });
     ro.observe(book);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (book.isConnected) layout(); });
+    pin = opt.at ? flow.querySelector('[data-chapter="' + opt.at + '"] h3') : null;
     layout();
+    if (pin && !on) { var spot = pin; setTimeout(function () { if (spot.isConnected && !on) spot.scrollIntoView({ block: "start" }); }, 0); }
     cleanup = function () { document.removeEventListener("keydown", key); ro.disconnect(); app.classList.remove("tr-paged"); };
   }
   window.SiliconTechReader = { mount: mount };

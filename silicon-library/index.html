@@ -10,6 +10,11 @@
 <meta name="description" content="소부장 기업 프로필 1~6그룹과 반도체 공정·품목을 연결하는 실리콘 서재. 기업 공시, 교과서, 학습 랩과 단계별 학습 경로를 제공합니다.">
 <link rel="stylesheet" href="src/explorer.css?v=2">
 <link rel="stylesheet" href="src/lab.css">
+<link rel="stylesheet" href="src/memory-labs.css?v=1">
+<script src="src/memory-labs-core.js?v=1"></script>
+<script src="src/memory-labs-data.js?v=1"></script>
+<script src="src/memory-labs-figures.js?v=1"></script>
+<script src="src/memory-labs-ui.js?v=1"></script>
 <link rel="stylesheet" href="src/shelf.css?v=2">
 <link rel="stylesheet" href="src/reading.css">
 <script src="src/applied-reading.js"></script>
@@ -21,9 +26,9 @@
 <link rel="stylesheet" href="src/bookcase.css?v=4">
 <link rel="stylesheet" href="src/weekly.css">
 <link rel="stylesheet" href="src/company-shelves.css?v=9">
-<link rel="stylesheet" href="src/tech-reader.css?v=7">
-<script src="src/next-tech.js?v=8"></script>
-<script src="src/tech-reader.js?v=5"></script>
+<link rel="stylesheet" href="src/tech-reader.css?v=9">
+<script src="src/next-tech.js?v=10"></script>
+<script src="src/tech-reader.js?v=7"></script>
 <script src="src/weekly-data.js"></script>
 <script src="src/weekly-core.js"></script>
 <script src="src/textbook-advanced.js"></script>
@@ -2036,6 +2041,7 @@ dl.facts dd { margin: 0; }
     var h = head("기술 백과", '<p class="lede">공정 13개와 제품 기술 ' + Object.keys(TX).length + '개를 설명합니다. 입문에서 심화 순서로 읽으면 반도체 제조 흐름이 잡히고, 각 항목에서 관련 소재·부품과 서재 속 회사 책으로 이어집니다.</p>');
     var NT = window.SiliconNextTech;
     if (NT) h += '<h2 class="sec-t">차세대 기술</h2><p class="cap">HBM과 그다음 기술을 책으로 풀었습니다. 발표된 목표와 확인된 사실을 나누어 적었습니다.</p>' + NT.keys().map(function (k) { var x = NT.get(k); return '<a class="next-card" href="#n-' + k + '"><img src="img/' + k + '/structure.webp" width="1000" height="800" alt="" loading="lazy"><span><b>' + esc(x.t) + '</b><p>' + esc(x.s) + '</p><em>' + x.chapters.length + '개 장 · 그림과 함께 읽기 →</em></span></a>'; }).join("");
+    h += window.SiliconMemoryLabs.cards();
     h += '<h2 class="sec-t">공정 백과</h2><p class="cap">학습 경로: 입문 → 실무 → 심화</p>';
     LV.forEach(function (lv) {
       h += '<div class="lvrow"><span class="lv ' + lv + '">' + lv + '</span><div class="pgrid">';
@@ -2156,8 +2162,8 @@ dl.facts dd { margin: 0; }
     app.innerHTML = head("기술 백과", "", "visually-hidden") + '<p class="crumb"><a href="#tech">기술 백과</a> › 차세대 기술</p><h2 class="ttl">' + esc(x.t) + ' <small>' + esc(x.en) + '</small></h2>' + window.SiliconNextTech.html(key);
   }
   /* 책처럼 읽기: 표지 색과 소개 글만 정해 주고 쪽 나눔은 tech-reader.js 가 맡는다 */
-  function readAsBook(kind, key, series, lead, color) {
-    if (window.SiliconTechReader) window.SiliconTechReader.mount(app, { key: kind + key, title: app.querySelector(".ttl").textContent, series: series, lead: lead, color: color });
+  function readAsBook(kind, key, series, lead, color, at) {
+    if (window.SiliconTechReader) window.SiliconTechReader.mount(app, { key: kind + key, title: app.querySelector(".ttl").textContent, series: series, lead: lead, color: color, at: at });
   }
   /* 통합 검색 색인: 공정·제품 기술 */
   function hitText(o) { return JSON.stringify(o).toLowerCase(); }
@@ -2166,6 +2172,7 @@ dl.facts dd { margin: 0; }
     PROC.forEach(function (p) { var dk = deepAreaOf(p.id); if ((hitText(p) + (dk ? hitText(DEEP.areas[dk]) : "")).indexOf(v) >= 0) out.push('<a class="kchip p" href="#t-' + p.id + '">공정 · ' + esc(p.n) + "</a>"); });
     Object.keys(TX).forEach(function (k) { var topic = window.SiliconReadingCore && window.SiliconReadingCore.get(k); if ((hitText(TX[k]) + (topic ? hitText(topic) : "")).indexOf(v) >= 0) out.push('<a class="kchip" href="#x-' + k + '">기술 · ' + esc(TX[k].t) + "</a>"); });
     if (window.SiliconNextTech) window.SiliconNextTech.keys().forEach(function (k) { if (hitText(window.SiliconNextTech.get(k)).indexOf(v) >= 0) out.unshift('<a class="kchip p" href="#n-' + k + '">차세대 기술 · ' + esc(window.SiliconNextTech.get(k).t) + "</a>"); });
+    window.SiliconMemoryLabs.search(v).reverse().forEach(function (l) { out.unshift('<a class="kchip p" href="#labs?lab=' + l.id + '">실험 · ' + esc(l.t) + "</a>"); });
     return out;
   }
   function route() {
@@ -2192,6 +2199,7 @@ dl.facts dd { margin: 0; }
     } else if (/^#(?:labs|learn)(?:\?|$)/.test(location.hash)) {
       var learning = /^#learn/.test(location.hash); view = learning ? "learn" : "labs";
       app.innerHTML = head(learning ? "학습 경로와 용어집" : "인터랙티브 학습 랩") + '<div id="lab-root" data-view="' + view + '"></div>';
+      window.scrollTo(0, 0);
       if (window.SiliconLabs) window.SiliconLabs.mount(document.getElementById("lab-root"));
     } else if (/^#explore(?:\?|$)/.test(location.hash)) {
       view = "explore";
@@ -2206,11 +2214,11 @@ dl.facts dd { margin: 0; }
       view = "tech"; renderGA(location.hash.slice(3)); window.scrollTo(0, 0);
     } else if (location.hash === "#tech" || /^#[txn]-/.test(location.hash)) {
       var h2 = location.hash, pp = h2.indexOf("#t-") === 0 ? procById(h2.slice(3)) : null, xk = h2.indexOf("#x-") === 0 && TX[h2.slice(3)] ? h2.slice(3) : null;
-      var nk = h2.indexOf("#n-") === 0 && window.SiliconNextTech && window.SiliconNextTech.get(h2.slice(3)) ? h2.slice(3) : null;
+      var np = /^#n-([a-z]+)(?:\/([a-z0-9]+))?$/.exec(h2), nk = np && window.SiliconNextTech && window.SiliconNextTech.get(np[1]) ? np[1] : null;
       view = "tech";
       if (pp) { renderProc(pp); readAsBook("t-", pp.id, "공정 " + (PROC.indexOf(pp) + 1), pp.s, ["#1f5f6b", "#34507a", "#7a2e33", "#55602b", "#8c4a26", "#2f5a3d", "#5e3a66"][PROC.indexOf(pp) % 7]); }
       else if (xk) { renderTx(xk); readAsBook("x-", xk, "제품 기술", TX[xk].w, "#3f4a50"); }
-      else if (nk) { renderNext(nk); readAsBook("n-", nk, "차세대 기술", window.SiliconNextTech.get(nk).lead, window.SiliconNextTech.get(nk).color); }
+      else if (nk) { renderNext(nk); readAsBook("n-", nk, "차세대 기술", window.SiliconNextTech.get(nk).lead, window.SiliconNextTech.get(nk).color, np[2]); }
       else renderTech();
       window.scrollTo(0, 0);
     } else if (location.hash === "#map") {
@@ -2241,8 +2249,8 @@ dl.facts dd { margin: 0; }
 <script src="src/explorer-core.js?v=2"></script>
 <script src="src/explorer-ui.js?v=2"></script>
 <script src="src/lab-core.js"></script>
-<script src="src/study-core.js"></script>
-<script src="src/lab-ui.js"></script>
+<script src="src/study-core.js?v=2"></script>
+<script src="src/lab-ui.js?v=2"></script>
 <script src="src/textbook-ui.js"></script>
 <script src="src/weekly-ui.js"></script>
 

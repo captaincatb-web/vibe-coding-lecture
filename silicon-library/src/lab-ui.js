@@ -2,6 +2,7 @@
   "use strict";
   var core = window.SiliconLabCore,
     study = window.SiliconStudyCore,
+    memory = window.SiliconMemoryLabs,
     NS = "http://www.w3.org/2000/svg",
     studyKey = "siliconLibrary:study:v1",
     focusOnMount = false;
@@ -40,6 +41,16 @@
     n.href = href;
     return n;
   }
+  /* 기존 실험과 AI 메모리 실험의 이름과 정답을 한곳에서 찾는다 */
+  function labTitle(id) {
+    return memory.has(id) ? memory.get(id).t : core.models[id].title.split(" · ")[0];
+  }
+  function labQuiz(id) {
+    return memory.has(id) ? memory.get(id).quiz : core.models[id].quiz;
+  }
+  function labIds() {
+    return Object.keys(core.models).concat(memory.labs.map((l) => l.id));
+  }
   function mount(root) {
     if (root.dataset.view === "learn") {
       learning(root);
@@ -47,14 +58,29 @@
     }
     var params = new URLSearchParams(location.hash.split("?")[1] || ""),
       key = params.get("lab") || "lithography";
-    if (!Object.prototype.hasOwnProperty.call(core.models, key))
+    if (
+      !memory.has(key) &&
+      !Object.prototype.hasOwnProperty.call(core.models, key)
+    )
       key = "lithography";
     var model = core.models[key];
     root.replaceChildren();
     var nav = el("nav", undefined, "lab-tabs");
     nav.setAttribute("aria-label", "학습 랩 선택");
-    Object.keys(core.models).forEach((k) => {
-      var a = link(core.models[k].title.split(" · ")[0], "#labs?lab=" + k);
+    var groups = [
+      ["AI 메모리 실험", memory.labs.map((l) => l.id)],
+      ["반도체 공정 실험", Object.keys(core.models)],
+    ].map((g) => {
+      var box = el("details", undefined, "lab-group"),
+        list = el("div");
+      box.open = g[1].includes(key) || !window.matchMedia("(max-width: 700px)").matches;
+      box.append(el("summary", g[0]), list);
+      nav.append(box);
+      return { ids: g[1], list: list };
+    });
+    labIds().forEach((k) => {
+      var a = link(memory.has(k) ? memory.get(k).s : labTitle(k), "#labs?lab=" + k);
+      if (memory.has(k)) a.title = labTitle(k);
       if (k === key) a.setAttribute("aria-current", "page");
       a.onclick = function (event) {
         if (
@@ -65,12 +91,20 @@
           event.altKey
         )
           return;
-        if (a.hash === location.hash) heading.focus();
+        if (a.hash === location.hash) root.querySelector("h2[tabindex]").focus();
         else focusOnMount = true;
       };
-      nav.append(a);
+      groups.find((g) => g.ids.includes(k)).list.append(a);
     });
     root.append(nav);
+    if (memory.has(key)) {
+      var focus = focusOnMount;
+      focusOnMount = false;
+      memory.mount(root, key, params, { study: study, read: readStudy, save: saveStudy, focus: focus });
+      return;
+    }
+    /* 실험을 고르지 않고 들어오면 다섯 가지 실험의 목록부터 보여 준다 */
+    if (!params.has("lab")) root.insertAdjacentHTML("beforeend", memory.cards());
     var heading = el("h2", model.title);
     heading.tabIndex = -1;
     root.append(
@@ -571,7 +605,7 @@
       counters = [];
     total.id = "study-total";
     progress.id = "study-progress";
-    progress.max = 16;
+    progress.max = study.paths.reduce((sum, p) => sum + p.steps.length, 0);
     progress.setAttribute("aria-label", "학습 경로 완료 진행률");
     status.id = "study-status";
     status.setAttribute("role", "status");
@@ -588,7 +622,7 @@
     if (state.lastLab) {
       var resume = link(
         "마지막 실습 이어가기 · " +
-          core.models[state.lastLab.id].title.split(" · ")[0],
+          labTitle(state.lastLab.id),
         state.lastLab.hash,
       );
       resume.id = "study-resume";
@@ -604,15 +638,18 @@
     summary.append(status);
     root.append(summary);
     function refreshProgress() {
-      var correct = Object.keys(core.models).filter(
-        (id) => state.answers[id] === core.models[id].quiz.answer,
+      var correct = labIds().filter(
+        (id) => state.answers[id] === labQuiz(id).answer,
       ).length;
       total.textContent =
         "완료 " +
         state.completed.length +
-        " / 16 · 퀴즈 정답 " +
+        " / " +
+        progress.max +
+        " · 퀴즈 정답 " +
         correct +
-        " / 5";
+        " / " +
+        labIds().length;
       progress.value = state.completed.length;
       root.querySelectorAll("[data-study-step]").forEach((checkbox) => {
         checkbox.checked = state.completed.includes(checkbox.dataset.studyStep);
