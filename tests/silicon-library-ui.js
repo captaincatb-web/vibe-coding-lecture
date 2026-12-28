@@ -116,8 +116,21 @@ const ok = (name, cond, extra) => { results.push([name, !!cond, extra || '']); c
     await guide.locator('[data-story]').nth(i).click();
     const steps = guide.locator('[data-step]');
     await steps.last().click();
-    ok('학습 사례 마지막 단계 ' + i, await steps.last().getAttribute('aria-pressed') === 'true' && await guide.locator('.pg-art svg').count() === 1);
+    ok('학습 사례 마지막 단계 ' + i, await steps.last().getAttribute('aria-pressed') === 'true' && await guide.locator('.pg-plate svg').count() === 1);
   }
+  await guide.locator('[data-projection="1"]').click();
+  await page.reload();
+  ok('공정 체험의 단계와 단면 보기 주소 복원', await guide.locator('[data-story="2"]').getAttribute('aria-pressed') === 'true' && await guide.locator('[data-step="2"]').getAttribute('aria-pressed') === 'true' && await guide.locator('[data-projection="1"]').getAttribute('aria-pressed') === 'true');
+  await page.locator('.pg-menu a[href="#tech?view=process"]').click();
+  await page.locator('.pg-menu a[href="#tech?view=process"][aria-current]').waitFor();
+  await page.locator('.pg-find input').fill('디싱');
+  ok('디싱으로 CMP 찾기', await page.locator('[data-topic]:visible').count() === 1 && await page.locator('[data-topic="cmp"]').isVisible());
+  await page.locator('[data-topic="cmp"]').click();
+  await page.locator('.pg-example summary').click();
+  ok('CMP 가상 사례와 계산 해설', /1.25배/.test(await page.locator('.pg-example').innerText()));
+  await page.locator('.pg-toolbar select').selectOption('hbm');
+  await page.locator('[data-quiz="hbm"]').waitFor();
+  ok('공정 간 바로 이동과 실험 연결', await page.locator('.pg-practice a[href="#labs?lab=hbm-process"]').count() === 1);
   for (const id of await page.evaluate(() => window.ProcessGuide.ids)) {
     await page.goto(URL + '#t-' + id);
     const q = page.locator('.pg-quiz');
@@ -127,6 +140,12 @@ const ok = (name, cond, extra) => { results.push([name, !!cond, extra || '']); c
     await q.locator('button').nth(answer).click();
     ok('공정 그림·오답·다시 풀기 ' + id, retry && await q.getAttribute('data-ok') === 'true' && await page.locator('.pg-figs figure svg').count() === 3);
   }
+  await page.goto(URL + '#tech?view=process');
+  await page.reload();
+  await page.locator('[data-unread]').click();
+  ok('학습 기록 보존 및 남은 문제 필터', await page.locator('.pg-progress progress').getAttribute('value') === '13' && await page.locator('[data-topic]:visible').count() === 0);
+  await page.locator('[data-unread]').click();
+  ok('전체 목록 복귀', await page.locator('[data-topic]:visible').count() === 13);
   async function readResearch() {
     for (const s of await page.locator('details.pg-extra > summary').all()) await s.click();
     return text();
