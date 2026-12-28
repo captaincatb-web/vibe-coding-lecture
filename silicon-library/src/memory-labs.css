@@ -9,7 +9,7 @@
 .ml-no { margin: 0; font-size: 13px; color: var(--accent); font-weight: 600; } .ml-ask { margin: 2px 0 0; font-size: 1.05rem; color: var(--muted); }
 .ml h3 { font-size: 1.12rem; margin: 26px 0 8px; } .ml h4 { font-size: 1rem; margin: 14px 0 6px; } .ml p { margin: 6px 0; }
 .ml-fig { margin: 0; padding: 14px 16px 10px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
-.ml-fig svg { display: block; width: 100%; max-width: 980px; max-height: 350px; margin: 0 auto; }
+.ml-fig svg { display: block; width: 100%; max-width: 980px; max-height: 310px; margin: 0 auto; }
 .ml figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
 .ml-kind { display: inline-block; margin-right: 6px; padding: 0 7px; border: 1px solid var(--line); border-radius: 4px; font-size: 12px; font-weight: 600; color: var(--fg); background: var(--m-soft); }
 .ml-main { margin-top: 12px; display: grid; gap: 10px; }
@@ -66,6 +66,14 @@
 .ml svg .node:focus-visible { outline: none; } .ml svg .node:focus-visible > rect { stroke: var(--fg); stroke-width: 4; } .ml svg text.no-t { font-size: 11.5px; font-weight: 700; }
 .ml svg text:is(.bad, .focus-t) { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
 .ml-legend i:is([class^="m-"]) { width: 14px; height: 14px; vertical-align: -2px; border: 1px solid color-mix(in srgb, var(--fg) 30%, transparent); } .m-si { background: var(--m-si); } .m-dev { background: #55707a; } .m-liner { background: #7b5bb0; } .m-barrier { background: #2a8b93; } .m-cu { background: var(--m-cu); } .m-ild { background: var(--m-ild); } .m-solder { background: var(--m-solder); } .m-glue { background: var(--m-glue); } .m-film { background: var(--m-film); } .m-mold { background: var(--m-mold); } .m-die { background: var(--m-die); }
+.ml svg .shade1 { fill: #000; opacity: .12; } .ml svg .shade2 { fill: #000; opacity: .26; } .ml svg .edge { stroke: color-mix(in srgb, var(--paper) 45%, transparent); stroke-width: .6; } .ml svg .gap { fill: var(--paper); }
+.ml svg .idle-dram, .ml-legend .s-idle { fill: var(--paper); stroke: var(--m-mem); stroke-width: .9; } .ml svg .idle-logic { fill: var(--paper); stroke: var(--m-gpu); stroke-width: .9; } .ml-legend .s-idle { background: var(--paper); border: 1.5px solid var(--m-die); }
+@media (min-width: 701px) { .ml-fig { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; align-items: end; } .ml-fig > [data-part="fig"] { grid-column: 1 / -1; min-width: 0; } }
+/* 확대: 그림 상자 안에서만 움직인다 */
+.ml-zoom { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 6px; font-size: 13px; color: var(--muted); } .ml-zoom[hidden] { display: none; } .ml .ml-zoom button { min-width: 40px; padding: 4px; font-size: 17px; line-height: 1; } .ml-zoom output { min-width: 3.2em; text-align: center; font-variant-numeric: tabular-nums; }
+.ml-fig .zoomed { overflow: auto; max-height: 70vh; overscroll-behavior: auto; } .ml-fig .zoomed svg { width: calc(100% * var(--z)); max-width: none; max-height: none; margin: 0; }
+.ml-goal { margin-top: 22px !important; } .ml-goal b { margin-right: 6px; color: var(--accent); }
+.ml .dref a { display: inline-block; padding: 7px 6px; margin: -7px -5px; } .ml-src li a, .ml-info p > a { display: inline-block; padding: 3px 0; }
 /* 움직임은 몇 초 뒤 멈춘다 */
 @media (prefers-reduced-motion: no-preference) { .ml .flow { animation: ml-flow .7s linear 7; } @keyframes ml-flow { from { stroke-dashoffset: 26; } to { stroke-dashoffset: 0; } } }
 /* 목록 카드 */
