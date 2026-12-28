@@ -173,3 +173,6 @@
 @keyframes mvMem { 0%, 25% { transform: translate(400px, 110px); } 42% { transform: translate(400px, -60px); } 60% { transform: translate(0, -60px); } 75%, 100% { transform: none; } }
 @keyframes mvOld { 0%, 25% { opacity: 1; } 35%, 100% { opacity: 0; } }
 @keyframes mvNew { 0%, 75% { opacity: 0; } 90%, 100% { opacity: 1; } }
+
+/* 장과 이어지는 실험 */
+.nt-try { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 10px 0 0 !important; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; text-indent: 0 !important; break-inside: avoid; } .nt-try b { font-size: 13px; color: var(--muted); } .nt-try a { display: inline-flex; align-items: center; min-height: 36px; font-weight: 600; }

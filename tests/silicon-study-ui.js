@@ -115,15 +115,15 @@ function visitOnly(text) {
       page = normal.page;
     await learn(page);
     ok(
-      "learning progress begins at zero with 16 explicit checkboxes",
+      "learning progress begins at zero with 21 explicit checkboxes",
       (await page.locator('[data-study-step][type="checkbox"]').count()) ===
-        16 &&
-        /완료 0 \/ 16.*퀴즈 정답 0 \/ 5/.test(
+        21 &&
+        /완료 0 \/ 21.*퀴즈 정답 0 \/ 10/.test(
           await page.locator("#study-total").innerText(),
         ) &&
         (await page
           .locator("#study-progress")
-          .evaluate((p) => p.value === 0 && p.max === 16)),
+          .evaluate((p) => p.value === 0 && p.max === 21)),
     );
     ok(
       "a new reader has no resume link",
@@ -133,7 +133,7 @@ function visitOnly(text) {
     await wafer().check();
     ok(
       "manual completion updates total, path progress and persisted state",
-      /완료 1 \/ 16/.test(await page.locator("#study-total").innerText()) &&
+      /완료 1 \/ 21/.test(await page.locator("#study-total").innerText()) &&
         /완료 1 \/ 4/.test(
           await page.locator('[data-study-path="intro"]').innerText(),
         ) &&
@@ -223,7 +223,7 @@ function visitOnly(text) {
     await learn(page);
     ok(
       "visiting labs and answering quizzes do not complete learning steps",
-      /완료 1 \/ 16.*퀴즈 정답 1 \/ 5/.test(
+      /완료 1 \/ 21.*퀴즈 정답 1 \/ 10/.test(
         await page.locator("#study-total").innerText(),
       ) && (await saved(page)).completed.join() === "intro-wafer",
     );
@@ -273,7 +273,7 @@ function visitOnly(text) {
     await secondTab.locator('[data-study-step="intro-photo"]').check();
     ok(
       "saving in a second tab synchronizes merged counts and completion checkboxes",
-      /완료 2 \/ 16/.test(
+      /완료 2 \/ 21/.test(
         await secondTab.locator("#study-total").innerText(),
       ) &&
         /완료 2 \/ 4/.test(
@@ -301,7 +301,7 @@ function visitOnly(text) {
         (await secondTab
           .locator('[data-study-step="intro-photo"]')
           .isChecked()) &&
-        /완료 1 \/ 16/.test(
+        /완료 1 \/ 21/.test(
           await secondTab.locator("#study-total").innerText(),
         ) &&
         /완료 1 \/ 4/.test(
@@ -319,7 +319,7 @@ function visitOnly(text) {
     await learn(corrupt.page);
     ok(
       "corrupt saved JSON falls back to an empty learning state",
-      /완료 0 \/ 16.*퀴즈 정답 0 \/ 5/.test(
+      /완료 0 \/ 21.*퀴즈 정답 0 \/ 10/.test(
         await corrupt.page.locator("#study-total").innerText(),
       ) && (await corrupt.page.locator("#study-resume").count()) === 0,
     );
@@ -343,7 +343,7 @@ function visitOnly(text) {
     await learn(invalid.page);
     ok(
       "unknown, duplicate and invalid data cannot inflate progress or create an external resume link",
-      /완료 1 \/ 16.*퀴즈 정답 0 \/ 5/.test(
+      /완료 1 \/ 21.*퀴즈 정답 0 \/ 10/.test(
         await invalid.page.locator("#study-total").innerText(),
       ) && (await invalid.page.locator("#study-resume").count()) === 0,
     );
@@ -366,7 +366,7 @@ function visitOnly(text) {
       !(await denied.page
         .locator('[data-study-step="intro-wafer"]')
         .isChecked()) &&
-        /완료 0 \/ 16/.test(
+        /완료 0 \/ 21/.test(
           await denied.page.locator("#study-total").innerText(),
         ) &&
         saveFailed(await denied.page.locator("#study-status").innerText()),
@@ -413,7 +413,7 @@ function visitOnly(text) {
       !(await quota.page
         .locator('[data-study-step="practice-cmp"]')
         .isChecked()) &&
-        /완료 1 \/ 16/.test(
+        /완료 1 \/ 21/.test(
           await quota.page.locator("#study-total").innerText(),
         ) &&
         saveFailed(await quota.page.locator("#study-status").innerText()),

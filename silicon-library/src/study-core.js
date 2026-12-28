@@ -66,6 +66,17 @@
         { id: "industry-map", title: "공정 지도", href: "#map" },
       ],
     },
+    {
+      id: "memory",
+      title: "AI 메모리 · 다섯 가지 실험",
+      steps: [
+        { id: "memory-ai-inference", title: "AI는 어떻게 답변을 만드는가", href: "#labs?lab=ai-inference" },
+        { id: "memory-memory-structure", title: "DRAM에서 zHBM까지 구조 변화", href: "#labs?lab=memory-structure" },
+        { id: "memory-hbm-process", title: "HBM이 만들어지는 과정", href: "#labs?lab=hbm-process" },
+        { id: "memory-bonding-yield", title: "W2W와 D2W 비교", href: "#labs?lab=bonding-yield" },
+        { id: "memory-memory-map", title: "AI 메모리 생태계 지도", href: "#labs?lab=memory-map" },
+      ],
+    },
   ];
   var stepIds = new Set();
   paths.forEach(function (path) {
@@ -77,7 +88,7 @@
     Object.freeze(path);
   });
   Object.freeze(paths);
-  var labIds = ["lithography", "ald", "cmp", "sequence", "packaging"];
+  var labIds = ["lithography", "ald", "cmp", "sequence", "packaging", "ai-inference", "memory-structure", "hbm-process", "bonding-yield", "memory-map"];
 
   function empty() {
     return { version: 1, completed: [], answers: {}, lastLab: null };

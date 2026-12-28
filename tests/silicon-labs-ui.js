@@ -172,8 +172,8 @@ const ok = (name, result) => {
     await page.goto(url + "#learn");
     await page.locator("#glossary-query").waitFor();
     ok(
-      "four learning paths and glossary are available",
-      (await page.locator(".learning-paths section").count()) === 4 &&
+      "five learning paths and glossary are available",
+      (await page.locator(".learning-paths section").count()) === 5 &&
         (await page.locator(".glossary-list dt").count()) === 14,
     );
     await page.locator("#glossary-query").fill("원자층");
