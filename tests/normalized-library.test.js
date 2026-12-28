@@ -10,7 +10,7 @@ const {validateLibrary,validDate}=require('../scripts/validate-normalized-librar
 const {build,serialize}=require('../scripts/build-normalized-library');
 const source=loadData();
 const fresh=()=>normalize(source);
-const validate=d=>validateLibrary(d,{today:'2026-11-08'});
+const validate=d=>validateLibrary(d,{today:'2026-12-28'});
 const rejects=(name,code,mutate)=>test(name,()=>{
   const d=fresh();mutate(d);const errors=validate(d);
   assert.ok(errors.some(e=>e.code===code),JSON.stringify(errors));

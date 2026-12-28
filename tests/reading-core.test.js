@@ -95,8 +95,9 @@ test("reading supplements keep company verification and source dates unchanged",
   assert.deepEqual(statuses, { 검증: 7, "부분 검증": 6, 미검증: 2 });
   assert.ok(data.ENT.facts.every((fact) => fact.checked === "2026-11-02"));
   assert.ok(
-    Object.values(data.DEEP.sources).every(
-      (source) => source.readAt === "2026-11-02",
+    Object.entries(data.DEEP.sources).every(
+      ([id, source]) =>
+        source.readAt === (id === "d_cryo26" ? "2026-12-28" : "2026-11-02"),
     ),
   );
   assert.match(reading.scope, /교육용 일반 원리.*재열람 전/);
