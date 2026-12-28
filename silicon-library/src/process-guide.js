@@ -11,12 +11,12 @@ const refs = {
     "https://www.asml.com/en/technology/all-about-microchips/how-microchips-are-made"
   ],
   "cu": [
-    "Applied Materials · 구리 배선 통합 공정",
-    "https://ir.appliedmaterials.com/static-files/109fae11-37aa-4eb4-993a-f82f880dfc3b#page=25"
+    "Case Western Reserve대 · 구리 다마신 공정 (2017, 원리)",
+    "https://engineering.case.edu/sites/default/files/akolkar_reference_module_interfacechemelectrochem_2018.pdf#page=1"
   ],
   "etch": [
-    "UC Irvine · 실리콘의 방향성 습식 식각",
-    "https://www.inrf.uci.edu/wordpress/wp-content/uploads/sop-wet-anisotropic-si-etch-using-koh.pdf#page=1"
+    "MicroChemicals · 결정 방향에 따른 식각 (2012, 원리)",
+    "https://www.seas.upenn.edu/~nanosop/documents/silicon_etching.pdf#page=2"
   ],
   "hb": [
     "SK하이닉스 · 웨이퍼 레벨 패키지와 TSV",
@@ -35,11 +35,11 @@ const refs = {
     "https://www.screen.co.jp/spe/en/process"
   ],
   "ion": [
-    "Applied Materials · 이온주입과 열처리",
-    "https://www.appliedmaterials.com/eu/en/semiconductor/products/modify.html"
+    "조지아공대 · 이온주입과 활성화",
+    "https://alan.ece.gatech.edu/ECE6450/Lectures/ECE6450L5-Ion%20Implantation.pdf#page=2"
   ],
   "cmp": [
-    "MIT · 구리 CMP와 공정 제어",
+    "MIT · 구리 CMP와 공정 제어 (1999, 원리)",
     "https://boning.mit.edu/wp-content/uploads/2022/11/Copper-CMP-and-Process-Control.pdf#page=2"
   ],
   "pkg": [
@@ -82,16 +82,16 @@ topic('photo','노광(포토)','빛을 비추면 회로가 바로 생길까?',
 [['감광막 도포','아래 막 위에 감광액을 고르게 펴고 가열해 용매를 줄입니다. 보라색이 감광막입니다.'],['노광','마스크의 무늬를 광학계로 투영합니다. 그림에서 노란 빛이 닿은 부분은 현상액에 더 잘 녹게 됩니다.'],['현상','해당 부분을 녹여 창을 엽니다. 창 아래 하늘색 막은 아직 남아 있습니다.']],
 '선의 폭은 맞는데 아래층과 어긋났다','현상 직후 선폭(CD)과 아래층에 대한 위치 오차(오버레이)를 구분합니다. 폭이 정상이라면 정렬 마크의 상태와 위치별 어긋남부터 살펴봅니다.',
 '초점은 상이 맺히는 높이, 노광량은 막이 받은 빛의 양입니다. 두 조건을 함께 바꾸며 허용 선폭을 만족하는 범위를 찾습니다. 음성 감광막에서는 노광된 부분이 남습니다.',
-'현상 직후 그림에서 창 바닥에 보이는 것은?',['가공할 막','이미 완성된 구리선'],0,'사진처럼 무늬를 옮겼습니다. 다음 식각 단계에서 아래 막에 홈을 냅니다.',['etch','metro'],['loop','photo','met']);
-topic('etch','식각','감광막의 창을 어떻게 실제 홈으로 옮길까?',
-'감광막이 가린 부분은 보호하고 열린 부분의 재료를 제거합니다. 목표는 정해 둔 깊이와 모양을 얻으면서 아래층을 보존하는 것입니다.',
-[['보호막의 창','보라색 감광막 사이로 식각할 절연막이 드러나 있습니다.'],['홈 가공','이 예에서는 플라즈마 속 입자와 반응성 물질을 이용해 아래 방향으로 절연막을 깎습니다.'],['보호막 제거','남은 감광막과 잔여물을 걷어 내면 절연막에 배선이 들어갈 홈이 남습니다.']],
+'현상 직후 그림에서 창 바닥에 보이는 것은?',['가공할 막','실리콘 바닥'],0,'사진처럼 무늬를 옮겼습니다. 다음 식각 단계에서 아래 막에 홈을 냅니다.',['etch','metro'],['loop','photo','met']);
+topic('etch','식각','감광막에 낸 창을 따라 어떻게 홈을 팔까?',
+'감광막으로 가린 부분을 보호하면서 창 아래에 드러난 재료를 제거합니다. 목표는 정해 둔 깊이와 모양을 얻으면서 아래층을 보존하는 것입니다.',
+[['보호막의 창','보라색 감광막 사이로 식각할 절연막이 드러나 있습니다.'],['홈 가공','가스에 에너지를 주면 전하를 띤 입자와 반응성이 큰 입자가 생깁니다. 이 플라즈마를 이용해 창 아래의 절연막을 깎습니다.'],['보호막 제거','남은 감광막과 잔여물을 걷어 내면 절연막에 배선이 들어갈 홈이 남습니다.']],
 '좁은 홈만 바닥이 덜 깎였다','현상 직후의 창 폭과 식각 뒤 단면을 먼저 비교합니다. 입구는 정상인데 깊이 차이가 난다면 좁은 곳에 반응물이 도달하고 부산물이 빠져나가는 조건을 살핍니다.',
 '선택비는 두 재료의 식각 속도 비율입니다. 방향성은 옆과 아래 중 어느 방향으로 더 깎이는지를 뜻합니다. 습식도 수산화칼륨(KOH)으로 단결정 실리콘을 깎을 때는 결정 방향에 따라 속도가 달라집니다.',
-'아래 막까지 손상될 때 확인할 두 가지는?',['웨이퍼 지름과 포장','막 간 선택비와 식각 종료 시점'],1,'목표막을 다 걷어 낸 뒤에는 아래 막이 노출됩니다. 노출된 시간과 그 막이 깎이는 속도가 모두 중요합니다.',['photo','clean','dep'],['loop','etch','cu']);
+'아래 막까지 손상될 때 확인할 두 가지는?',['입구의 선폭과 홈의 폭만','막 간 선택비와 식각 종료 시점'],1,'목표막을 다 걷어 낸 뒤에는 아래 막이 노출됩니다. 노출된 시간과 그 막이 깎이는 속도가 모두 중요합니다.',['photo','clean','dep'],['loop','etch','cu']);
 topic('dep','증착·배선','구리선을 만들 때 왜 홈부터 팔까?',
 '증착은 표면에 얇은 막을 더하는 일입니다. 배선은 전기가 흐를 길을 만드는 일입니다. 구리 다마신 공정에서는 절연막에 홈을 먼저 파고, 그 안을 구리로 채운 뒤 위에 남은 구리를 걷어 냅니다.',
-[['홈 벽을 감싸기','구리가 절연막으로 퍼지는 것을 막는 배리어와 접착 등을 돕는 라이너를 적용합니다. 그림의 진한 선은 이 얇은 층을 묶어 표시합니다.'],['구리 씨앗막 형성','전기도금할 때 전류가 흐르도록 끊김 없이 얇은 구리막을 입힙니다. 이 막을 시드라고 합니다.'],['전기도금으로 채우기','전류를 흘려 구리를 자라게 합니다. 두 홈 위를 잇는 여분의 구리는 다음 CMP에서 제거합니다.']],
+[['홈 벽을 감싸기','구리가 절연막으로 퍼지는 것을 막는 배리어와 접착 등을 돕는 라이너를 적용합니다. 진한 선은 이 얇은 층들을 묶어 표시합니다.'],['구리 씨앗막 형성','전기도금할 때 전류가 흐르도록 끊김 없이 얇은 구리막을 입힙니다. 이 막을 시드라고 합니다.'],['전기도금으로 채우기','전류를 흘려 구리를 자라게 합니다. 두 홈 위를 잇는 여분의 구리는 다음 CMP에서 제거합니다.']],
 '도금한 구리선 안에서 빈 공간이 나왔다','도금 전 홈의 입구와 바닥에서 씨앗막이 끊겼는지 확인합니다. 이어 도금 도중 입구가 먼저 막혀 빈 공간이 갇혔는지 중간 단면을 비교합니다.',
 '물리 기상 증착(PVD)은 재료에서 나온 원자를 표면에 붙입니다. 화학 기상 증착(CVD)은 기체의 화학 반응을 이용합니다. 원자층 증착(ALD)은 표면 반응을 번갈아 일으켜 두께를 조절합니다. 깊은 홈의 피복은 반응물 공급과 노출 시간의 영향을 받습니다.',
 '도금한 직후 두 홈의 구리가 연결돼 보입니다. 다음은?',['CMP로 위의 구리를 제거한다','도금을 계속한다'],0,'홈 안의 구리를 남기고 표면의 구리와 전도성 배리어를 제거해야 두 배선이 분리됩니다.',['etch','cmp'],['cu','cmp','loop']);
@@ -109,19 +109,19 @@ topic('clean','세정','물로 헹군 뒤에도 왜 불량이 생길까?',
 '입자 수가 줄면 세정 성공이라고 판단해도 될까요?',['막 손상도 확인한다','입자 수만 보면 된다'],0,'깨끗해 보여도 필요한 막이 손상되면 다음 공정에서 문제가 생깁니다.',['cmp','etch','infra'],['cl','fab']);
 topic('imp','이온주입','실리콘 안에 다른 원자를 왜 넣을까?',
 '트랜지스터는 게이트에 가하는 전압으로 두 단자 사이의 전류를 조절합니다. 소스와 드레인 같은 영역에 붕소나 인 등의 원자를 넣어 전기적 성질을 바꿉니다. 이를 도핑이라고 합니다. 이온주입은 도핑 방법 중 하나입니다.',
-[['영역 선택','이온을 막을 수 있는 두께의 마스크로 보호할 부분을 가립니다. 그림은 한 영역만 확대한 모습입니다.'],['이온 가속','전하를 띤 원자, 즉 이온을 전기장으로 가속합니다. 열린 영역에 이온이 들어갑니다.'],['깊이별 분포','이온은 모두 같은 깊이에서 멈추지 않습니다. 주입으로 생긴 결정 손상은 뒤의 열처리로 줄입니다.']],
+[['영역 선택','이온이 들어가면 안 되는 곳을 충분히 두꺼운 보호막으로 가립니다. 그림은 한 영역만 확대한 모습입니다.'],['이온 가속','전하를 띤 원자, 즉 이온을 전기장으로 가속합니다. 열린 영역에 이온이 들어갑니다.'],['깊이별 분포','이온은 모두 같은 깊이에서 멈추지 않습니다. 주입으로 생긴 결정 손상은 뒤의 열처리로 줄입니다.']],
 '주입량은 같은데 도핑 깊이가 다르다','면적당 넣은 이온 수를 나타내는 주입량과 이온 한 개가 가진 에너지를 따로 확인합니다. 같은 원소라도 에너지, 표면막 두께, 입사 방향이 다르면 깊이 분포가 달라질 수 있습니다.',
 '주입 직후의 원자 수와 전류를 흐르게 하는 데 기여하는 원자 수는 다를 수 있습니다. 열처리 뒤 전기 특성까지 확인해야 합니다.',
 '같은 종류의 이온을 더 깊게 넣으려면 우선 무엇을 볼까요?',['주입 에너지','주입한 총개수만'],0,'같은 막과 입사 조건에서는 에너지가 커지면 대체로 평균 주입 깊이가 증가합니다.',['diff','photo'],['ion','tr','loop']);
 topic('diff','확산·열처리','이온을 넣고 왜 다시 열을 가할까?',
 '이온이 들어오면 가지런하던 실리콘 결정에 손상이 생깁니다. 주입 후 열처리로 손상을 줄이고 도핑 원자가 전기적으로 제 역할을 하게 합니다. 이렇게 도핑 원자가 전기적으로 기여하게 되는 것을 활성화라고 합니다.',
 [['주입 직후','점의 배열이 흐트러지고 일부 도핑 원자는 정상적인 결정 자리에서 벗어나 있습니다.'],['열처리','원자가 이동할 수 있게 됩니다. 결정 손상이 회복되면서 일부 도핑 원자가 실리콘 자리를 차지합니다.'],['열처리 후','전기적으로 기여하는 원자가 늘어납니다. 이때 도핑 분포가 원래보다 퍼질 수도 있습니다.']],
-'열처리 뒤 저항은 낮아졌지만 접합이 깊어졌다','얇은 층의 전기 저항을 나타내는 면저항과 깊이별 도핑 분포를 나눠 봅니다. 목표 온도뿐 아니라 가열·유지·냉각에 걸린 시간도 비교합니다.',
+'열처리 뒤 저항은 낮아졌지만 접합이 깊어졌다','얇은 막의 전기 저항 특성을 나타내는 면저항과 깊이별 도핑 분포를 나눠 봅니다. 목표 온도뿐 아니라 가열·유지·냉각에 걸린 시간도 비교합니다.',
 '활성화는 원자가 전기적으로 기여하는 변화이고 확산은 위치가 퍼지는 현상입니다. 빠르게 가열하고 식히는 방식은 활성화를 얻으면서 불필요한 확산을 줄이려는 선택입니다.',
 '면저항만 같으면 깊이 분포도 같을까요?',['같다','깊이를 따로 확인해야 한다'],1,'서로 다른 깊이 분포에서도 층 전체의 전도 특성이 비슷하게 나올 수 있습니다.',['imp','metro'],['ion','loop']);
 topic('metro','계측·검사','선폭이 맞아도 불량이 생기는 이유는?',
 '계측은 폭·두께·위치처럼 정해 둔 값을 숫자로 재는 일입니다. 검사는 무늬가 끊기거나 붙은 곳, 이물질 등 이상을 찾습니다. 아래 그림은 위에서 본 배선입니다.',
-[['선폭 측정','두 가장자리 사이의 거리를 잽니다. 측정 위치와 기준을 맞춰야 결과를 비교할 수 있습니다.'],['층간 정렬 측정','아래층 기준과 지금 만든 무늬의 중심이 얼마나 어긋났는지 잽니다. 이를 오버레이라고 합니다.'],['결함 검사','정상 무늬와 비교해 두 선 사이가 붙은 곳을 찾습니다. 전기적 영향은 별도 시험으로 확인합니다.']],
+[['선폭 측정','두 가장자리 사이의 거리를 잽니다. 측정 위치와 기준을 맞춰야 결과를 비교할 수 있습니다.'],['층간 정렬 측정','아래층 기준과 지금 만든 무늬의 중심이 얼마나 어긋났는지 잽니다. 이를 오버레이라고 합니다.'],['결함 검사','기준 무늬와 비교해 두 선 사이가 붙은 곳을 찾습니다. 전기적 영향은 별도 시험으로 확인합니다.']],
 '평균 선폭은 정상인데 특정 구역에서만 합선이 발생했다','평균을 내기 전의 위치별 데이터와 결함 지도를 겹칩니다. 반복되는 좌표가 있는지 보고, 해당 지점의 확대 영상과 전기 시험 결과를 대조합니다.',
 '모든 곳을 재기 어려워 일부 지점을 뽑아 측정합니다. 측정하지 않은 곳의 국부 결함은 평균에 반영되지 않습니다. 같은 위치를 다시 쟀을 때의 흔들림도 확인합니다.',
 '폭은 같지만 두 층의 중심이 어긋났습니다. 볼 지표는?',['오버레이','막 두께'],0,'폭은 한 무늬의 치수이고 오버레이는 서로 다른 층의 상대 위치입니다.',['photo','test'],['met','loop']);
@@ -131,7 +131,7 @@ topic('pkg','패키징','작은 칩을 어떻게 기판에 연결할까?',
 '조립 전에는 통과한 칩이 조립 후 신호를 내지 않는다','먼저 검사 소켓 접촉을 확인합니다. 문제가 같은 단자에 반복되면 칩 패드, 와이어 접합부, 기판 배선과 외부 단자 순으로 끊어진 곳을 좁혀 봅니다.',
 '플립칩은 칩을 뒤집어 접합용 돌기인 범프로 기판에 연결합니다. 가는 금속선이 그리는 고리가 없어지고 칩 면 안쪽에도 접점을 배치할 수 있습니다.',
 '와이어 본딩에서 칩과 기판 사이로 신호를 보내는 것은?',['보호용 수지','가는 금속선'],1,'수지는 보호재이고 가는 금속선이 전기 신호를 전달합니다.',['test','hbm'],['pkg','hb']);
-topic('hbm','범핑·TSV·HBM','칩 내부와 칩 사이는 어떻게 이어질까?',
+topic('hbm','범핑·TSV·HBM','칩 안과 칩 사이를 잇는 전극은 어떻게 다를까?',
 '고대역폭 메모리(HBM)는 여러 메모리 칩을 쌓고 많은 신호선을 병렬로 사용합니다. 실리콘을 관통하는 전극(TSV)은 칩 내부를 지나고, 마이크로범프는 서로 다른 칩의 단자를 이어 줍니다.',
 [['칩 안에 전극 만들기','이 예에서는 웨이퍼 앞면에서 깊은 구멍을 파고 절연층과 금속막을 입힌 뒤 구리로 채웁니다. 아직 뒷면은 막혀 있습니다.'],['뒷면 얇게 만들기','웨이퍼를 임시로 지지하고 뒷면 실리콘을 줄여 전극 끝을 드러냅니다. 절연과 접점 형성 등은 그림에서 생략했습니다.'],['칩 사이 연결하기','위아래 칩의 접점을 맞춰 붙입니다. 구리색 기둥이 TSV, 칩 경계의 둥근 금색 부분이 마이크로범프입니다.']],
 '적층한 뒤 특정 신호 경로가 끊겼다','적층 전 전극 검사 기록을 확인하고 접합 뒤 연결 시험 결과와 비교합니다. 내부 전극과 칩 경계의 접합 불량은 비슷한 전기 증상을 낼 수 있습니다.',
@@ -255,20 +255,20 @@ function cmpCases(){
   return '<div class="pg-compare">'+[dip,loss].map((g,i)=>'<figure><div class="pg-art"><svg viewBox="0 0 220 124" aria-hidden="true">'+g+'<path d="M15 48H205" stroke="'+Ink+'" stroke-dasharray="4 4" fill="none"/></svg></div><figcaption>'+(i?'에로전 · 절연막까지 함께 낮아짐':'디싱 · 구리선 가운데가 파임')+'</figcaption></figure>').join('')+'</div>';
 }
 const paths=[
-  ['구리 배선 만들기','두 구리선을 어떻게 분리할까?',[
-    ['photo',2,'자리 표시','보라색 감광막에 창 두 개를 엽니다. 아래의 하늘색 절연막에는 아직 홈이 없습니다. 절연막은 나중에 두 구리선 사이로 전류가 흐르지 않게 합니다.'],
+  ['구리 배선 만들기',[
+    ['photo',2,'자리 표시','보라색 감광막에 창을 두 개 엽니다. 창 아래에 보이는 하늘색 절연막은 아직 평평합니다. 여기에 구리선이 들어갈 홈을 팔 겁니다.'],
     ['etch',2,'홈 파기','두 창 아래의 절연막을 깎고 감광막을 벗깁니다. 다음 막을 입히기 전에는 잔여물을 세정합니다.'],
-    ['dep',1,'벽면 코팅','구리가 절연막으로 퍼지는 것을 막는 막과 도금을 위한 얇은 구리 씨앗막을 만듭니다.'],
+    ['dep',1,'벽면 코팅','구리가 절연막으로 퍼지지 않도록 홈의 벽과 바닥에 차단막을 입힙니다. 그 위에 도금 전류가 흐를 얇은 구리 씨앗막을 만듭니다.'],
     ['dep',2,'구리 채우기','구리가 두 홈을 채웠지만 위쪽은 한 덩어리입니다. 이 상태로 두면 두 선이 서로 통합니다.'],
-    ['cmp',2,'배선 분리','위쪽의 여분을 갈아내면 홈 속에 구리선 두 개가 따로 남습니다. 세정한 뒤 잔여물과 높이 차이를 확인합니다.']
+    ['cmp',2,'배선 분리','표면을 덮은 구리와 전도성 차단막을 갈아내면 홈 안에 두 구리선이 따로 남습니다. 세정한 뒤 잔여물과 높이 차이를 확인합니다.']
   ]],
-  ['도핑 영역 만들기','실리콘의 어느 부분에 이온을 넣을까?',[
+  ['도핑 영역 만들기',[
     ['imp',0,'영역 선택','트랜지스터의 소스나 드레인처럼 전기적 특성을 바꿀 곳을 정합니다. 나머지 부분은 마스크로 가립니다.'],
-    ['imp',1,'이온주입','전하를 띤 원자가 열린 곳에 들어갑니다. 주입하는 양과 깊이를 따로 관리합니다.'],
+    ['imp',1,'이온주입','이온이 열린 곳으로 들어갑니다. 같은 원소와 입사 조건에서 이온의 에너지를 높이면 대체로 더 깊이 들어갑니다.'],
     ['diff',0,'결정 확대','실리콘 내부를 원자 단위로 확대한 그림입니다. 주황색 도핑 원자 일부는 아직 정상 결정 자리에서 벗어나 있습니다.'],
     ['diff',2,'활성화','열처리를 거쳐 일부 도핑 원자가 결정 자리를 차지합니다. 이 영역의 전기적 특성이 목표와 맞는지 측정합니다.']
   ]],
-  ['칩 쌓기','칩 안과 칩 사이에 각각 어떤 연결이 필요할까?',[
+  ['칩 쌓기',[
     ['hbm',0,'내부 전극','실리콘에 깊은 구멍을 파고 구리로 채웁니다. 여기서는 아직 아래쪽이 막혀 있습니다.'],
     ['hbm',1,'뒷면 가공','실리콘 뒷면을 얇게 가공해 전극 끝을 드러냅니다.'],
     ['hbm',2,'접합','금색의 마이크로범프가 두 칩의 전극을 잇습니다. 전극이 멀쩡해도 접합부가 끊기면 신호가 전달되지 않습니다.']
@@ -291,46 +291,298 @@ const legends={
 function legend(id){
   return '<div class="pg-legend">'+(legends[id]||[]).map(([c,t])=>'<span><i style="background:'+c+'"></i>'+t+'</span>').join('')+'</div>';
 }
-function journey(p,i){
-  const [name,ask,steps]=paths[p], [id,j,,desc]=steps[i];
-  return '<div class="pg-modes" role="group" aria-label="학습 사례">'+paths.map(([title],k)=>'<button type="button" data-story="'+k+'" aria-pressed="'+(p===k)+'">'+title+'</button>').join('')+'</div>'+
-    '<div class="pg-scene"><div class="pg-art">'+figure(id,j)+legend(id)+'</div>'+
-    '<div aria-live="polite"><span class="pg-k">'+name+'　'+(i+1)+' / '+steps.length+'</span><h3>'+ask+'</h3><p>'+desc+'</p>'+link(id)+'</div></div>'+
-    '<div class="pg-modes pg-steps" role="group" aria-label="그림 단계">'+steps.map((s,k)=>'<button type="button" data-step="'+k+'" aria-pressed="'+(i===k)+'">'+(k+1)+'  '+s[2]+'</button>').join('')+'</div>';
+// 같은 단면을 뒤쪽으로 연장해 그린 사투영도. 좌표 단위는 실제 치수가 아니다.
+function model(p,i) {
+  const desc=paths[p][1][i][3];
+  const colors={
+    si:['#acccdf','#739bb6','#466682'], ox:['#d2f2fb','#a2dae9','#64a3bf'],
+    resist:['#c7acf2','#a68bdc','#7655a8'], cu:['#ffbe82','#ee8d4c','#bf592b'],
+    barrier:['#395775','#1b344c','#152c3c'], gold:['#ffde88','#f9bf51','#d18832']
+  };
+  const point=(x,y,z=0)=>[+(54+x+z*.69).toFixed(2),+(104+y+.087*x-.49*z).toFixed(2)];
+  const pt=(...v)=>point(...v).join(',');
+  let g='';
+  function face(a,fill){
+    g+='<polygon points="'+a.map(v=>pt(...v)).join(' ')+'" fill="'+fill+'" stroke="'+fill+'" stroke-width=".5" stroke-linejoin="round"/>';
+  }
+  function layer(x,y,w,h,key,z=0,d=105){
+    const [top,front,side]=colors[key],r=x+w,b=y+h,t=z+d;
+    face([[x,y,z],[x,y,t],[r,y,t],[r,y,z]],top);
+    face([[r,y,z],[r,y,t],[r,b,t],[r,b,z]],side);
+    face([[x,y,z],[r,y,z],[r,b,z],[x,b,z]],front);
+  }
+  function pin(x,y,txt,dx,dy){
+    const [a,b]=point(x,y), tx=a+dx,ty=b+dy;
+    g+=line('M'+a+' '+b+'L'+tx+' '+(ty-10),'#edfaff',1.3)+dot(a,b,3,Ink)+dot(a,b,1.4,White)+
+      '<text x="'+tx+'" y="'+(ty+6)+'" fill="#f5fcff" text-anchor="middle" font-size="14" font-weight="600">'+txt+'</text>';
+  }
+  function post(x,y,h,key,r=8){
+    const [a,b]=point(x,y),c=colors[key];
+    g+=wafer(a,b+h,r,r*.45,c[1])+rect(a-r,b,r*2,h,c[1])+rect(a-r+2,b,3,h,c[0])+wafer(a,b,r,r*.45,c[0]);
+  }
+  if(p===0){
+    layer(0,52,274,22,'si');
+    layer(0,37,274,15,'ox');
+    if(i===0) layer(0,0,274,37,'ox');
+    for(const [x,w] of [[0,47],[91,88],[223,51]]){
+      if(i===0) layer(x,-19,w,19,'resist');
+      else layer(x,0,w,37,'ox');
+    }
+    if(i===2){
+      for(const x of [179,47]){
+        layer(x,34,44,3,'barrier');
+        layer(x,0,3,34,'barrier');
+        layer(x+3,31,38,3,'cu'); layer(x+3,0,3,31,'cu');
+        face([[x+38,0],[x+41,0],[x+41,34],[x+38,34]],colors.cu[1]);
+        face([[x+44,0],[x+44,0,105],[x+44,37,105],[x+44,37]],colors.ox[1]);
+        face([[x+41,0],[x+44,0],[x+44,34],[x+41,34]],colors.barrier[1]);
+      }
+      for(const [x,w] of [[0,50],[88,94],[220,54]]) layer(x,-3,w,3,'barrier');
+      for(const [x,w] of [[0,53],[85,100],[217,57]]) layer(x,-6,w,3,'cu');
+    }
+    // 절연막과 맞닿는 구리 옆면은 밖에서 보이지 않는다.
+    if(i>=3){
+      layer(0,0,274,52,'ox');
+      for(const x of [47,179]){
+        face([[x,0],[x,0,105],[x+44,0,105],[x+44,0]],colors.barrier[0]);
+        face([[x,0],[x+44,0],[x+44,37],[x,37]],colors.barrier[1]);
+        face([[x+3,0],[x+3,0,105],[x+41,0,105],[x+41,0]],colors.cu[0]);
+        face([[x+3,0],[x+41,0],[x+41,34],[x+3,34]],colors.cu[1]);
+      }
+      if(i===3) {
+        for(const [x,w] of [[0,50],[88,94],[220,54]]) face([[x,-3],[x+w,-3],[x+w,0],[x,0]],colors.barrier[1]);
+        for(const x of [50,182]) face([[x,-3],[x+38,-3],[x+38,0],[x,0]],colors.cu[1]);
+        layer(0,-18,274,15,'cu');
+      }
+    }
+    if(i<3) pin(69,i===0?0:32,['열린 창','홈','씨앗막'][i],-20,108-(i===0?0:32));
+    else pin(69,18,'구리',-22,90);
+    pin(i===3?136:142,i===3?-10:24,i===3?'이어진 구리층':'절연막',28,i===3?118:84);
+  } else if(p===1){
+    if(i<2){
+      layer(0,0,274,74,'si');
+      layer(0,-17,80,17,'resist'); layer(194,-17,80,17,'resist');
+      if(i) {
+        for(const x of [94,117,140,163,186]){
+          const [a,b]=point(x,0,48);
+          g+=down(a,b-55,42,Gold);
+        }
+        for(let k=0;k<22;k++) g+=dot(...point(86+k*31%103,10+k*13%26),3.6,Gold);
+      }
+      pin(42,-10,'마스크',-10,117); pin(145,48,i?'주입한 영역':'실리콘',30,59);
+    } else {
+      const grid=(a,b)=>[83+36*a,40+31*b];
+      for(let a=0;a<8;a++)for(let b=0;b<5;b++){
+        const [x,y]=grid(a,b);
+        if(a<7) g+=line('M'+x+' '+y+'h36','#41717a',1.5);
+        if(b<4) g+=line('M'+x+' '+y+'v31','#41717a',1.5);
+      }
+      for(let a=0;a<8;a++)for(let b=0;b<5;b++){
+        const [x,y]=grid(a,b),dop=[10,18,21,28].includes(a*5+b);
+        if(dop&&i===2) g+='<circle cx="'+x+'" cy="'+y+'" r="8" fill="none" stroke="#a1c1d2" stroke-dasharray="3 3"/>';
+        g+=dot(x+(dop&&i===2?14:0),y+(dop&&i===2?12:0),8,dop?Cu:Si);
+      }
+      g+='<text x="210" y="210" text-anchor="middle" fill="white" font-size="15">결정 격자 확대 · '+(i===2?'주입 직후':'열처리 후')+'</text>';
+    }
+  } else {
+    const die=(y,h)=>{
+      layer(0,y,274,h,'si');
+      for(const x of [38,137,236]) post(x,y,h,'cu');
+    };
+    if(i===0) layer(0,36,274,36,'si');
+    if(i===1){
+      g+='<path d="M'+pt(0,36)+'L'+pt(0,72)+'L'+pt(274,72)+'L'+pt(274,36)+'" fill="none" stroke="#9dc6cd" stroke-dasharray="5 5"/>';
+      for(const x of [38,137,236]) g+=line('M'+pt(x,68)+'v-24m-5 5l5 -5 5 5','#92ead5',2);
+    }
+    if(i===2){
+      die(43,34);
+      for(const x of [38,137,236]) post(x,24,19,'gold',10);
+    }
+    die(i===2?-10:0,i===2?34:36);
+    pin(38,15,'TSV',-19,92);
+    pin(i===2?137:192,i===2?34:28,i===2?'마이크로범프':i?'뒷면 가공':'실리콘',30,i===2?73:79);
+  }
+  return '<svg viewBox="0 0 450 250" role="img" aria-label="'+desc+'"><defs><pattern id="pg-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#ddf7ef" opacity=".17"/></pattern></defs><rect width="450" height="250" fill="url(#pg-dots)"/>'+g+'</svg>';
+}
+// 교육용으로 구성한 관찰값과 대조군. 양산 기준이나 특정 업체의 실측값이 아니다.
+const cases={
+  wafer:['같은 위치에서 반복될까?', '서로 다른 웨이퍼의 입고 검사에서는 이상이 없었습니다. 같은 노광 장비에 올리자 장비 기준으로 같은 자리에서만 높이가 달라집니다.', '여러 웨이퍼에서 위치가 고정된다면 척의 접촉면과 높이 측정 계통부터 비교합니다. 웨이퍼를 따라 위치가 바뀌면 뒷면 오염과 휨도 후보입니다.'],
+  photo:['두 선이 얼마나 겹칠까?', '위아래 선의 폭은 모두 40 nm입니다. 한쪽이 폭 방향으로 6 nm 밀렸습니다. 선이 서로 평행할 때 겹치는 폭을 구해 보세요.', '40 − 6 = 34 nm입니다. 선폭 자체는 그대로여도 겹치는 폭은 6 ÷ 40 × 100 = 15% 줄었습니다. 전기적 합격 여부는 접점 설계와 허용 기준으로 판단합니다.'],
+  etch:['식각 시간을 더 늘려도 될까?', '넓은 홈은 아래 막이 드러났고 좁은 홈에만 목표막이 20 nm 남았습니다. 목표막과 아래 막의 식각 속도를 각각 분당 100 nm, 10 nm로 가정합니다.', '선택비는 100 ÷ 10 = 10입니다. 같은 속도가 유지된다면 20 ÷ 100 = 0.2분 동안 아래 막도 10 × 0.2 = 2 nm 깎입니다. 실제로는 좁은 홈의 식각 속도를 따로 재야 합니다.'],
+  dep:['홈의 입구와 바닥이 똑같이 덮였을까?', '전기도금 전에 평평한 윗면의 구리 씨앗막은 20 nm, 홈 바닥은 8 nm로 측정됐습니다. 바닥 두께가 윗면의 몇 퍼센트인지 구해 보세요.', '8 ÷ 20 × 100 = 40%입니다. 이 값은 두 위치의 두께 비율입니다. 중간 벽면에서 막이 끊겼는지는 단면을 더 확인해야 합니다.'],
+  cmp:['구리 손실이 저항에 미치는 영향은?', '같은 길이와 폭을 가진 직사각형 구리선의 두께가 100 nm에서 80 nm로 균일하게 줄었다고 가정합니다. 재료의 비저항은 같습니다.', '저항은 단면적에 반비례하므로 100 ÷ 80 = 1.25배, 즉 25% 증가합니다. 실제 디싱은 두께가 고르지 않아 가장 깊은 곳 한 점만으로 전체 단면적을 계산할 수 없습니다.'],
+  clean:['입자 제거율이 높으면 성공일까?', '같은 면적에서 같은 크기 기준으로 센 입자가 세정 전 200개, 세정 후 10개입니다. 그런데 금속막 두께도 줄었습니다.', '입자 수는 (200 − 10) ÷ 200 × 100 = 95% 감소했습니다. 보호해야 할 금속의 손실과 허용 기준을 비교한 뒤 세정 조건을 판단합니다.'],
+  imp:['원자 수가 같으면 깊이도 같을까?', '같은 면적의 두 시료에 같은 종류의 이온을 같은 양만큼 넣었습니다. 두 번째 시료의 농도 분포가 더 깊은 곳에서 정점을 보입니다.', '원자 총량이 같아도 분포는 달라집니다. 가속 에너지와 입사각을 비교하고, 주입 전 표면에 있던 막의 두께와 두 시료의 열처리 이력도 대조합니다.'],
+  diff:['같은 최고 온도인데 왜 결과가 다를까?', '두 웨이퍼의 최고 온도는 같습니다. 첫 번째는 바로 식혔고 두 번째는 그 온도를 더 오래 유지했습니다.', '높은 온도에 머문 시간이 다릅니다. 온도 이력 전체와 열처리 전후의 면저항, 깊이별 농도 분포를 비교해야 활성화와 확산의 영향을 구분할 수 있습니다.'],
+  metro:['평균이 같으면 분포도 같을까?', '다섯 지점의 선폭이 A에서는 모두 40 nm, B에서는 36, 38, 40, 42, 44 nm입니다. 평균만 보면 어느 쪽이 더 고른지 알 수 있을까요?', '두 평균 모두 200 ÷ 5 = 40 nm입니다. 최댓값과 최솟값의 차이는 A가 0 nm, B가 44 − 36 = 8 nm입니다. 분포와 측정 위치를 함께 봅니다.'],
+  pkg:['문제가 칩을 따라갈까, 소켓에 남을까?', '패키지 A는 소켓 1에서 실패하고 소켓 2에서는 통과했습니다. 정상 대조품 B도 소켓 1에서만 실패합니다.', '두 제품이 같은 자리에서 실패했으므로 우선 소켓 1의 접촉 상태와 연결 경로를 확인합니다. 이 기록만으로 와이어가 끊어졌다고 판단하기 어렵습니다.'],
+  hbm:['적층 직전과 직후, 어디서 달라졌을까?', '적층 전에는 접근 가능한 각 칩의 전극이 도통 시험을 통과했습니다. 적층 후 위아래 칩을 지나는 한 경로에서만 신호가 끊깁니다.', '적층하면서 추가된 접합부의 정렬과 접촉 상태를 우선 확인합니다. 적층 중 전극 손상이나 시험 접촉 문제도 가능하므로 위치를 바꾼 검사와 단면 관찰로 확인합니다.'],
+  test:['어느 검사 자리부터 확인할까?', '검사 자리 A는 100개 중 5개, B는 20개 중 2개가 실패했습니다. 실패한 개수와 비율을 각각 비교해 보세요.', 'A는 5 ÷ 100 = 5%, B는 2 ÷ 20 = 10%입니다. B의 관측 실패율이 높지만 표본이 작습니다. 같은 대조품을 두 자리에서 시험해 원인을 좁힙니다.'],
+  infra:['공급 계통 문제와 개별 장비 문제를 어떻게 가를까?', '세정기 A와 B는 같은 초순수 분기 배관을 쓰고 C는 다른 분기를 씁니다. 같은 시간에 A와 B에서만 얼룩이 관찰됐습니다.', 'A와 B가 공유하는 지점 전후의 수질 기록부터 비교합니다. 두 장비가 같은 약액이나 건조 조건도 공유하는지 확인해야 초순수 문제로 단정하는 오류를 줄일 수 있습니다.']
+};
+function exercise(id){
+  const [title,question,reason]=cases[id];
+  return '<div class="pg-example"><b>'+title+'</b><p>'+question+'</p><details><summary>판단 과정 보기</summary><p>'+reason+'</p></details></div>';
+}
+const caseIds=['copper','doping','stack'];
+const views={all:'전체',process:'공정 백과',books:'교과서',labs:'실험',parts:'산업·품목'};
+const viewKey=()=>new URLSearchParams(location.hash.split('?')[1]).get('view');
+const menu=()=>'<nav class="pg-menu" aria-label="기술 백과 분야">'+Object.entries(views).map(([k,v])=>
+  '<a href="#tech'+(k==='all'?'':'?view='+k)+'"'+((Object.keys(views).includes(viewKey())?viewKey():'all')===k?' aria-current="page"':'')+'>'+v+'</a>').join('')+'</nav>';
+const aliases={
+  wafer:'웨이퍼 실리콘 잉곳 CZ 단결정 연마 휨',photo:'리소그래피 포토레지스트 photolithography CD EUV PR 감광액',
+  etch:'etching 에칭 플라즈마 과식각 RIE 선택비',dep:'구리 다마신 배리어 시드 도금 PVD ALD CVD ECP 보이드 void',
+  cmp:'연마 평탄화 dishing erosion 에로전 이로전 슬러리 합선',clean:'세척 초순수 파티클 잔사 오염',
+  imp:'이온 주입 도핑 implantation 불순물',diff:'어닐링 annealing 활성화 열처리 도핑',metro:'검사 계측 CD overlay 오버레이 결함',
+  pkg:'패키지 packaging 플립칩 본딩 몰딩',hbm:'적층 고대역폭 메모리 TSV DRAM HBM zHBM 하이브리드 본딩 마이크로범프 관통전극',
+  test:'테스트 probe 수율 전기 검사 프로브',infra:'팹 공장 클린룸 초순수 유틸리티 UPW'
+};
+const norm=s=>s.toLowerCase().replace(/[\s·()\-]/g,'');
+const terms=Object.fromEntries(ids.map(id=>{
+  const t=topics[id];
+  return [id,norm([t.name,t.ask,t.lead,t.stages.flat().join(' '),t.caseTitle,t.check,t.detail,...cases[id],aliases[id]].join(' '))];
+}));
+const recordKey='siliconLibrary:processQuiz:v1';
+const done=new Set();
+try {
+  const saved=JSON.parse(localStorage.getItem(recordKey)||'[]');
+  if(Array.isArray(saved)) saved.filter(id=>ids.includes(id)).forEach(id=>done.add(id));
+} catch(e){ /* 저장소 사용이 제한되면 이번 방문 중에만 유지한다. */ }
+const progress=()=>'<span class="pg-progress"><span title="이 브라우저에 저장됩니다">맞힌 문제 <b>'+done.size+' / '+ids.length+'</b></span><progress value="'+done.size+'" max="'+ids.length+'" aria-label="맞힌 공정 문제 수"></progress></span>';
+const caseURL=(p,i,flat=false)=>'#tech?case='+caseIds[p]+'&step='+(i+1)+(flat?'&diagram=section':'');
+function journey(p,i,flat){
+  const steps=paths[p][1], [id,j,action,desc]=steps[i];
+  const question=[
+    ['두 구리선은 어디에 생길까?','감광막을 벗기면 무엇이 남을까?','왜 얇은 막부터 입힐까?','구리를 채웠는데 왜 합선될까?','두 선을 어떻게 분리할까?'],
+    ['어디에 이온을 넣을까?','원자는 어느 깊이까지 들어갈까?','주입만으로 충분할까?','열을 가하면 무엇이 바뀔까?'],
+    ['칩 안에 어떻게 전극을 만들까?','뒷면을 왜 얇게 만들까?','위아래 칩은 무엇으로 이을까?']
+  ];
+  return '<div class="pg-modes pg-stories" role="group" aria-label="학습 사례">'+paths.map(([title],k)=>'<button type="button" data-story="'+k+'" aria-pressed="'+(p===k)+'">'+title+'</button>').join('')+'</div>'+
+    '<div class="pg-scene"><div class="pg-plate'+(flat?' flat':'')+'"><div class="pg-switch" role="group" aria-label="그림 방식">'+['입체','단면'].map((label,n)=>'<button type="button" data-projection="'+n+'" aria-pressed="'+(Number(flat)===n)+'">'+label+'</button>').join('')+'</div>'+
+    (flat?figure(id,j):model(p,i))+'<small>개념도 · 실제 비율과 다릅니다</small></div>'+
+    '<div class="pg-copy" aria-live="polite" aria-atomic="true"><span class="pg-k">'+(i+1)+' / '+steps.length+'　'+action+'</span><h3>'+question[p][i]+'</h3><p>'+desc+'</p>'+
+    '<div class="pg-actions">'+link(id)+'<button type="button" data-advance>'+(i===steps.length-1?'처음부터 ↺':'다음 단계 →')+'</button></div></div></div>'+
+    '<div class="pg-modes pg-steps" role="group" aria-label="그림 단계">'+steps.map((s,k)=>'<button type="button" data-step="'+k+'" aria-pressed="'+(i===k)+'"><span>'+(k+1)+'</span>'+s[2]+'</button>').join('')+'</div>';
 }
 function index(){
-  const groups=[['바탕과 무늬','웨이퍼를 준비하고 가공할 위치를 정합니다.'],['막과 배선','막을 쌓고 다듬고 씻는 작업은 여러 층에서 반복됩니다.'],['소자와 측정','전기적 성질을 조절합니다. 계측과 검사는 제조 중 수시로 합니다.'],['조립과 시험','조립 전에도 시험합니다. 적층은 제품에 따라 선택합니다.'],['공장 전체','공기와 물 등은 공정 전반에 필요합니다.']];
+  const params=new URLSearchParams(location.hash.split('?')[1]);
+  const p=Math.max(0,caseIds.indexOf(params.get('case')));
+  const i=Math.max(0,Math.min(paths[p][1].length-1,(parseInt(params.get('step'),10)||1)-1));
+  const flat=params.get('diagram')==='section';
+  const groups=[['바탕과 무늬','회로를 그릴 판을 준비하고 가공할 자리를 정합니다.'],['막과 배선','막을 쌓고 다듬고 씻는 작업은 여러 층에서 반복됩니다.'],['소자와 측정','전기적 성질을 조절합니다. 계측과 검사는 제조 중 수시로 합니다.'],['조립과 시험','조립 전에도 시험합니다. 적층은 제품에 따라 선택합니다.'],['공장 전체','공기와 물 등은 공정 전반에 필요합니다.']];
   const cuts=[0,3,6,9,12,13];
-  return '<section class="pg pg-index"><h2 class="sec-t">공정 백과</h2><p>그림 아래의 단계를 눌러 변화를 비교하세요. 공정별로 <b>입문 → 실무 → 심화</b> 순으로 읽을 수 있습니다.</p>'+
-   '<div class="pg-lab" data-path="0">'+journey(0,0)+'</div><div class="pg-sub">공정별 찾아보기 <small>번호는 학습 순서입니다. 실제 제조에서는 여러 공정을 반복합니다.</small></div>'+
-   groups.map(([n,d],k)=>'<div class="pg-group"><div><b>'+n+'</b><small>'+d+'</small></div>'+ids.slice(cuts[k],cuts[k+1]).map(id=>'<a href="#t-'+id+'"><span class="pg-k">'+num(id)+'</span> <strong>'+topics[id].name+'</strong><small>'+topics[id].ask+'</small></a>').join('')+'</div>').join('')+'</section>';
+  const story='<div class="pg-lab" data-path="'+p+'" data-stage="'+i+'" data-flat="'+Number(flat)+'">'+journey(p,i,flat)+'</div>';
+  const catalog='<div class="pg-directory"><div class="pg-title-row"><h2 class="sec-t">공정 백과</h2>'+progress()+'</div>'+
+    '<div class="pg-find"><label><span class="visually-hidden">공정명, 용어 또는 불량 증상 검색</span><input type="search" placeholder="공정 검색  예) 디싱, 합선, TSV" autocomplete="off"></label><button type="button" data-unread aria-pressed="false">남은 문제</button></div>'+
+    '<small role="status" class="pg-count">13개 공정 · 번호는 학습 순서입니다. 제조할 때는 여러 공정을 반복합니다.</small>'+
+    groups.map(([n,d],k)=>'<div class="pg-group"><div><b>'+n+'</b><small>'+d+'</small></div>'+ids.slice(cuts[k],cuts[k+1]).map(id=>'<a data-topic="'+id+'" href="#t-'+id+'"><span class="pg-k">'+num(id)+'</span> <strong>'+topics[id].name+'</strong>'+(done.has(id)?'<span class="pg-tick" aria-label="정답 완료"> ✓</span>':'')+'<small>'+topics[id].ask+'</small><span class="pg-match"></span></a>').join('')+'</div>').join('')+'</div>';
+  return '<section class="pg pg-index">'+(viewKey()==='process'?catalog:story+catalog)+'</section>';
+}
+function filterTopics(root){
+  const q=norm(root.querySelector('input').value), only=root.querySelector('[data-unread]').getAttribute('aria-pressed')==='true';
+  let count=0;
+  root.querySelectorAll('[data-topic]').forEach(a=>{
+    const id=a.dataset.topic, t=topics[id];
+    a.hidden=(only&&done.has(id))||!terms[id].includes(q);
+    if(!a.hidden)count++;
+    const detail=q&&[t.caseTitle,t.check,t.detail,t.lead,...t.stages.flat(),...cases[id]].find(s=>norm(s).includes(q));
+    const sentences=detail?detail.split(/(?<=\.) /):[];
+    const at=sentences.findIndex(s=>norm(s).includes(q));
+    a.querySelector('.pg-match').textContent=at<0?'':sentences.slice(at>0&&/^(이를|이것|여기)/.test(sentences[at])?at-1:at,at+1).join(' ');
+  });
+  root.querySelectorAll('.pg-group').forEach(row=>{row.hidden=!row.querySelector('[data-topic]:not([hidden])');});
+  root.querySelector('.pg-count').textContent=count?count+'개 공정 · 번호는 학습 순서입니다. 제조할 때는 여러 공정을 반복합니다.':
+    (only&&done.size===ids.length?'모든 문제를 맞혔습니다. 남은 문제 필터를 끄면 다시 볼 수 있습니다.':'검색 결과가 없습니다. 다른 용어를 입력하거나 필터를 해제해 보세요.');
+}
+const activities={
+  wafer:['#n-zhbm/wafer','웨이퍼끼리 붙이면 어떤 점이 달라질까?'],
+  photo:[caseURL(0,0),'구리 배선의 위치 정하기'],etch:[caseURL(0,1),'홈을 판 다음 단계 보기'],
+  dep:[caseURL(0,3),'도금 직후와 평탄화 후 비교'],cmp:[caseURL(0,4),'분리된 구리선의 단면 보기'],
+  clean:[caseURL(0,1),'식각 후 세정이 필요한 시점'],imp:[caseURL(1,1),'이온이 들어가는 영역 보기'],
+  diff:[caseURL(1,2),'열처리 전후의 원자 배열 비교'],metro:['#labs?lab=hbm-process','공정 단계별 불량 예시 찾아보기'],
+  pkg:['#n-hbm/package','HBM과 AI 칩을 한 패키지로 묶는 방법'],hbm:['#labs?lab=hbm-process','HBM 제조 15단계 직접 보기'],
+  test:['#labs?lab=bonding-yield','W2W와 D2W의 양품 수 비교'],infra:['#t-clean','초순수를 사용하는 세정 사례']
+};
+function lessonNav(id){
+  return '<div class="pg-toolbar"><a href="#tech?view=process">공정 백과</a><select aria-label="다른 공정으로 이동">'+ids.map(k=>'<option value="'+k+'"'+(k===id?' selected':'')+'>'+num(k)+'　'+topics[k].name+'</option>').join('')+'</select></div>';
+}
+function practice(id) {
+  const more=[activities[id]];
+  const labs={photo:['lithography','빛의 파장과 해상도 실험'],dep:['ald','ALD 사이클과 막 두께 실험'],cmp:['cmp','압력·시간과 연마량 실험'],pkg:['packaging','HBM 구조 분해하기']};
+  if(labs[id]) more.push(['#labs?lab='+labs[id][0],labs[id][1]]);
+  if(id==='hbm') more.push(['#n-hbm/making','TSV 형성 원리'],['#n-zhbm/structure','zHBM과 구조 비교'],['#labs?lab=bonding-yield','W2W와 D2W 수율 실험']);
+  return '<div class="pg-links pg-practice"><b>이어 보기</b>'+more.map(([href,t])=>'<a href="'+href+'">'+t+' →</a>').join('')+'</div>';
 }
 function lesson(id){
   const t=topics[id];
   const section=(level,title,body)=>'<section class="pg-part tsec"><h3><span class="pg-k">'+level+'</span>'+title+'</h3>'+body+'</section>';
   return '<article class="pg pg-lesson">'+
     section('입문',t.ask,'<p>'+t.lead+'</p>'+legend(id)+'<div class="pg-figs">'+t.stages.map(([a,b],i)=>'<figure><div class="pg-art">'+figure(id,i)+'</div><figcaption><b><span class="pg-k">0'+(i+1)+'</span>'+a+'</b>'+b+'</figcaption></figure>').join('')+'</div><small>이해를 돕기 위해 일부 층과 단계를 생략한 개념도입니다. 크기와 개수는 실제 제품과 다릅니다.</small>')+
-    section('실무',t.caseTitle,'<p>'+t.check+'</p>'+(id==='cmp'?cmpCases():'')+'<small>원인 확인을 연습하는 가상 사례입니다. 실제 판단에는 해당 제품의 측정 데이터와 판정 기준이 필요합니다.</small>')+
-    section('심화','한 걸음 더','<p>'+t.detail+'</p>')+
-    '<div class="pg-quiz" data-quiz="'+id+'"><span class="pg-k">이해 확인</span><h4>'+t.quiz+'</h4><div>'+t.options.map((o,k)=>'<button type="button" aria-pressed="false" data-pick="'+k+'">'+o+'</button>').join('')+'</div><p role="status"></p></div>'+
-    '<div class="pg-links"><b>연결 공정</b>'+t.related.map(link).join('')+'</div><div class="pg-links"><b>원리 참고 자료</b>'+t.sources.map(k=>'<a href="'+refs[k][1]+'" target="_blank" rel="noopener noreferrer">'+refs[k][0]+' ↗</a>').join('')+'</div></article>';
+    section('실무',t.caseTitle,'<p>'+t.check+'</p>'+(id==='cmp'?cmpCases():'')+'<small>아래는 학습용 가상 사례입니다. 실제 제품의 측정값이나 판정 기준과 다릅니다.</small>'+exercise(id))+
+    section('심화','원리 짚어보기','<p>'+t.detail+'</p>')+
+    '<div class="pg-quiz" data-quiz="'+id+'"><div class="pg-title-row"><span class="pg-k">이해 확인</span>'+progress()+'</div><h4>'+t.quiz+'</h4><div>'+t.options.map((o,k)=>'<button type="button" aria-pressed="false" data-pick="'+k+'">'+o+'</button>').join('')+'</div><p role="status"></p></div>'+
+    practice(id)+'<div class="pg-links"><b>연결 공정</b>'+t.related.map(link).join('')+'</div><div class="pg-links"><b>원리 참고 자료</b>'+t.sources.map(k=>'<a href="'+refs[k][1]+'" target="_blank" rel="noopener noreferrer">'+refs[k][0]+' ↗</a>').join('')+'</div></article>';
 }
+document.addEventListener('change',e=>{
+  if(e.target.matches('.pg-toolbar select')&&ids.includes(e.target.value)) location.hash='t-'+e.target.value;
+});
+document.addEventListener('input',e=>{
+  if(e.target.matches('.pg-find input')) filterTopics(e.target.closest('.pg-directory'));
+});
 document.addEventListener('click',function(e){
   const b=e.target.closest('.pg button');
   if(!b) return;
   const lab=b.closest('.pg-lab'), q=b.closest('[data-quiz]');
+  if(b.hasAttribute('data-unread')){
+    b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));
+    filterTopics(b.closest('.pg-directory'));
+  }
   if(lab){
-    const p=Number(b.dataset.story??lab.dataset.path), i=Number(b.dataset.step||0);
-    lab.dataset.path=p;
-    lab.innerHTML=journey(p,i);
-    lab.querySelector((b.hasAttribute('data-step')?'[data-step]':'[data-story]')+'[aria-pressed="true"]').focus({preventScroll:true});
+    const p=Number(b.dataset.story??lab.dataset.path),last=Number(lab.dataset.stage);
+    const i=b.hasAttribute('data-advance')?(last+1)%paths[p][1].length:
+      Number(b.dataset.step??(b.hasAttribute('data-story')?0:last));
+    const flat=Number(b.dataset.projection??lab.dataset.flat)===1;
+    Object.assign(lab.dataset,{path:p,stage:i,flat:Number(flat)});
+    lab.innerHTML=journey(p,i,flat);
+    const key=['advance','step','story','projection'].find(k=>b.hasAttribute('data-'+k));
+    lab.querySelector('[data-'+key+']'+(key==='advance'?'':'[aria-pressed="true"]')).focus({preventScroll:true});
+    history.replaceState(history.state,'',caseURL(p,i,flat));
   }
   if(q){
     const t=topics[q.dataset.quiz], ok=Number(b.dataset.pick)===t.answer;
     q.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
     q.dataset.ok=String(ok);
     q.querySelector('[role=status]').textContent=(ok?'정답입니다. ':'다시 살펴보세요. ')+t.reason;
+    if(ok){
+      done.add(t.id);
+      try { localStorage.setItem(recordKey,JSON.stringify([...done])); } catch(e) { /* 이번 방문만 기록 */ }
+      q.querySelector('.pg-progress').outerHTML=progress();
+    }
+    if(q.closest('.is-paged'))q.dispatchEvent(new Event('toggle'));
   }
 });
-window.ProcessGuide={index,lesson,topics,ids};
+// 교과서의 개별 장에서 같은 질문을 다루는 실험으로 연결한다.
+function readingPaths(){
+  const guides=[
+    ['AI는 왜 답변을 조금씩 이어 쓸까?',
+     '언어 모델은 앞의 내용을 바탕으로 다음 토큰을 예측합니다. 토큰은 한 글자일 수도, 여러 글자일 수도 있습니다. 질문을 한꺼번에 처리할 때와 답을 이어 쓸 때의 차이를 비교해 보세요.',
+     'hbm/token','토큰 하나를 만들 때','zhbm/infer','추론과 메모리','ai-inference','답변 생성 따라가기'],
+    ['8단을 12단으로 쌓으면 대역폭도 1.5배가 될까?',
+     '한 층의 용량이 같다면 총용량은 12 ÷ 8 = 1.5배입니다. 외부 데이터 선의 수와 선당 전송 속도가 같다면 이론 대역폭은 그대로입니다. 실험에서 층수와 통로 수를 따로 바꿔 보세요.',
+     'hbm/stack','높이와 용량','hbm/speed','대역폭 계산','memory-structure','층수와 통로 바꾸기'],
+    ['구리 기둥을 채운 뒤 왜 웨이퍼를 갈아낼까?',
+     '앞면에서 만든 전극은 처음에는 실리콘 안에 묻혀 있습니다. 뒷면을 얇게 가공해 전극 끝을 드러내야 다음 칩으로 신호를 보낼 접점을 만들 수 있습니다.',
+     'hbm/making','관통 전극 만들기','hbm/bonding','칩 사이 접합','hbm-process','제조 15단계 보기'],
+    ['좋은 칩만 골라 붙이면 항상 더 저렴할까?',
+     '웨이퍼끼리 한 번에 붙이는 W2W는 칩 위치가 정해져 있습니다. 칩을 골라 붙이는 D2W는 선별에 유리하지만 개별 정렬과 접합이 필요합니다. 양품 한 개당 비용을 같은 조건에서 비교해 보세요.',
+     'zhbm/wafer','웨이퍼끼리 붙이기','zhbm/d2w','칩을 골라 붙이기','bonding-yield','양품 수와 비용 비교'],
+    ['HBM을 늘리면 더 큰 메모리가 왜 또 필요할까?',
+     'AI가 자주 읽는 데이터는 빨리 가져와야 하고, 모델과 긴 대화 기록은 큰 공간을 차지합니다. 각 데이터가 어디에 머물고 어떤 경로로 이동하는지 따라가 보세요.',
+     'hbm/tiers','용량을 보완하는 방법','hbm/family','HBM과 HBF 비교','memory-map','데이터 이동 경로 보기']
+  ];
+  return '<section class="pg pg-read"><h2 class="sec-t">질문으로 찾아 읽기</h2>'+guides.map(([q,a,id1,t1,id2,t2,lab,act],k)=>
+    '<details'+(k===0?' open':'')+'><summary><span class="pg-k">0'+(k+1)+'</span>'+q+'</summary><p>'+a+'</p><div class="pg-links"><a href="#n-'+id1+'">'+t1+' ↗</a><a href="#n-'+id2+'">'+t2+' ↗</a><a href="#labs?lab='+lab+'">'+act+' →</a></div></details>'
+  ).join('')+'</section>';
+}
+window.ProcessGuide={readingPaths,index,lesson,lessonNav,menu,viewKey,topics,ids};
 })();

@@ -76,3 +76,135 @@ button.pg-book {float:right;margin:0 0 5px 10px;font-size:13px;padding:7px 12px}
 .pg-scene>div[aria-live] {min-height:195px}
 .pg-scene>div[aria-live] p {margin-bottom:8px}
 @media(max-width:680px){.pg-scene>div[aria-live]{min-height:0}}
+/* 기술 백과의 분야별 바로가기와 공정 탐색 */
+.pg-menu,.pg-toolbar,.pg-title-row,.pg-progress,.pg-find,.pg-actions,.pg-switch {display:flex;align-items:center;gap:12px}
+.pg-menu {border-bottom:1px solid var(--line);gap:clamp(12px,2vw,32px);margin:0 0 22px}
+.pg-menu a {color:var(--muted);text-decoration:none;font-weight:650;line-height:1.4;padding:11px 1px;border-bottom:3px solid transparent}
+.pg-menu a[aria-current],.pg-menu a:hover {border-color:var(--accent);color:var(--accent)}
+.pg-menu a:focus-visible,.pg-toolbar :focus-visible {outline:3px solid var(--accent);outline-offset:2px}
+.pg-menu ~ .next-card {grid-template-columns:minmax(90px,16%) 1fr;gap:14px;margin:12px 0}
+.pg-toolbar {justify-content:space-between;flex-wrap:wrap;gap:8px}
+.pg-toolbar a {font-size:15px;color:var(--accent);font-weight:700;text-decoration:none}
+.pg-toolbar a:before {content:"←  "}
+.pg-toolbar select,.pg-find input {color:var(--fg);background:var(--paper);border-radius:9px;border:1px solid var(--line);font:inherit;padding:9px 12px;min-height:44px}
+.pg-toolbar select {font-size:15px;max-width:100%}
+.pg-find {margin:14px 0 6px;gap:8px}
+.pg-find label {flex:1}
+.pg-find input {font-size:16px;width:100%}
+.pg-find input::placeholder {color:var(--muted);opacity:.85}
+.pg-find [data-unread] {flex:none}
+.pg-title-row {justify-content:space-between;flex-wrap:wrap}
+.pg-directory {margin:24px 0 34px}
+.pg-directory .sec-t {margin:0;font-size:24px}
+.pg-progress {font-size:14px;font-weight:500;color:var(--muted);gap:10px}
+.pg-progress progress {appearance:none;border:none;border-radius:8px;overflow:hidden;width:80px;height:7px;color:var(--accent);background:var(--line);accent-color:var(--accent)}
+.pg-progress progress::-webkit-progress-bar {background:var(--line)}
+.pg-progress progress::-webkit-progress-value {background:var(--accent)}
+.pg-progress progress::-moz-progress-bar {background:var(--accent)}
+.pg-tick {color:var(--accent);font-weight:bold}
+.pg-count {margin-bottom:12px}
+.pg-match:not(:empty) {display:block;margin-top:10px;font-size:14px;line-height:1.55;border-top:1px solid var(--line);padding-top:9px;font-weight:500;color:var(--accent)}
+.pg .pg-practice {margin-bottom:8px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.pg .pg-practice a {font-weight:700}
+.pg-stories {gap:8px}
+.pg-stories button {padding:8px 16px}
+.pg-lab {padding:clamp(16px,2vw,24px)}
+.pg-scene {grid-template-columns:49% 1fr;gap:4%;margin:18px 0;align-items:stretch}
+.pg-copy {display:flex;flex-direction:column;justify-content:center;padding:10px 0}
+.pg .pg-copy h3 {font-size:clamp(22px,2.1vw,29px);letter-spacing:-.035em;margin:10px 0}
+.pg .pg-copy p {margin-top:0}
+.pg-copy .pg-k {color:var(--muted)}
+.pg-actions {justify-content:space-between;flex-wrap:wrap;margin-top:auto;padding-top:12px}
+.pg-actions a {padding:8px 0}
+.pg-actions button {border-color:var(--accent);color:var(--accent)}
+.pg-plate {background:radial-gradient(ellipse at 38% 28%,#244d56,#0d2633 88%);border-radius:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:270px;color:#f6fffe}
+.pg-plate svg {display:block;width:100%;max-width:480px;height:auto;margin:auto}
+.pg-plate small {color:#c0d7df;font-size:12px;margin:0 0 10px}
+.pg-plate.flat {background:#eff6f6}
+.pg-plate.flat small {color:#426170}
+.pg-plate.flat svg {width:84%;margin:4% auto}
+.pg-switch {display:flex;align-self:flex-end;gap:3px;margin:10px 10px 0;padding:3px;background:#0c242b;border-radius:8px}
+.pg .pg-switch button {background:transparent;color:white;border:none;border-radius:6px;min-height:33px;padding:4px 14px;font-size:13px}
+.pg .pg-switch button[aria-pressed=true],.pg .pg-switch button:hover {background:#d8f5e9;color:#113c34}
+.pg .pg-switch button:focus-visible {outline-color:#47b595}
+.pg .pg-steps button {font-size:14px;border-radius:8px}
+.pg-steps span {margin-right:6px;font-size:12px}
+.pg .pg-steps button[aria-pressed=true] {box-shadow:inset 0 -2px 0 var(--accent)}
+@media(max-width:980px){
+  .pg-scene {gap:3%;grid-template-columns:46% 1fr}
+  .pg .pg-steps button {font-size:13px;padding:8px 1px}
+  .pg-steps span {display:block;margin:0}
+}
+@media(max-width:700px){
+  .pg-menu {display:flex;justify-content:space-between;gap:3px;margin-bottom:14px;flex-wrap:wrap}
+  .pg-menu a {font-size:14px;padding:12px 0}
+  .pg-menu ~ .next-card {grid-template-columns:78px 1fr;padding:12px;align-items:start;gap:12px;word-break:keep-all}
+  .pg-menu ~ .next-card p {font-size:14px}
+  .pg-menu ~ .next-card b {font-size:17px}
+  .pg-lab {padding:12px}
+  .pg-stories {display:grid;grid-template-columns:1.1fr 1.15fr .75fr;gap:4px}
+  .pg .pg-stories button {padding:6px 1px;font-size:13px;letter-spacing:-.04em}
+  .pg-scene {display:flex;flex-direction:column;gap:12px;margin:12px 0}
+  .pg-plate {min-height:0}
+  .pg-plate svg {max-width:345px}
+  .pg-plate.flat svg {max-width:287px}
+  .pg-plate .pg-switch {margin:6px 6px 0}
+  .pg-plate small {font-size:11px;margin:0 0 6px}
+  .pg-copy {padding:0 2px}
+  .pg .pg-copy h3 {font-size:21px;margin:3px 0 6px}
+  .pg .pg-copy p {font-size:15px;line-height:1.65}
+  .pg-actions {padding-top:2px}
+  .pg-actions button {flex:none}
+  .pg-steps {gap:4px}
+  .pg .pg-steps button {flex:1;min-width:0;word-break:keep-all;letter-spacing:-.03em;font-size:12px;padding:5px 1px}
+  .pg .pg-steps span {display:block;margin:0;font-size:11px}
+  .pg-toolbar select {font-size:14px;padding:6px;max-width:66%}
+  .pg-progress progress {width:52px}
+  .pg-find input {padding:8px}
+  .pg .pg-title-row {gap:6px}
+  .pg .pg-title-row h2 {font-size:21px}
+}
+@media(max-width:365px){
+  .pg-menu a,.pg .pg-stories button {font-size:12px}
+  .pg .pg-steps button {font-size:11px}
+  .pg-progress progress {display:none}
+}
+.pg-example {border-left:3px solid var(--accent);background:var(--paper);padding:15px 18px;margin:16px 0;border-radius:0 10px 10px 0;break-inside:avoid}
+.pg-example b {font-size:17px}
+.pg-example p {margin:6px 0}
+.pg-example summary {color:var(--accent);cursor:pointer;font-size:15px;font-weight:700;padding:8px 0}
+.pg-example details[open] summary {border-bottom:1px solid var(--line)}
+.pg .pg-quiz .pg-title-row {display:flex;justify-content:space-between}
+.pg .pg-quiz .pg-progress {font-size:13px}
+.pg .pg-quiz .pg-progress progress {background:var(--paper)}
+.pg .pg-quiz .pg-progress progress::-webkit-progress-bar {background:var(--paper)}
+.pg .pg-steps button {min-height:46px}
+.pg-guide-note {margin-top:6px}
+@media(max-width:480px){
+  .pg .pg-copy p,.pg-figs figcaption {font-size:16px}
+  .pg-steps {align-items:stretch}
+  .pg .pg-steps button {font-size:13px}
+  .pg-example {padding:14px}
+}
+.pg-crumb ~ .tr-book .deepbox, .pg-research .deepbox {overflow-wrap:anywhere;word-break:normal}
+.pg-crumb ~ .tr-book .deepbox .rt, .pg-research .deepbox .rt {width:100%;table-layout:fixed}
+.pg-crumb ~ .tr-book .deepbox .rt :is(.kchip,.mchip), .pg-research .deepbox .rt :is(.kchip,.mchip) {max-width:100%;white-space:normal;flex-wrap:wrap;overflow-wrap:anywhere}
+@media(max-width:600px){
+  .pg-crumb ~ .tr-book .deepbox .rt :is(td,th), .pg-research .deepbox .rt :is(td,th) {padding-inline:4px;white-space:normal}
+}
+/* 품목별 색은 테두리에 남기고 회사명과 품목에는 테마의 본문 대비를 사용한다. */
+.pg-crumb ~ * .mchip {--spine-fg:var(--fg);color:var(--fg);background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--c);padding:6px 9px;flex-wrap:wrap;max-width:100%;overflow-wrap:anywhere}
+.pg-crumb ~ * .mchip small {color:var(--muted);font-size:12px}
+.pg-crumb ~ * .mchip:is(:hover,:focus-visible) {filter:none;background:var(--accent-soft)}
+.pg-read details {border-bottom:1px solid var(--line);padding:3px 0}
+.pg-read summary {cursor:pointer;padding:14px 0;font-size:17px;font-weight:700}
+.pg-read summary::marker {color:var(--accent)}
+.pg-read summary .pg-k {margin-left:6px}
+.pg-read p {margin:0 0 4px}
+.pg-read .pg-links {padding:8px 0 16px}
+.pg-read .pg-links a {padding:6px 0}
+.pg-read .pg-links a:last-child {background:var(--accent-soft);padding:7px 12px;border-radius:6px}
+@media(max-width:540px){.pg-read .pg-links {gap:6px 12px}.pg-read summary {font-size:16px}}
+/* 휴대폰: 탭을 누르기 쉽게, 그림 속 글자를 읽기 쉽게 */
+.pg-menu a {min-width:28px;text-align:center}
+@media(max-width:700px){.pg-plate:not(.flat) svg text {font-size:18px}}
