@@ -41,6 +41,23 @@ const URL = process.env.SL_TEST_URL || 'http://127.0.0.1:8767/silicon-library/';
       const numbers = await page.locator('.tr-toc .tr-no').allInnerTexts();
       assert.equal(numbers.every((n, i) => !i || +n > +numbers[i - 1]), true, '차례 쪽 번호가 커짐: ' + numbers);
       if (spread) assert.equal(numbers.slice(0, chapters + 1).every((n) => +n % 2 === 1), true, '장은 왼쪽에서 시작: ' + numbers);
+      if (spread) {
+        // 모든 펼침면이 같은 기준: 왼쪽은 그림이나 표, 오른쪽은 글
+        const bad = await page.evaluate(() => {
+          const flow = document.querySelector('.tr-flow'), left = flow.getBoundingClientRect().left, out = [];
+          const half = (parseFloat(flow.style.width) + parseFloat(flow.style.columnGap)) / 2;
+          const col = (n) => Math.floor((n.getBoundingClientRect().left - left + 2) / half);
+          document.querySelectorAll('.nt-part').forEach((p) => {
+            const l = p.querySelector('.nt-l'), r = p.querySelector('.nt-body'), id = p.parentNode.dataset.chapter;
+            if (col(l) % 2 || col(r) !== col(l) + 1) out.push(id + ' 자리 ' + col(l) + '/' + col(r));
+            if (!l.querySelector('img, table')) out.push(id + ' 왼쪽에 그림이나 표 없음');
+            if (r.querySelector('img, table')) out.push(id + ' 오른쪽에 그림이나 표');
+            for (const n of [l, r]) if (n.getBoundingClientRect().width > half) out.push(id + ' 넘침 ' + n.className);
+          });
+          return out;
+        });
+        assert.deepEqual(bad, [], '왼쪽 그림·표, 오른쪽 글');
+      }
       if (!spread) await page.keyboard.press('ArrowRight'); // 차례는 둘째 쪽
       await page.locator('.tr-toc a, .tr-toc button').nth(3).click();
       const box = await page.locator('[data-chapter]').nth(3).locator('h3').boundingBox();

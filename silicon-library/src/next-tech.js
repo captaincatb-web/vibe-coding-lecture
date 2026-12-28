@@ -573,25 +573,32 @@
     if (!x) return "";
     function rich(s) { return esc(s).replace(/\[(\d+)\]/g, function (_, n) { return '<sup class="dref"><a href="' + esc(x.src[n - 1][1]) + '" target="_blank" rel="noopener" aria-label="출처 ' + n + ': ' + esc(x.src[n - 1][0]) + '">[' + n + "]</a></sup>"; }).replace(/\[\[([^|\]]+)\|(\d{8})\]\]/g, function (_, n, id) { return '<a href="' + VIDEO.replace("videos.html#", "profile.html#") + id + '">' + n + "</a>"; }); }
     function paras(list) { return (list || []).map(function (p) { return "<p>" + rich(p) + "</p>"; }).join(""); }
+    /* 네 칸이 넘는 표는 좁은 화면에서 줄마다 카드로 펼친다(tech-reader.css 의 rt-card) */
+    function table(head, rows) {
+      var wide = head.length > 3, role = function (r) { return wide ? ' role="' + r + '"' : ""; };
+      return '<table class="rt' + (wide ? " rt-card" : "") + '"' + role("table") + "><thead" + role("rowgroup") + "><tr" + role("row") + ">" + head.map(function (d) { return "<th" + role("columnheader") + ">" + rich(d) + "</th>"; }).join("") + "</tr></thead><tbody" + role("rowgroup") + ">" + rows.map(function (r) {
+        return "<tr" + role("row") + ">" + r.map(function (d, i) { return "<td" + role("cell") + ' data-l="' + head[i].replace(/\[\d+\]/g, "") + '">' + rich(d) + "</td>"; }).join("") + "</tr>";
+      }).join("") + "</tbody></table>";
+    }
+    /* 한 장은 펼침면 한두 개로 이룬다. nt-l 은 왼쪽(제목, 그림), nt-body 는 오른쪽(글)이다.
+       nt-side 가 붙은 표와 계산기는 두 쪽 보기에서만 tech-reader.js 가 왼쪽으로 옮긴다. 그림과 표가 함께 있거나 표가 길면 두 번째 펼침면으로 나눈다 */
     return x.chapters.map(function (c, i) {
-      var h = '<section class="tsec nt-ch" data-chapter="' + c.id + '"><h3><small>' + (i + 1) + "장</small> " + esc(c.t) + "</h3>";
+      var head = c.table && c.table[0], rows = c.table ? c.table.slice(1) : [], long = rows.length > 10, two = long || !!(c.fig && c.table);
+      var half = Math.ceil(rows.length / 2), p = c.p, after = c.after || [];
+      if (two && !after.length) { after = p.slice(-1); p = p.slice(0, -1); }
+      var side = function (t) { return '<div class="nt-side">' + t + "</div>"; };
+      var end = '<div class="nt-a"><b>생각해 본 질문의 답</b><p>' + esc(c.a) + "</p></div>";
+      var video = c.v ? '<p class="nt-v"><a href="' + VIDEO + c.v + '">▶ 이 장을 40초 영상으로 보기</a></p>' : "";
+      var h = '<section class="tsec nt-ch" data-chapter="' + c.id + '"><div class="nt-part"><div class="nt-l"><h3><small>' + (i + 1) + "장</small> " + esc(c.t) + "</h3>";
       if (c.k) h += '<p class="nt-k">' + esc(c.k) + "</p>";
       if (c.fig) h += '<figure><img src="img/' + key + "/" + c.fig[0] + '.webp" width="1000" height="800" alt="' + esc(c.fig[1]) + '"><figcaption>' + esc(c.fig[1]) + "</figcaption></figure>";
-      h += '<div class="nt-q"><b>먼저 생각해 보기</b><p>' + esc(c.q) + "</p></div>";
-      var ans = '<div class="nt-a"><b>생각해 본 질문의 답</b><p>' + esc(c.a) + "</p></div>";
-      if (c.table) h += paras(c.p) + paras(c.after) + ans;
-      h += '<div class="nt-body">' + (c.table ? "" : paras(c.p));
-      /* 네 칸이 넘는 표는 좁은 화면에서 줄마다 카드로 펼친다(tech-reader.css 의 rt-card) */
-      if (c.table) {
-        var wide = c.table[0].length > 3, role = function (r) { return wide ? ' role="' + r + '"' : ""; };
-        h += '<table class="rt' + (wide ? " rt-card" : "") + '"' + role("table") + "><thead" + role("rowgroup") + "><tr" + role("row") + ">" + c.table[0].map(function (d) { return "<th" + role("columnheader") + ">" + rich(d) + "</th>"; }).join("") + "</tr></thead><tbody" + role("rowgroup") + ">" + c.table.slice(1).map(function (r) {
-          return "<tr" + role("row") + ">" + r.map(function (d, i) { return "<td" + role("cell") + ' data-l="' + c.table[0][i].replace(/\[\d+\]/g, "") + '">' + rich(d) + "</td>"; }).join("") + "</tr>";
-        }).join("") + "</tbody></table>";
-      }
-      if (c.lab) h += lab(c.lab);
-      if (!c.table) h += ans;
-      if (c.v) h += '<p class="nt-v"><a href="' + VIDEO + c.v + '">▶ 이 장을 40초 영상으로 보기</a></p>';
-      return h + "</div></section>";
+      h += '</div><div class="nt-body"><div class="nt-q"><b>먼저 생각해 보기</b><p>' + esc(c.q) + "</p></div>" + paras(p);
+      if (c.lab) h += side(lab(c.lab));
+      if (two) {
+        if (long) h += side(table(head, rows.slice(0, half)));
+        h += '</div></div><div class="nt-part"><div class="nt-l"><p class="nt-more">' + (i + 1) + "장 " + esc(c.t) + ' · 이어서</p></div><div class="nt-body">' + paras(after) + end + video + side(table(head, long ? rows.slice(half) : rows));
+      } else h += paras(after) + end + (c.table ? video + side(table(head, rows)) : video ? side(video) : "");
+      return h + "</div></div></section>";
     }).join("") +
       '<section class="tsec nt-ch nt-end"><h3>낱말 풀이</h3><dl class="nt-w">' + x.words.map(function (w) { return "<div><dt>" + esc(w[0]) + "</dt><dd>" + esc(w[1]) + "</dd></div>"; }).join("") + "</dl></section>" +
       '<section class="tsec nt-src"><h3>출처와 이어 읽기</h3><ol class="dsrc">' + x.src.map(function (s) { return '<li><a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + "</a></li>"; }).join("") + '</ol><p>번호가 있는 문장은 위 자료의 내용이고, 번호가 없는 문장은 이해를 돕는 일반 원리와 비유입니다. 그림은 ' + (x.drawn ? "이해를 돕는 도식" : "이해를 돕는 3D 재현과 도식") + '이며 실제 크기와 층수가 아닙니다.</p>' +
