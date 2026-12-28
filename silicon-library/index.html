@@ -21,8 +21,8 @@
 <link rel="stylesheet" href="src/bookcase.css?v=4">
 <link rel="stylesheet" href="src/weekly.css">
 <link rel="stylesheet" href="src/company-shelves.css?v=9">
-<link rel="stylesheet" href="src/tech-reader.css?v=2">
-<script src="src/next-tech.js?v=2"></script>
+<link rel="stylesheet" href="src/tech-reader.css?v=3">
+<script src="src/next-tech.js?v=3"></script>
 <script src="src/tech-reader.js?v=1"></script>
 <script src="src/weekly-data.js"></script>
 <script src="src/weekly-core.js"></script>
@@ -2035,7 +2035,7 @@ dl.facts dd { margin: 0; }
   function renderTech() {
     var h = head("기술 백과", '<p class="lede">공정 13개와 제품 기술 ' + Object.keys(TX).length + '개를 설명합니다. 입문에서 심화 순서로 읽으면 반도체 제조 흐름이 잡히고, 각 항목에서 관련 소재·부품과 서재 속 회사 책으로 이어집니다.</p>');
     var NT = window.SiliconNextTech;
-    if (NT) h += '<h2 class="sec-t">차세대 기술</h2><p class="cap">아직 개발 중인 기술을 책 한 권으로 풀었습니다. 발표된 목표와 확인된 사실을 나누어 적었습니다.</p>' + NT.keys().map(function (k) { var x = NT.get(k); return '<a class="next-card" href="#n-' + k + '"><img src="img/' + k + '/structure.webp" width="1000" height="800" alt="" loading="lazy"><span><b>' + esc(x.t) + '</b><p>' + esc(x.s) + '</p><em>' + x.chapters.length + '개 장 · 그림과 함께 읽기 →</em></span></a>'; }).join("");
+    if (NT) h += '<h2 class="sec-t">차세대 기술</h2><p class="cap">HBM과 그다음 기술을 책으로 풀었습니다. 발표된 목표와 확인된 사실을 나누어 적었습니다.</p>' + NT.keys().map(function (k) { var x = NT.get(k); return '<a class="next-card" href="#n-' + k + '"><img src="img/' + k + '/structure.webp" width="1000" height="800" alt="" loading="lazy"><span><b>' + esc(x.t) + '</b><p>' + esc(x.s) + '</p><em>' + x.chapters.length + '개 장 · 그림과 함께 읽기 →</em></span></a>'; }).join("");
     h += '<h2 class="sec-t">공정 백과</h2><p class="cap">학습 경로: 입문 → 실무 → 심화</p>';
     LV.forEach(function (lv) {
       h += '<div class="lvrow"><span class="lv ' + lv + '">' + lv + '</span><div class="pgrid">';

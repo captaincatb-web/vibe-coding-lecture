@@ -7,13 +7,138 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
   var VIDEO = "https://captaincatb-web.github.io/Sangsaengnews/videos.html#";
+  // 딸린 화면(.html)이면 그대로, 아니면 영상 화면의 해당 자리로 잇는다
+  function more(to) { return /\.html$/.test(to) ? VIDEO.replace("videos.html#", to) : VIDEO + to; }
   var topics = {
+    hbm: {
+      t: "HBM 기술 비교",
+      en: "How HBM works and how makers differ",
+      s: "D램을 쌓아 만드는 HBM의 원리를 구조, 속도, 제작, 열, 검사 순서로 풀고 삼성전자, SK하이닉스, 마이크론의 선택을 비교합니다.",
+      lead: "같은 HBM인데 회사마다 무엇이 다를까",
+      editedAt: "2026-12-28",
+      color: "#5a3a22",
+      drawn: true,
+      chapters: [
+        { id: "why", t: "왜 D램을 쌓았을까", v: "hbm", fig: ["why", "GDDR6 칩 하나와 HBM3E 한 묶음이 자료를 보내는 길"], p: [
+          "AI 칩은 1초에 수조 번 넘게 계산합니다. 계산에 쓸 숫자는 메모리에서 가져와야 하므로, 메모리가 느리면 비싼 칩이 기다립니다.",
+          "자료를 빨리 받는 길은 두 가지입니다. 신호 하나하나를 빠르게 보내거나, 신호가 다니는 길을 늘리는 것입니다. 그래픽카드에 쓰는 GDDR은 앞쪽을, HBM은 뒤쪽을 택했습니다. SK하이닉스 자료에서 GDDR6 칩 하나의 길은 32개, HBM3E는 1,024개입니다.[3]",
+          "길을 천 개 넘게 내려면 메모리가 칩 바로 옆에 붙어야 하고, 용량도 좁은 자리에서 나와야 합니다. 그래서 D램을 위로 쌓고 실리콘을 뚫어 이었습니다."],
+          q: "길이 많으면 왜 천천히 달려도 될까요?", a: "한 번에 옮기는 양이 많아서입니다. 천천히 보내면 신호 하나를 옮기는 데 드는 전기도 줄어듭니다." },
+        { id: "structure", t: "HBM 속을 열어 보면", fig: ["structure", "베이스 다이 위에 코어 다이를 쌓고 TSV로 이은 HBM"], p: [
+          "HBM은 두 종류의 칩으로 이루어집니다. 자료를 저장하는 D램 칩을 코어 다이, 맨 아래에서 AI 칩과 신호를 주고받는 칩을 베이스 다이라고 합니다. 코어 다이는 최대 16장까지 쌓습니다.[3]",
+          "층 사이는 TSV가 잇습니다. 실리콘을 위아래로 뚫어 구리로 채운 전극입니다. SK하이닉스 HBM4에는 TSV가 2만 개 넘게 들어가고, 바닥에는 작은 납땜 돌기(마이크로 범프)가 16,148개 있습니다.[3] 크기는 가로 12.8mm, 세로 11mm이고 높이는 0.775mm입니다.[3]",
+          "저장 공간은 여러 채널로 나뉩니다. 채널은 따로 움직이는 창구입니다. 창구가 많으면 여러 요청을 동시에 처리합니다. 표준에서 HBM3는 16개였습니다.[2]"],
+          q: "층마다 전선을 바깥으로 빼서 이으면 안 될까요?", a: "가장자리에만 선을 붙일 수 있어 천 개가 넘는 길을 내기 어렵습니다. 선이 길어져 전기도 더 듭니다." },
+        { id: "speed", t: "대역폭을 직접 계산하기", fig: ["speed", "길의 개수와 속도를 곱하면 대역폭이 나온다"], p: [
+          "대역폭은 1초에 옮기는 자료의 양입니다. 길의 개수에 길 하나의 속도를 곱합니다. 속도는 비트로, 대역폭은 바이트로 적으므로 8로 나눕니다.",
+          "HBM4 표준은 길 2,048개, 길마다 초당 8기가비트입니다.[1] 2,048 × 8 ÷ 8 = 2,048이므로 초당 약 2테라바이트입니다. 표준에 적힌 값과 같습니다.",
+          "삼성전자 HBM4는 길마다 최대 13기가비트까지 낸다고 합니다.[13] 2,048 × 13 ÷ 8 = 3,328, 곧 약 3.3테라바이트입니다. 회사가 발표한 최대 대역폭과 맞습니다.[13] 제품 소개에서 두 숫자 중 하나만 보여도 나머지를 구할 수 있습니다."],
+          q: "길이 1,024개이고 속도가 9.6기가비트인 HBM3E의 대역폭은 얼마일까요?", a: "1,024 × 9.6 ÷ 8 = 1,229입니다. 초당 약 1.2테라바이트입니다." },
+        { id: "generations", t: "세대마다 무엇이 바뀌었나", p: [
+          "HBM3E까지는 길 1,024개를 그대로 두고 속도를 높였습니다. HBM4에서는 길을 2,048개로 두 배 늘렸습니다.[1] 속도만 올리면 전기와 신호 오류가 함께 늘기 때문입니다.",
+          "표준과 제품은 나누어 보아야 합니다. JEDEC 표준은 서로 끼워 쓸 수 있게 정한 약속이고, 제품은 대개 그보다 빠릅니다. HBM3E와 HBM4E는 제조사 발표값을 적었습니다."],
+          table: [["세대", "길 × 속도", "대역폭", "용량"],
+            ["HBM2E", "1,024 × 3.6Gb/s", "460GB/s", "16GB(SK하이닉스)[4]"],
+            ["HBM3", "1,024 × 6.4Gb/s", "819GB/s", "표준 최대 64GB[2]"],
+            ["HBM3E", "1,024 × 9.6Gb/s 이상", "1.23TB/s 이상", "24~36GB(SK하이닉스)[14]"],
+            ["HBM4", "2,048 × 8Gb/s", "2TB/s", "표준 최대 64GB[1]"],
+            ["HBM4E", "2,048 × 14Gb/s", "3.6TB/s", "48GB(삼성전자 12단 견본)[17]"]],
+          after: ["대역폭은 묶음 하나의 값입니다. AI 칩 하나에는 HBM 여러 묶음이 붙으므로 실제로 쓰는 양은 그만큼 늘어납니다."],
+          q: "HBM4가 HBM3E보다 빠른 까닭은 속도일까요, 길의 개수일까요?", a: "표준만 보면 길의 개수입니다. 길 하나의 속도는 8기가비트로 HBM3E 제품보다 오히려 낮습니다." },
+        { id: "making", t: "구멍을 뚫고 얇게 갈기", fig: ["making", "TSV를 만들고 웨이퍼를 얇게 가는 여섯 단계"], p: [
+          "먼저 트랜지스터를 만든 웨이퍼에 깊은 구멍을 팝니다. 구멍 벽에 절연막을 입혀 구리가 실리콘으로 새지 않게 막고, 구리를 도금해 채웁니다. 넘친 구리는 갈아 냅니다. 그다음 배선을 올립니다.[5]",
+          "이때 구멍은 아직 막혀 있습니다. 앞면에 범프를 만든 뒤 웨이퍼를 받침 웨이퍼에 임시로 붙이고 뒷면을 갑니다. 얇은 웨이퍼는 종이처럼 휘어서 받침이 필요합니다.[5] 뒷면이 갈려 나가면 구리 기둥의 끝이 드러납니다.",
+          "뒷면에도 범프를 만들고 받침을 떼어 낸 뒤 칩으로 자릅니다. 자른 코어 다이를 베이스 웨이퍼 위에 차례로 쌓고, 보호재로 감싸 다시 자르면 HBM이 됩니다.[5]"],
+          q: "처음부터 얇은 웨이퍼로 만들면 되지 않을까요?", a: "수백 단계를 거치는 동안 휘거나 깨지기 쉽습니다. 두꺼운 상태로 만든 뒤 마지막에 가는 편이 안전합니다." },
+        { id: "bonding", t: "층을 붙이는 세 가지 방법", p: [
+          "TC-NCF는 칩 사이에 얇은 필름을 깔고 한 장씩 열과 압력으로 누릅니다. 눌러 붙이므로 얇은 칩이 덜 휘지만, 한 장마다 시간이 걸립니다.[3] 삼성전자는 HBM3E 12단에서 칩 사이를 7마이크로미터까지 줄였습니다.[7]",
+          "MR-MUF는 칩을 쌓아 두고 한꺼번에 가열해 붙인 뒤, 액체 보호재를 흘려 넣어 굳힙니다. 빠르고 열이 잘 빠지지만,[6] 휨을 다스리고 좁은 틈을 빈 곳 없이 채우는 일이 어렵습니다.[3]",
+          "하이브리드 본딩은 범프를 없애고 구리와 구리를 맞붙입니다.[8] 틈이 사라져 같은 높이에 더 두꺼운 칩을 넣을 수 있습니다.[3]"],
+          table: [["방법", "강점", "어려운 점", "열저항"],
+            ["TC-NCF", "얇은 칩의 휨에 강함", "한 장씩 눌러 느림", "1(기준)"],
+            ["MR-MUF", "빠르고 열이 잘 빠짐", "칩 휨, 좁은 틈 채우기", "0.55~0.65"],
+            ["어드밴스드 MR-MUF", "12~16단까지 확장", "더 얇은 칩 다루기", "0.45~0.55"],
+            ["하이브리드 본딩", "틈이 없고 배선이 촘촘함", "먼지, 평탄도, 비용", "0.40"]],
+          after: ["열저항은 열이 막히는 정도이며 낮을수록 좋습니다. 표의 값은 SK하이닉스가 자사 제품 세대를 견준 상대값입니다.[3] 삼성전자의 현재 TC-NCF와 견준 값이 아닙니다."],
+          q: "하이브리드 본딩이 가장 좋다면 왜 바로 쓰지 않을까요?", a: "작은 먼지 하나에도 연결이 끊기고 비용이 높습니다. 기존 방법으로 규격을 맞출 수 있으면 서두를 까닭이 적습니다." },
+        { id: "height", t: "0.775mm 안에 다 넣기", fig: ["height", "같은 높이에 더 많은 층을 넣으면 칩이 얇아진다"], p: [
+          "HBM의 높이는 마음대로 늘릴 수 없습니다. 옆에 놓인 AI 칩과 높이가 맞아야 냉각판이 고르게 닿습니다. 로직 웨이퍼의 두께가 775마이크로미터라서, HBM4의 높이도 여기에 맞췄습니다.[22] HBM3E까지는 720마이크로미터였습니다.[22]",
+          "층을 늘리려면 칩과 틈을 함께 줄여야 합니다. SK하이닉스는 16단에서 칩 두께를 12단의 0.9배로, 틈을 절반으로 줄였습니다.[3] 이때 칩 한 장은 약 50마이크로미터로 머리카락보다 얇습니다.[22]",
+          "하이브리드 본딩은 틈 자체를 없앱니다. 20단에서 칩을 최대 24% 두껍게 쓸 수 있다고 합니다.[22] 다만 높이 규격을 더 늘리자는 논의도 있어, 도입 시기는 규격에 따라 달라질 수 있습니다.[22]"],
+          q: "칩이 두꺼우면 무엇이 좋을까요?", a: "덜 휘고, 열이 옆으로 잘 퍼집니다. 실리콘은 칩 사이를 채우는 절연 재료보다 열을 훨씬 잘 옮깁니다." },
+        { id: "heat", t: "열은 왜 메모리에 해로울까", fig: ["heat", "아래에서 난 열이 층을 지나 위로 빠져나간다"], p: [
+          "D램은 아주 작은 그릇에 전기를 담아 0과 1을 기억합니다. 그릇에서는 전기가 조금씩 새므로 일정한 시간마다 다시 채워야 합니다. 이 일을 리프레시라고 합니다.",
+          "뜨거우면 더 빨리 샙니다. 마이크론의 DDR5 설명서는 85℃를 넘으면 리프레시를 두 배로 하도록 정합니다.[10] 다시 채우는 동안은 자료를 읽지 못하고 전기도 더 씁니다.",
+          "HBM에서는 대개 맨 아래 베이스 다이가 가장 뜨겁습니다. 냉각 장치가 위쪽에 있기 때문입니다.[11] 층이 많을수록 열이 지나갈 길이 길어집니다. SK하이닉스 iHBM과 삼성전자 HPB는 뜨거운 곳 옆에 열이 빠지는 길을 따로 냅니다."],
+          q: "HBM에 온도 센서가 여러 개 들어가는 까닭은 무엇일까요?", a: "층과 자리마다 온도가 다르기 때문입니다. 뜨거운 곳만 자주 채우면 전기를 아낄 수 있습니다." },
+        { id: "power", t: "전기는 어디에 쓰일까", fig: ["power", "HBM2가 자료를 읽을 때 쓰는 전기의 몫"], p: [
+          "램버스가 HBM2로 자료를 계속 읽을 때를 분석했더니, D램 안에서 쓰는 전기는 37.4%였습니다. 나머지 62.6%는 자료를 옮기는 데 들었습니다. AI 칩 쪽 회로가 33.3%, D램 쪽 입출력과 그 사이의 길이 29.3%입니다.[12]",
+          "그래서 HBM의 전력 기술은 대부분 옮기는 비용을 줄이는 일입니다. 전압을 낮추고, 길을 짧게 하고, 베이스 다이를 더 앞선 공정으로 만듭니다. 삼성전자는 낮은 전압의 TSV와 전원 배선 개선으로 HBM4의 전력 효율을 HBM3E보다 40% 높였다고 밝혔습니다.[23]",
+          "효율이 좋아져도 총 전력은 늘 수 있습니다. 1비트를 옮기는 전기가 줄어드는 것보다 옮기는 양이 더 빨리 늘기 때문입니다."],
+          q: "메모리를 AI 칩 위에 올리려는 까닭을 전기로 설명해 볼까요?", a: "옮기는 거리가 짧아져 옮기는 전기가 줄어듭니다. 가장 큰 몫을 겨냥한 방법입니다." },
+        { id: "test", t: "한 장만 불량이어도 버린다", fig: ["test", "칩 한 장의 합격률이 99%일 때 쌓은 묶음의 합격률"], p: [
+          "쌓은 칩은 다시 떼어 낼 수 없습니다. 한 장이 불량이면 묶음 전체를 못 씁니다. 칩 한 장의 합격률이 99%라면 12장이 모두 좋을 확률은 0.99를 12번 곱한 약 88.6%입니다. 16장이면 약 85.1%입니다. 이해를 돕는 계산이며 실제 회사의 수율이 아닙니다.",
+          "그래서 쌓기 전에 웨이퍼째 검사합니다. 높은 온도와 전압을 걸어 약한 칩을 미리 찾는 번인, 뜨거울 때와 차가울 때의 검사, 예비 회로로 바꾸는 수리를 거칩니다.[9]",
+          "쌓는 중에도 검사합니다. 12단 하나를 만드는 데 3~12번 검사하며, 이때 불량 TSV도 고칩니다.[9] AI 칩 하나에 HBM 8묶음이 붙기도 해서, 마지막에 불량이 나오면 손실이 큽니다.[9]"],
+          q: "검사를 많이 할수록 좋을까요?", a: "검사에도 시간과 돈이 듭니다. 불량을 늦게 찾아 버리는 비용과 견주어 횟수를 정합니다." },
+        { id: "base", t: "맨 아래 칩이 똑똑해진다", fig: ["base", "D램 묶음 아래에서 신호, 수리, 제어를 맡는 베이스 다이"], p: [
+          "베이스 다이는 AI 칩과 신호를 주고받고, D램을 검사하고, 고장 난 길을 바꿔 줍니다. HBM3E까지 SK하이닉스는 자체 공정으로 만들었지만, HBM4부터 TSMC의 로직 공정을 쓰기로 했습니다.[20] 로직 공정은 계산용 칩을 만드는 공정이라 같은 자리에 더 많은 기능을 넣을 수 있습니다.",
+          "회사마다 고른 공정이 다릅니다. HBM4E에서 삼성전자는 자사 4나노를,[17] SK하이닉스는 12나노를 씁니다.[18] 숫자가 작으면 전력과 면적에서 유리합니다. SK하이닉스는 양산 안정성과 신뢰성이 검증되었다는 점을 12나노를 고른 이유로 들었습니다.[18]",
+          "고객이 원하는 기능을 베이스 다이에 넣은 제품을 커스텀 HBM이라고 합니다. AI 칩에 있던 메모리 제어 회로를 옮겨 오는 방식이 대표적입니다."],
+          q: "커스텀 HBM은 다른 회사 제품으로 쉽게 바꿀 수 있을까요?", a: "표준 제품보다 어렵습니다. 특정 AI 칩에 맞춰 설계하므로 처음부터 함께 개발해야 합니다." },
+        { id: "makers", t: "세 회사는 무엇이 다른가", p: [
+          "같은 HBM4 표준을 따르지만 고른 길은 다릅니다. 삼성전자는 D램과 베이스 다이에 모두 앞선 공정을 썼고, SK하이닉스와 마이크론은 HBM4에 검증된 D램 공정을 썼습니다.",
+          "아래 값은 회사가 발표한 것이며, 같은 조건에서 견준 시험 결과가 아닙니다."],
+          table: [["항목", "삼성전자", "SK하이닉스", "마이크론"],
+            ["HBM4 D램", "1c[13]", "1b[24]", "1β[16]"],
+            ["HBM4 베이스 다이", "자사 4나노[13]", "TSMC 로직[20]", "자체 제작[16]"],
+            ["HBM4 속도", "11.7Gb/s, 최대 13[13]", "11Gb/s 이상[14]", "11Gb/s 이상[15]"],
+            ["HBM4 대역폭", "최대 3.3TB/s[13]", "2.8TB/s 이상[14]", "2.8TB/s 이상[15]"],
+            ["쌓는 방법", "HBM3E 12단은 TC-NCF[7]", "어드밴스드 MR-MUF[24]", "공시에 이름 없음"],
+            ["HBM4E", "1c, 4나노[17]", "1c, 12나노[18]", "1γ, 외부 로직[19]"],
+            ["HBM4E 속도", "14Gb/s, 최대 16[17]", "16Gb/s 이상[18]", "최대 16Gb/s[19]"],
+            ["HBM4E 단계", "5월 12단 견본[17]", "12월 8단 양산[18]", "고객 견본[19]"]],
+          after: ["1b와 1β, 1c와 1γ는 세대가 비슷하지만 회사마다 부르는 이름과 실제 크기가 달라 그대로 견줄 수 없습니다."],
+          q: "속도가 가장 빠른 제품이 언제나 가장 좋은 제품일까요?", a: "아닙니다. 고객은 전력, 열, 물량, 안정성을 함께 봅니다. AI 칩이 요구하는 속도를 넘으면 남는 여유가 됩니다." },
+        { id: "next", t: "옆에서 위로", fig: ["next", "칩 옆에 놓는 HBM과 칩 위에 올리는 메모리"], p: [
+          "다음 표준 세대는 HBM5입니다. 삼성전자는 2나노 베이스 다이를 준비하고, 업계는 2028년 전후로 예상합니다. SK하이닉스는 2029~2031년을 제시했습니다.[21] 아직 공식 표준은 없습니다.[21]",
+          "HBM5까지는 AI 칩 옆에 놓는 구조입니다. 그다음에는 메모리를 칩 위로 올리려 합니다. 삼성전자는 zHBM, SK하이닉스는 3D 적층 D램이라고 부릅니다. 길이 짧아져 옮기는 전기가 줄지만, 뜨거운 칩의 열이 메모리를 지나게 됩니다.",
+          "이 책에서 본 길의 개수, 접합, 열, 수율은 위로 올릴 때 모두 더 어려워집니다. 자세한 원리는 zHBM 책에서, 두 회사의 계획은 비교 화면에서 이어집니다."],
+          q: "zHBM이 나오면 옆에 놓는 HBM은 사라질까요?", a: "알 수 없습니다. 위에 올리면 층수가 적어 용량이 작아질 수 있어, 둘을 함께 쓰는 구성도 생각할 수 있습니다." }
+      ],
+      words: [["대역폭", "1초에 옮길 수 있는 자료의 양"], ["Gb/s와 GB/s", "앞은 초당 기가비트, 뒤는 초당 기가바이트. 8비트가 1바이트"], ["코어 다이", "자료를 저장하는 D램 칩"], ["베이스 다이", "맨 아래에서 신호를 주고받는 칩"], ["TSV", "실리콘을 뚫어 위아래 층을 잇는 구리 전극"], ["마이크로 범프", "층과 층을 잇는 아주 작은 납땜 돌기"], ["TC-NCF", "필름을 깔고 한 장씩 눌러 붙이는 방법"], ["MR-MUF", "한꺼번에 붙이고 액체 보호재로 채우는 방법"], ["하이브리드 본딩", "범프 없이 구리와 절연막을 함께 붙이는 방법"], ["열저항", "열이 막히는 정도. 낮을수록 잘 식음"], ["리프레시", "새는 전기를 다시 채워 기억을 지키는 일"], ["번인", "높은 온도와 전압으로 약한 칩을 미리 찾는 검사"], ["수율", "만든 것 가운데 쓸 수 있는 것의 비율"], ["1b, 1c", "10나노급 D램의 5세대와 6세대 공정"]],
+      deep: [["삼성전자·SK하이닉스 차세대 HBM 비교", "zhbm.html"], ["심화 1강 · 대역폭과 전력", "deep-bandwidth"], ["심화 2강 · 하이브리드 본딩", "deep-bonding"], ["심화 3강 · 열저항", "deep-thermal"], ["함께 읽을 책과 논문", "study"]],
+      src: [["JEDEC, HBM4 표준 발표(영문, 2025.04.16)", "https://www.jedec.org/news/pressreleases/jedec%C2%AE-and-industry-leaders-collaborate-release-jesd270-4-hbm4-standard-advancing"],
+        ["JEDEC, HBM3 표준 발표(영문, 2022.01.27)", "https://www.jedec.org/news/pressreleases/jedec-publishes-hbm3-update-high-bandwidth-memory-hbm-standard"],
+        ["SK하이닉스 이재식, 핫칩스 2026 HBM 패키징 강의 자료(영문 PDF)", "https://hc2026.hotchips.org/assets/program/tutorials/HC2026.SK%20hynix.Jaesik_FINAL1.pdf"],
+        ["SK하이닉스 뉴스룸, HBM 개발 역사(영문, 2022.09.08)", "https://news.skhynix.com/en/the-story-of-sk-hynixs-hbm-development"],
+        ["SK하이닉스 뉴스룸, 반도체 후공정 8편 웨이퍼 레벨 패키지 공정", "https://news.skhynix.co.kr/seominsuk-column-wafer-level-package-2/"],
+        ["SK하이닉스 뉴스룸, MR-MUF의 열 제어(영문, 2024.07.30)", "https://news.skhynix.com/en/rulebreaker-revolutions-mr-muf-unlocks-hbm-heat-control"],
+        ["삼성전자 뉴스룸, 36GB HBM3E 12단 개발(영문, 2024.02.27)", "https://news.samsung.com/global/samsung-develops-industry-first-36gb-hbm3e-12h-dram"],
+        ["SK하이닉스 뉴스룸, 하이브리드 본딩 해설(영문, 2026.08.25)", "https://news.skhynix.com/en/tech-note-series-ep2"],
+        ["Semiconductor Engineering, HBM 검사와 수율(영문, 2026.05.12)", "https://semiengineering.com/hbm-shifts-testing-left-to-preserve-ai-chip-yield"],
+        ["마이크론, 16Gb DDR5 설명서(영문 PDF)", "https://www.mouser.com/datasheet/2/671/16gb_ddr5_sdram_diereva-3193781.pdf"],
+        ["삼성전자 손교민 외, 307GB/s HBM 논문(영문 PDF, 2017)", "https://ptabdata.blob.core.windows.net/files/2022/IPR2022-01428/v2051_EX2051%20A%201.2%20V%2020%20nm%20307%20GB-s%20HBM%20DRAM.pdf"],
+        ["램버스·삼성전자, ISCA 2025 D램 강의 자료(영문 PDF)", "https://rambus.com/wp-content/uploads/2025/07/ScalingDRAMTechnology-ISCA2025_Tutorial.pdf"],
+        ["삼성전자 뉴스룸, HBM4 양산 출하(2026.02.12)", "https://news.samsung.com/kr/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-%EC%84%B8%EA%B3%84-%EC%B5%9C%EC%B4%88-%EC%97%85%EA%B3%84-%EC%B5%9C%EA%B3%A0-%EC%84%B1%EB%8A%A5%EC%9D%98-hbm4-%EC%96%91%EC%82%B0-%EC%B6%9C%ED%95%98"],
+        ["SK하이닉스, HBM 제품 안내(영문)", "https://product.skhynix.com/products/dram/hbm.go"],
+        ["마이크론, HBM4 제품 안내(영문)", "https://www.micron.com/products/memory/hbm/hbm4"],
+        ["마이크론, 2026 회계연도 연차보고서(영문, 2026.10)", "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm"],
+        ["삼성전자 뉴스룸, HBM4E 견본 출하(영문, 2026.05)", "https://news.samsung.com/global/samsung-electronics-begins-shipment-of-industry-first-hbm4e-samples"],
+        ["SK하이닉스 뉴스룸, HBM4E 양산 개시(2026.12.27)", "https://news.skhynix.co.kr/mass-production-hbm4e"],
+        ["마이크론, 2027 회계연도 1분기 실적 발표문(영문 PDF, 2026.12.17)", "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf"],
+        ["SK하이닉스 뉴스룸, TSMC와 HBM4 협력(영문, 2024.04.19)", "https://news.skhynix.com/en/sk-hynix-partners-with-tsmc-to-strengthen-hbm-technological-leadership"],
+        ["이데일리, 삼성·SK HBM5 기술 경쟁(2026.11.30)", "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=04149206645650968"],
+        ["Tom's Hardware, 핫칩스 2026 SK하이닉스 발표 정리(영문, 2026.08.24)", "https://www.tomshardware.com/tech-industry/semiconductors/sk-hynix-says-hybrid-bonding-wont-be-ready-for-hbm4e-as-ai-memory-runs-into-a-775-micron-ceiling"],
+        ["삼성전자 뉴스룸, HBM4 출하(영문, 2026.02.12)", "https://news.samsung.com/global/samsung-ships-industry-first-commercial-hbm4-with-ultimate-performance-for-ai-computing"],
+        ["SK하이닉스 뉴스룸, HBM4 개발 완료(영문, 2025.09.12)", "https://news.skhynix.com/en/sk-hynix-completes-worlds-first-hbm4-development-and-readies-mass-production"]]
+    },
     zhbm: {
       t: "zHBM",
       en: "HBM stacked on the processor",
       s: "HBM을 AI 칩 옆이 아니라 바로 위에 쌓는 3D 메모리 구조입니다. 삼성전자가 개발하고 있습니다.",
       lead: "메모리는 왜 칩의 지붕 위로 올라가려 할까",
-      editedAt: "2026-12-27",
+      editedAt: "2026-12-28",
       color: "#1f4a5f",
       chapters: [
         { id: "why", t: "왜 메모리가 문제일까", v: "zhbm", fig: ["why", "AI 칩(금색)과 메모리(파란색)가 나란히 놓인 지금의 구조"], p: [
@@ -43,7 +168,7 @@
           q: "빠른 방법이 언제나 더 싼 방법일까요?", a: "불량이 많으면 좋은 칩까지 함께 버려 오히려 비싸질 수 있습니다. 속도와 수율을 함께 따져야 합니다." },
         { id: "heat", t: "뜨거운 칩 위에 산다는 것", v: "zhbm-heat", fig: ["heat", "열은 맨 아래 칩에서 나오고, 냉각판은 맨 위에 있다"], p: [
           "가장 큰 숙제는 열입니다. AI 칩에서 나온 열이 위에 쌓인 메모리를 지나야 밖으로 나갈 수 있습니다.[2] 메모리가 뜨거운 칩을 덮은 이불이 되는 셈입니다.",
-          "벨기에 연구소 imec은 GPU 위에 12층짜리 HBM을 올린 모습을 컴퓨터로 계산해 보았습니다. 대책이 없으면 GPU가 약 141℃까지 올랐습니다. 옆에 놓는 지금 방식은 같은 조건에서 69.1℃였습니다.[6]",
+          "벨기에 연구소 imec은 GPU 위에 12층짜리 HBM을 올린 모습을 컴퓨터로 계산해 보았습니다. 대책이 없으면 GPU가 141.7℃까지 올랐습니다. 옆에 놓는 지금 방식은 같은 조건에서 69.1℃였습니다.[6]",
           "메모리 묶음을 합치고, 열이 지나갈 실리콘을 다듬고, 위아래 양쪽에서 식히고, GPU의 속도를 낮추자 70.8℃까지 내려갔습니다. 속도를 절반으로 낮춘 대가로 AI 학습은 28% 느려졌습니다.[6] 이 값은 연구소의 계산이며 삼성전자 제품을 잰 것이 아닙니다.",
           "삼성전자는 쌓는 높이와 구조를 다듬고 하이브리드 본딩을 써서 열이 막히는 정도를 줄이겠다고 합니다.[2]"],
           q: "그렇다면 위에 쌓는 방식은 손해일까요?", a: "꼭 그렇지는 않습니다. imec은 속도를 낮춰도 같은 면적에서 처리하는 양은 옆에 놓는 방식보다 많다고 설명했습니다." },
@@ -57,20 +182,23 @@
           table: [["내용", "종류", "읽을 때 주의할 점"],
             ["길(I/O) 수만 개[1]", "회사 목표", "정확한 개수는 밝히지 않았습니다."],
             ["대역폭 4배 이상, 전력 75% 절감[1]", "회사 목표", "2026년 2월 발표. 견주는 대상은 차세대 HBM입니다."],
-            ["대역폭 2.3배 이상, D램 전력 약 70% 절감[3]", "회사 목표", "2026년 8월 발표를 정리한 기사. 견주는 세대가 기사 안에서 HBM4E와 HBM5로 엇갈립니다."],
-            ["대책 없으면 약 141℃[6]", "연구소 계산", "imec의 가상 모델입니다. 삼성전자 제품이 아닙니다."],
-            ["나오는 때, 값, 쓰는 고객", "확인하지 못함", "이 책의 자료에서는 찾지 못했습니다."]],
+            ["입출력 전력 약 70% 절감[3]", "회사 목표", "2026년 8월 발표를 정리한 기사. 견주는 대상은 HBM5입니다."],
+            ["대역폭 약 2.3배, 메모리 전력 약 100W 절감[3]", "회사 계산 예", "같은 기사. HBM4E 네 묶음을 쓴 시스템과 견준 예입니다."],
+            ["대책 없으면 141.7℃[6]", "연구소 계산", "imec의 가상 모델입니다. 삼성전자 제품이 아닙니다."],
+            ["2029년 이후 제품이 나올 것[7]", "임원 예상", "2026년 8월 강연 보도. 첫 세대의 세부 규격을 정하는 중이라고 했습니다."],
+            ["값, 쓰는 고객", "확인하지 못함", "이 책의 자료에서는 찾지 못했습니다."]],
           after: ["2월과 8월의 숫자가 다른 이유는 견주는 대상과 조건이 다르기 때문일 수 있습니다. 두 값을 섞어서 하나의 성능처럼 말하면 안 됩니다."],
           q: "'전력 75% 절감'만 보고 전기 요금이 4분의 1이 된다고 말해도 될까요?", a: "안 됩니다. 메모리 쪽 전력을 특정 세대와 견준 목표이고, AI 서버 전체의 전기 사용량이 아닙니다." }
       ],
       words: [["대역폭", "1초에 보낼 수 있는 자료의 양"], ["인터포저", "칩과 메모리를 나란히 올려 잇는 얇은 실리콘 판"], ["I/O", "자료가 드나드는 길, 또는 문"], ["TSV", "실리콘을 뚫어 위아래 층을 잇는 전극"], ["하이브리드 본딩", "납땜 없이 구리와 절연층을 함께 붙이는 방법"], ["웨이퍼 본딩", "자르기 전의 웨이퍼를 통째로 붙이는 방법"], ["수율", "만든 것 가운데 쓸 수 있는 것의 비율"], ["베이스 다이", "HBM 맨 아래층에서 D램과 칩을 이어 주는 층"]],
-      deep: [["심화 1강 · 대역폭과 전력", "deep-bandwidth"], ["심화 2강 · 하이브리드 본딩", "deep-bonding"], ["심화 3강 · 열저항", "deep-thermal"], ["함께 읽을 책과 논문", "study"]],
+      deep: [["심화 1강 · 대역폭과 전력", "deep-bandwidth"], ["심화 2강 · 하이브리드 본딩", "deep-bonding"], ["심화 3강 · 열저항", "deep-thermal"], ["함께 읽을 책과 논문", "study"], ["삼성전자 · SK하이닉스 비교", "zhbm.html"]],
       src: [["지디넷코리아, 송재혁 삼성전자 CTO 세미콘 코리아 2026 기조연설(2026.02.11)", "https://zdnet.co.kr/view/?no=20260211122505"],
         ["삼성전자 반도체 뉴스룸(영문), Memory Innovation: Powering a New AI Infrastructure Cycle, Part 2", "https://news.samsungsemiconductor.com/global/memory-innovation-powering-a-new-ai-infrastructure-cycle-part-2/"],
-        ["Wccftech, 핫칩스 2026 삼성전자 HBM 발표 정리(2026.08.23)", "https://wccftech.com/samsung-leverages-advanced-logic-processes-to-advance-hbm-works-on-3d-stacked-zhbm/"],
+        ["Tom's Hardware, 핫칩스 2026 삼성전자 3단계 계획(2026.09.01)", "https://www.tomshardware.com/tech-industry/semiconductors/hot-chips-2026-samsung-reveals-a-three-phase-hbm-roadmap-that-puts-logic-and-compute-inside-memory-zhbm-ultimately-stacks-dram-directly-on-top-of-the-processor"],
         ["JEDEC, HBM4 표준 발표 보도자료(2025.04.16)", "https://www.jedec.org/news/pressreleases/jedec%C2%AE-and-industry-leaders-collaborate-release-jesd270-4-hbm4-standard-advancing"],
         ["Tom's Hardware, 하이브리드 본딩 로드맵(2026)", "https://tomshardware.com/tech-industry/semiconductors/hybrid-bonding-roadmap-examined"],
-        ["I-Connect007, imec의 GPU 위 HBM 열 연구(2025.12.10)", "https://iconnect007.com/article/148033/imec-advances-3d-hbmongpu-thermals-through-systemtech-cooptimization/148030/ein"]]
+        ["I-Connect007, imec의 GPU 위 HBM 열 연구(2025.12.10)", "https://iconnect007.com/article/148033/imec-advances-3d-hbmongpu-thermals-through-systemtech-cooptimization/148030/ein"],
+        ["헤럴드비즈니스, 삼성전자 조상연 임원 강연(영문, 2026.08.28)", "https://mbiz.heraldcorp.com/article/10855193"]]
     }
   };
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
@@ -78,7 +206,7 @@
   function html(key) {
     var x = get(key);
     if (!x) return "";
-    function rich(s) { return esc(s).replace(/\[(\d)\]/g, function (_, n) { return '<sup class="dref"><a href="' + esc(x.src[n - 1][1]) + '" target="_blank" rel="noopener" aria-label="출처 ' + n + ': ' + esc(x.src[n - 1][0]) + '">[' + n + "]</a></sup>"; }); }
+    function rich(s) { return esc(s).replace(/\[(\d+)\]/g, function (_, n) { return '<sup class="dref"><a href="' + esc(x.src[n - 1][1]) + '" target="_blank" rel="noopener" aria-label="출처 ' + n + ': ' + esc(x.src[n - 1][0]) + '">[' + n + "]</a></sup>"; }); }
     function paras(list) { return (list || []).map(function (p) { return "<p>" + rich(p) + "</p>"; }).join(""); }
     return x.chapters.map(function (c, i) {
       var h = '<section class="tsec nt-ch" data-chapter="' + c.id + '"><h3><small>' + (i + 1) + "장</small> " + esc(c.t) + "</h3>";
@@ -93,9 +221,9 @@
       return h + "</div></section>";
     }).join("") +
       '<section class="tsec nt-ch nt-end"><h3>낱말 풀이</h3><dl class="nt-w">' + x.words.map(function (w) { return "<div><dt>" + esc(w[0]) + "</dt><dd>" + esc(w[1]) + "</dd></div>"; }).join("") + "</dl></section>" +
-      '<section class="tsec nt-src"><h3>출처와 이어 읽기</h3><ol class="dsrc">' + x.src.map(function (s) { return '<li><a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + "</a></li>"; }).join("") + '</ol><p>번호가 있는 문장은 위 자료의 내용이고, 번호가 없는 문장은 이해를 돕는 일반 원리와 비유입니다. 그림은 이해를 돕는 3D 재현이며 실제 크기와 층수가 아닙니다.</p>' +
-      '<h4>더 깊이</h4><ul class="nt-deep">' + x.deep.map(function (s) { return '<li><a href="' + VIDEO + s[1] + '">' + esc(s[0]) + "</a></li>"; }).join("") + "</ul>" +
-      '<div class="kchips"><a class="kchip p" href="#t-hbm">범핑·TSV·HBM</a><a class="kchip p" href="#t-pkg">패키징</a><a class="kchip" href="#textbook?book=MEM">교과서 · 메모리의 구조</a></div></section>';
+      '<section class="tsec nt-src"><h3>출처와 이어 읽기</h3><ol class="dsrc">' + x.src.map(function (s) { return '<li><a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + "</a></li>"; }).join("") + '</ol><p>번호가 있는 문장은 위 자료의 내용이고, 번호가 없는 문장은 이해를 돕는 일반 원리와 비유입니다. 그림은 ' + (x.drawn ? "이해를 돕는 도식" : "이해를 돕는 3D 재현") + '이며 실제 크기와 층수가 아닙니다.</p>' +
+      '<h4>더 깊이</h4><ul class="nt-deep">' + x.deep.map(function (s) { return '<li><a href="' + more(s[1]) + '">' + esc(s[0]) + "</a></li>"; }).join("") + "</ul>" +
+      '<div class="kchips">' + (key === "hbm" ? '<a class="kchip p" href="#n-zhbm">zHBM 책</a>' : '<a class="kchip p" href="#n-hbm">HBM 기술 비교 책</a>') + '<a class="kchip p" href="#t-hbm">범핑·TSV·HBM</a><a class="kchip p" href="#t-pkg">패키징</a><a class="kchip" href="#textbook?book=MEM">교과서 · 메모리의 구조</a></div></section>';
   }
   return { topics: topics, get: get, html: html, keys: function () { return Object.keys(topics); } };
 });
