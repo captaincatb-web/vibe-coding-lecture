@@ -141,7 +141,12 @@ const ok = (name, cond, extra) => { results.push([name, !!cond, extra || '']); c
     ok('공정 그림·오답·다시 풀기 ' + id, retry && await q.getAttribute('data-ok') === 'true' && await page.locator('.pg-figs figure svg').count() === 3);
   }
   await page.goto(URL + '#tech?view=process');
-  await page.reload();
+  // file:// 저장값이 디스크로 늦게 넘어갈 수 있어, 새로 연 화면에 기록이 모두 보일 때까지(최대 10초) 다시 연다
+  for (let i = 0; i < 20; i++) {
+    await page.reload();
+    if (await page.locator('.pg-progress progress').getAttribute('value') === '13') break;
+    await page.waitForTimeout(500);
+  }
   await page.locator('[data-unread]').click();
   ok('학습 기록 보존 및 남은 문제 필터', await page.locator('.pg-progress progress').getAttribute('value') === '13' && await page.locator('[data-topic]:visible').count() === 0);
   await page.locator('[data-unread]').click();
@@ -229,8 +234,12 @@ const ok = (name, cond, extra) => { results.push([name, !!cond, extra || '']); c
   /* 즐겨찾기 */
   await page.goto(URL);
   await page.evaluate(() => localStorage.setItem('semiPartners:fav:v1', JSON.stringify(['삼화전기', '린데', '에이텍솔루션 (세정)', '덕산테코피아'])));
-  await page.waitForTimeout(500); // file:// 저장값이 디스크로 넘어간 뒤 새로 연다
-  await page.goto(URL); await page.reload();
+  // file:// 저장값은 늦게 디스크로 넘어갈 수 있다. 새로 연 화면에서 저장값이 보일 때까지(최대 10초) 기다린 뒤 검사한다
+  for (let i = 0; i < 20; i++) {
+    await page.waitForTimeout(500);
+    await page.goto(URL); await page.reload();
+    if ((await page.evaluate(() => localStorage.getItem('semiPartners:fav:v1') || '')).includes('덕산테코피아')) break;
+  }
   ok('기존 즐겨찾기 저장 데이터 유지(별 4개)', (await page.locator('.spine .star').count()) === 4, await page.locator('.spine .star').count());
   await page.goto(URL + '#b' + sw);
   ok('책 안에서 즐겨찾기 상태 유지', (await page.locator('#fav').getAttribute('aria-pressed')) === 'true');
