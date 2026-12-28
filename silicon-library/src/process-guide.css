@@ -205,3 +205,6 @@ button.pg-book {float:right;margin:0 0 5px 10px;font-size:13px;padding:7px 12px}
 .pg-read .pg-links a {padding:6px 0}
 .pg-read .pg-links a:last-child {background:var(--accent-soft);padding:7px 12px;border-radius:6px}
 @media(max-width:540px){.pg-read .pg-links {gap:6px 12px}.pg-read summary {font-size:16px}}
+/* 휴대폰: 탭을 누르기 쉽게, 그림 속 글자를 읽기 쉽게 */
+.pg-menu a {min-width:28px;text-align:center}
+@media(max-width:700px){.pg-plate:not(.flat) svg text {font-size:18px}}

@@ -8,7 +8,7 @@ async function configureContext(context) {
   // 기술 백과 본문 검사는 '이어서 보기'로 한다. 책 넘김은 silicon-tech-reader-ui.js가 맡는다.
   await context.addInitScript(() => { if (!localStorage.getItem('siliconLibrary:techReader:v1')) localStorage.setItem('siliconLibrary:techReader:v1', 'scroll'); });
   // 본 사이트의 공용 메뉴·글꼴은 배포 상태에 따라 달라지므로 빈 응답으로 두고, 여기 적힌 예비 메뉴로 검사한다
-  await context.route('https://captaincatb-web.github.io/**', r => r.fulfill({status:200, contentType: r.request().resourceType() === 'font' ? 'font/woff2' : 'text/javascript', body:''}));
+  await context.route('https://captaincatb-web.github.io/Sangsaengnews/**', r => r.fulfill({status:200, contentType: r.request().resourceType() === 'font' ? 'font/woff2' : 'text/javascript', body:''}));
   if (process.env.SL_OFFLINE_FIXTURES === '1') {
     await context.route('https://fonts.googleapis.com/**', r => r.fulfill({status:200, contentType:'text/css', body:'/* System font fallback; external fonts are not tested. */'}));
     await context.route('**/favicon.ico', r => r.fulfill({status:204, body:''}));
