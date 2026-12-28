@@ -7,7 +7,7 @@ const URL = process.env.SL_TEST_URL || 'http://127.0.0.1:8767/silicon-library/';
 (async () => {
   const browser = await chromium.launch(process.env.SL_BROWSER_EXECUTABLE ? { executablePath: process.env.SL_BROWSER_EXECUTABLE } : {});
   try {
-    for (const [book, chapters] of [['hbm', 34], ['zhbm', 20]])
+    for (const [book, chapters] of [['hbm', 38], ['zhbm', 22]])
     for (const [width, height, spread] of [[1440, 950, true], [1280, 800, true], [390, 844, false]]) {
       const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' });
       const page = await context.newPage(), errors = [];
