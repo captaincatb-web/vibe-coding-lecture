@@ -1,34 +1,20 @@
 {
   "version": 1,
-  "as_of": "2026-12-21",
-  "last_attempt_at": "2026-12-21T02:45:59.102Z",
-  "last_success_at": "2026-12-21T02:45:59.102Z",
-  "last_content_change_at": "2026-12-21T02:45:59.102Z",
+  "as_of": "2026-12-28",
+  "last_attempt_at": "2026-12-28T03:29:34.178Z",
+  "last_success_at": "2026-12-28T03:29:34.178Z",
+  "last_content_change_at": "2026-12-28T03:29:34.178Z",
   "schedule": "매주 월요일 오전 9시 (한국 시간)",
   "entries": [
     {
-      "id": "9f52a5cd4df328abdd18",
-      "source_id": "semiengineering",
-      "source_name": "Semiconductor Engineering",
-      "title": "BEOL-Compatible 3D Integration Of Perovskite Optoelectronics (ETH Zurich, Empa, Emory)",
-      "url": "https://semiengineering.com/beol-compatible-3d-integration-of-perovskite-optoelectronics-eth-zurich-empa-emory/",
-      "published_at": "2026-12-18T23:39:30.000Z",
-      "date_kind": "published",
-      "first_seen_at": "2026-12-21T02:45:59.102Z",
-      "topics": [
-        "IND"
-      ],
-      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
-    },
-    {
-      "id": "f343b05161ce5bc082f1",
-      "source_id": "semiengineering",
-      "source_name": "Semiconductor Engineering",
-      "title": "Agentic AI For Root Cause Analysis In Semiconductor Manufacturing (Google, Micron)",
-      "url": "https://semiengineering.com/agentic-ai-for-root-cause-analysis-in-semiconductor-manufacturing-google-micron/",
-      "published_at": "2026-12-18T23:20:02.000Z",
-      "date_kind": "published",
-      "first_seen_at": "2026-12-21T02:45:59.102Z",
+      "id": "c2501b1e2e3c5bf69746",
+      "source_id": "openroad",
+      "source_name": "OpenROAD 공식 릴리스",
+      "title": "OpenROAD 26Q4-4911-gb6acd764df",
+      "url": "https://github.com/The-OpenROAD-Project/OpenROAD/releases/tag/26Q4-4911-gb6acd764df",
+      "published_at": "2026-12-27T06:18:57.000Z",
+      "date_kind": "updated",
+      "first_seen_at": "2026-12-28T03:29:34.178Z",
       "topics": [
         "IND",
         "PRC"
@@ -36,88 +22,253 @@
       "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
     },
     {
-      "id": "8eaebcaedf2a777ca9dd",
-      "source_id": "semiengineering",
-      "source_name": "Semiconductor Engineering",
-      "title": "Automating Formal Verification On Out-Of-Order Processor Cores Using LLMs (MIT)",
-      "url": "https://semiengineering.com/automating-formal-verification-of-out-of-order-processor-cores-using-llms-mit/",
-      "published_at": "2026-12-18T22:53:25.000Z",
+      "id": "408f219911cc522bd958",
+      "source_id": "skhynix",
+      "source_name": "SK hynix 뉴스룸",
+      "title": "SK hynix Completes Development and Begins Mass Production of ‘HBM4E’",
+      "url": "https://news.skhynix.com/en/mass-production-hbm4e-2/",
+      "published_at": "2026-12-27T00:43:15.000Z",
       "date_kind": "published",
-      "first_seen_at": "2026-12-21T02:45:59.102Z",
+      "first_seen_at": "2026-12-28T03:29:34.178Z",
       "topics": [
-        "IND"
-      ],
-      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
-    },
-    {
-      "id": "4f78bff12574d0ea8fff",
-      "source_id": "semiengineering",
-      "source_name": "Semiconductor Engineering",
-      "title": "Low-Crosstalk Wavelength Division Multiplexers Using Co-Optimized Inverse Design (Stanford)",
-      "url": "https://semiengineering.com/low-crosstalk-wavelength-division-multiplexers-using-co-optimized-inverse-design-stanford/",
-      "published_at": "2026-12-18T22:37:50.000Z",
-      "date_kind": "published",
-      "first_seen_at": "2026-12-21T02:45:59.102Z",
-      "topics": [
-        "IND"
-      ],
-      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
-    },
-    {
-      "id": "05d25db47cdbd1ed36f5",
-      "source_id": "semiengineering",
-      "source_name": "Semiconductor Engineering",
-      "title": "Cell-Aware Test-Generation Framework For Detecting Cell-Embedded HW Trojans (George Mason, UF)",
-      "url": "https://semiengineering.com/cell-aware-test-generation-framework-for-detecting-cell-embedded-hw-trojans-george-mason-uf/",
-      "published_at": "2026-12-18T22:04:56.000Z",
-      "date_kind": "published",
-      "first_seen_at": "2026-12-21T02:45:59.102Z",
-      "topics": [
-        "IND",
+        "MEM",
+        "PKG",
         "TST"
       ],
       "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
     },
     {
-      "id": "ca55d7baa478f25e0540",
+      "id": "c46f2a25610b4aba0e6d",
+      "source_id": "skhynix",
+      "source_name": "SK hynix 뉴스룸",
+      "title": "SK hynix Completes Development and Begins Mass Production of ‘HBM4E’",
+      "url": "https://news.skhynix.com/en/mass-production-hbm4e-1/",
+      "published_at": "2026-12-27T00:42:22.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-28T03:29:34.178Z",
+      "topics": [
+        "MEM",
+        "PKG",
+        "TST"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "0cf69dcd88567f7420c9",
+      "source_id": "skhynix",
+      "source_name": "SK hynix 뉴스룸",
+      "title": "SK hynix Completes Development and Begins Mass Production of ‘HBM4E’",
+      "url": "https://news.skhynix.com/en/mass-production-hbm4e/",
+      "published_at": "2026-12-26T23:30:44.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-28T03:29:34.178Z",
+      "topics": [
+        "MEM",
+        "PKG",
+        "TST"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "cdb93711eb5dfd12a9d9",
+      "source_id": "openroad",
+      "source_name": "OpenROAD 공식 릴리스",
+      "title": "OpenROAD 26Q4-4893-gc5dfe53e3a",
+      "url": "https://github.com/The-OpenROAD-Project/OpenROAD/releases/tag/26Q4-4893-gc5dfe53e3a",
+      "published_at": "2026-12-26T06:17:20.000Z",
+      "date_kind": "updated",
+      "first_seen_at": "2026-12-28T03:29:34.178Z",
+      "topics": [
+        "IND",
+        "PRC"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "af10c8b30a42eee5e83f",
+      "source_id": "openroad",
+      "source_name": "OpenROAD 공식 릴리스",
+      "title": "OpenROAD 26Q4-4849-gaa87c1b836",
+      "url": "https://github.com/The-OpenROAD-Project/OpenROAD/releases/tag/26Q4-4849-gaa87c1b836",
+      "published_at": "2026-12-25T06:20:08.000Z",
+      "date_kind": "updated",
+      "first_seen_at": "2026-12-28T03:29:34.178Z",
+      "topics": [
+        "IND",
+        "PRC"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "ad82ffa0f88cad68a0f0",
+      "source_id": "samsung",
+      "source_name": "Samsung 뉴스룸",
+      "title": "Samsung TV Plus Brings ‘The Nutcracker’ and ‘NANTA’ to 30 Countries",
+      "url": "https://news.samsung.com/global/samsung-tv-plus-brings-the-nutcracker-and-nanta-to-30-countries",
+      "published_at": "2026-12-24T08:00:00.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-28T03:29:34.178Z",
+      "topics": [
+        "IND",
+        "MEM"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "cde10afa111b44b062e4",
+      "source_id": "openroad",
+      "source_name": "OpenROAD 공식 릴리스",
+      "title": "OpenROAD 26Q4-4762-g07f88e8e60",
+      "url": "https://github.com/The-OpenROAD-Project/OpenROAD/releases/tag/26Q4-4762-g07f88e8e60",
+      "published_at": "2026-12-24T06:20:20.000Z",
+      "date_kind": "updated",
+      "first_seen_at": "2026-12-28T03:29:34.178Z",
+      "topics": [
+        "IND",
+        "PRC"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "670033e088cc1d37c4d8",
+      "source_id": "openroad",
+      "source_name": "OpenROAD 공식 릴리스",
+      "title": "OpenROAD 26Q4-4713-gc17e13f496",
+      "url": "https://github.com/The-OpenROAD-Project/OpenROAD/releases/tag/26Q4-4713-gc17e13f496",
+      "published_at": "2026-12-23T17:18:00.000Z",
+      "date_kind": "updated",
+      "first_seen_at": "2026-12-28T03:29:34.178Z",
+      "topics": [
+        "IND",
+        "PRC"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "840f52ad7dff649a063a",
       "source_id": "semiengineering",
       "source_name": "Semiconductor Engineering",
-      "title": "Yield-Aware I/O Placement Optimization For Hybrid-Bonded Chiplets (UCLA, imec)",
-      "url": "https://semiengineering.com/yield-aware-i-o-placement-optimization-for-hybrid-bonded-chiplets-ucla-imec/",
-      "published_at": "2026-12-18T21:49:00.000Z",
+      "title": "ADEPT FV in the AI Era: Who Checks the Proof Statement?",
+      "url": "https://semiengineering.com/adept-fv-in-the-ai-era-who-checks-the-proof-statement/",
+      "published_at": "2026-12-23T16:04:32.000Z",
       "date_kind": "published",
-      "first_seen_at": "2026-12-21T02:45:59.102Z",
+      "first_seen_at": "2026-12-28T03:29:34.178Z",
       "topics": [
         "IND"
       ],
       "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
     },
     {
-      "id": "643c9e8afcc5297cf350",
+      "id": "da10e832d075478fde02",
       "source_id": "semiengineering",
       "source_name": "Semiconductor Engineering",
-      "title": "Chip Industry Week In Review",
-      "url": "https://semiengineering.com/chip-industry-week-in-review-168/",
-      "published_at": "2026-12-18T08:01:34.000Z",
+      "title": "Monotonic Machine Learning For Semiconductor Mask Synthesis",
+      "url": "https://semiengineering.com/monotonic-machine-learning-for-semiconductor-mask-synthesis/",
+      "published_at": "2026-12-23T08:01:51.000Z",
       "date_kind": "published",
-      "first_seen_at": "2026-12-21T02:45:59.102Z",
+      "first_seen_at": "2026-12-28T03:29:34.178Z",
       "topics": [
         "IND"
       ],
       "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
     },
     {
-      "id": "86b23df3ec3b15d3f772",
+      "id": "19456f5d5cc325dd1d55",
       "source_id": "semiengineering",
       "source_name": "Semiconductor Engineering",
-      "title": "High-NA EUV: Up In Stitches",
-      "url": "https://semiengineering.com/high-na-euv-up-in-stitches/",
-      "published_at": "2026-12-17T08:07:26.000Z",
+      "title": "Chip Industry Technical Paper Roundup: Dec. 23",
+      "url": "https://semiengineering.com/chip-industry-technical-paper-roundup-dec-23-2/",
+      "published_at": "2026-12-23T08:01:46.000Z",
       "date_kind": "published",
-      "first_seen_at": "2026-12-21T02:45:59.102Z",
+      "first_seen_at": "2026-12-28T03:29:34.178Z",
+      "topics": [
+        "IND"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "a19ed6e64f9f0ceb9009",
+      "source_id": "semiengineering",
+      "source_name": "Semiconductor Engineering",
+      "title": "Blog Review: Dec. 23",
+      "url": "https://semiengineering.com/blog-review-dec-23-2/",
+      "published_at": "2026-12-23T08:01:00.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-28T03:29:34.178Z",
+      "topics": [
+        "IND"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "2d377bae066090bb8469",
+      "source_id": "samsung",
+      "source_name": "Samsung 뉴스룸",
+      "title": "[CES Innovation Awards® 2027 Honoree] LPDDR5X SOCAMM2: A Compact AI Server Module Powered by Low-Power Mobile Memory",
+      "url": "https://news.samsung.com/global/ces-innovation-awards-2027-honoree-lpddr5x-socamm2-a-compact-ai-server-module-powered-by-low-power-mobile-memory",
+      "published_at": "2026-12-22T10:48:29.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-28T03:29:34.178Z",
+      "topics": [
+        "IND",
+        "MEM"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "06c8df1e1dad2ffcd5f5",
+      "source_id": "semiengineering",
+      "source_name": "Semiconductor Engineering",
+      "title": "Monotonic Machine Learning Improves Full-Chip Inverse Lithography",
+      "url": "https://semiengineering.com/monotonic-machine-learning-improves-full-chip-inverse-lithography/",
+      "published_at": "2026-12-22T08:08:11.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-28T03:29:34.178Z",
       "topics": [
         "IND",
         "LIT"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "88cb7f6a193d71e8ae7b",
+      "source_id": "semiengineering",
+      "source_name": "Semiconductor Engineering",
+      "title": "2026 In Review: Faster Design, Harder To Trust",
+      "url": "https://semiengineering.com/2026-in-review-faster-design-harder-to-trust/",
+      "published_at": "2026-12-22T08:05:24.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-28T03:29:34.178Z",
+      "topics": [
+        "IND"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "d3d37dd51bbc08ea6837",
+      "source_id": "semiengineering",
+      "source_name": "Semiconductor Engineering",
+      "title": "A Link Is Not Architecture",
+      "url": "https://semiengineering.com/a-link-is-not-architecture/",
+      "published_at": "2026-12-22T08:05:01.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-28T03:29:34.178Z",
+      "topics": [
+        "IND"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "1049e93a27b2ebe1d52c",
+      "source_id": "semiengineering",
+      "source_name": "Semiconductor Engineering",
+      "title": "Can AI Capture Chip Design Expertise?",
+      "url": "https://semiengineering.com/can-ai-capture-chip-design-expertise/",
+      "published_at": "2026-12-22T08:03:10.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-28T03:29:34.178Z",
+      "topics": [
+        "IND"
       ],
       "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
     },
@@ -138,6 +289,22 @@
       "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
     },
     {
+      "id": "a559fb23b4899339c874",
+      "source_id": "skhynix",
+      "source_name": "SK hynix 뉴스룸",
+      "title": "Different AI services require different ‘optimal memory’ solutions: SK hynix unveils next-generation HBM STCO platform linking devices to AI systems at IEDM 202",
+      "url": "https://news.skhynix.com/en/hbm-stco-in-iedm-2026-10/",
+      "published_at": "2026-12-17T01:23:33.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-28T03:29:34.178Z",
+      "topics": [
+        "MEM",
+        "PKG",
+        "TST"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
       "id": "1ce01eca82bd48443a7b",
       "source_id": "skhynix",
       "source_name": "SK hynix 뉴스룸",
@@ -146,6 +313,38 @@
       "published_at": "2026-12-17T01:23:28.000Z",
       "date_kind": "published",
       "first_seen_at": "2026-12-21T02:45:59.102Z",
+      "topics": [
+        "MEM",
+        "PKG",
+        "TST"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "78273cf02a6f05b3c713",
+      "source_id": "skhynix",
+      "source_name": "SK hynix 뉴스룸",
+      "title": "Different AI services require different ‘optimal memory’ solutions: SK hynix unveils next-generation HBM STCO platform linking devices to AI systems at IEDM 202",
+      "url": "https://news.skhynix.com/en/hbm-stco-in-iedm-2026-9/",
+      "published_at": "2026-12-17T01:22:16.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-28T03:29:34.178Z",
+      "topics": [
+        "MEM",
+        "PKG",
+        "TST"
+      ],
+      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
+    },
+    {
+      "id": "30562317e81045f0fbd9",
+      "source_id": "skhynix",
+      "source_name": "SK hynix 뉴스룸",
+      "title": "Different AI services require different ‘optimal memory’ solutions: SK hynix unveils next-generation HBM STCO platform linking devices to AI systems at IEDM 202",
+      "url": "https://news.skhynix.com/en/hbm-stco-in-iedm-2026-8/",
+      "published_at": "2026-12-17T01:17:52.000Z",
+      "date_kind": "published",
+      "first_seen_at": "2026-12-28T03:29:34.178Z",
       "topics": [
         "MEM",
         "PKG",
@@ -180,102 +379,6 @@
       "topics": [
         "IND",
         "PRC"
-      ],
-      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
-    },
-    {
-      "id": "272a60e7c65ee0c50173",
-      "source_id": "skhynix",
-      "source_name": "SK hynix 뉴스룸",
-      "title": "‘Memory performance is AI performance’: SK hynix presents vision for integrated AI memory platform in IEDM 2026 plenary keynote",
-      "url": "https://news.skhynix.com/en/keynote-speech-in-iedm-2026-06/",
-      "published_at": "2026-12-15T05:24:38.000Z",
-      "date_kind": "published",
-      "first_seen_at": "2026-12-21T02:45:59.102Z",
-      "topics": [
-        "MEM",
-        "PKG",
-        "TST"
-      ],
-      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
-    },
-    {
-      "id": "f3e006c962a60090ea5b",
-      "source_id": "skhynix",
-      "source_name": "SK hynix 뉴스룸",
-      "title": "‘Memory performance is AI performance’: SK hynix presents vision for integrated AI memory platform in IEDM 2026 plenary keynote",
-      "url": "https://news.skhynix.com/en/keynote-speech-in-iedm-2026-05/",
-      "published_at": "2026-12-15T05:23:11.000Z",
-      "date_kind": "published",
-      "first_seen_at": "2026-12-21T02:45:59.102Z",
-      "topics": [
-        "MEM",
-        "PKG",
-        "TST"
-      ],
-      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
-    },
-    {
-      "id": "346841d78f5807a692ea",
-      "source_id": "skhynix",
-      "source_name": "SK hynix 뉴스룸",
-      "title": "‘Memory performance is AI performance’: SK hynix presents vision for integrated AI memory platform in IEDM 2026 plenary keynote",
-      "url": "https://news.skhynix.com/en/keynote-speech-in-iedm-2026-04/",
-      "published_at": "2026-12-15T05:22:10.000Z",
-      "date_kind": "published",
-      "first_seen_at": "2026-12-21T02:45:59.102Z",
-      "topics": [
-        "MEM",
-        "PKG",
-        "TST"
-      ],
-      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
-    },
-    {
-      "id": "8e25c3de6cc020b67c78",
-      "source_id": "skhynix",
-      "source_name": "SK hynix 뉴스룸",
-      "title": "‘Memory performance is AI performance’: SK hynix presents vision for integrated AI memory platform in IEDM 2026 plenary keynote",
-      "url": "https://news.skhynix.com/en/keynote-speech-in-iedm-2026-03/",
-      "published_at": "2026-12-15T05:20:52.000Z",
-      "date_kind": "published",
-      "first_seen_at": "2026-12-21T02:45:59.102Z",
-      "topics": [
-        "MEM",
-        "PKG",
-        "TST"
-      ],
-      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
-    },
-    {
-      "id": "f45f4d47aa2e5ba64c20",
-      "source_id": "skhynix",
-      "source_name": "SK hynix 뉴스룸",
-      "title": "‘Memory performance is AI performance’: SK hynix presents vision for integrated AI memory platform in IEDM 2026 plenary keynote",
-      "url": "https://news.skhynix.com/en/keynote-speech-in-iedm-2026-02/",
-      "published_at": "2026-12-15T05:18:58.000Z",
-      "date_kind": "published",
-      "first_seen_at": "2026-12-21T02:45:59.102Z",
-      "topics": [
-        "MEM",
-        "PKG",
-        "TST"
-      ],
-      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
-    },
-    {
-      "id": "c330bd0f57c99a705e91",
-      "source_id": "skhynix",
-      "source_name": "SK hynix 뉴스룸",
-      "title": "‘Memory performance is AI performance’: SK hynix presents vision for integrated AI memory platform in IEDM 2026 plenary keynote",
-      "url": "https://news.skhynix.com/en/keynote-speech-in-iedm-2026-01/",
-      "published_at": "2026-12-15T05:17:51.000Z",
-      "date_kind": "published",
-      "first_seen_at": "2026-12-21T02:45:59.102Z",
-      "topics": [
-        "MEM",
-        "PKG",
-        "TST"
       ],
       "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
     },
@@ -489,81 +592,6 @@
         "PRC"
       ],
       "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
-    },
-    {
-      "id": "44e54258a9da420f8b5a",
-      "source_id": "openroad",
-      "source_name": "OpenROAD 공식 릴리스",
-      "title": "26Q1",
-      "url": "https://github.com/The-OpenROAD-Project/OpenROAD/releases/tag/26Q1",
-      "published_at": "2026-01-26T14:58:18.000Z",
-      "date_kind": "updated",
-      "first_seen_at": "2026-11-08T10:20:58.094Z",
-      "topics": [
-        "IND",
-        "PRC"
-      ],
-      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
-    },
-    {
-      "id": "b17e2f9194800a8b03a1",
-      "source_id": "openroad",
-      "source_name": "OpenROAD 공식 릴리스",
-      "title": "24Q3: Merge pull request #5704 from titan73/master",
-      "url": "https://github.com/The-OpenROAD-Project/OpenROAD/releases/tag/24Q3",
-      "published_at": "2024-09-10T17:31:58.000Z",
-      "date_kind": "updated",
-      "first_seen_at": "2026-11-08T10:20:58.094Z",
-      "topics": [
-        "IND",
-        "PRC"
-      ],
-      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
-    },
-    {
-      "id": "93a64bf661568eee7f29",
-      "source_id": "openroad",
-      "source_name": "OpenROAD 공식 릴리스",
-      "title": "v2.0",
-      "url": "https://github.com/The-OpenROAD-Project/OpenROAD/releases/tag/v2.0",
-      "published_at": "2021-07-16T21:30:52.000Z",
-      "date_kind": "updated",
-      "first_seen_at": "2026-11-08T10:20:58.094Z",
-      "topics": [
-        "IND",
-        "PRC"
-      ],
-      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
-    },
-    {
-      "id": "e1b15db51fd8e3baa985",
-      "source_id": "openroad",
-      "source_name": "OpenROAD 공식 릴리스",
-      "title": "2021_03_09_stable",
-      "url": "https://github.com/The-OpenROAD-Project/OpenROAD/releases/tag/2021_03_09_stable",
-      "published_at": "2021-03-09T18:14:44.000Z",
-      "date_kind": "updated",
-      "first_seen_at": "2026-11-08T10:20:58.094Z",
-      "topics": [
-        "IND",
-        "PRC"
-      ],
-      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
-    },
-    {
-      "id": "111810e31e06972bf72d",
-      "source_id": "openroad",
-      "source_name": "OpenROAD 공식 릴리스",
-      "title": "v1.0rc2",
-      "url": "https://github.com/The-OpenROAD-Project/OpenROAD/releases/tag/v1.0rc2",
-      "published_at": "2020-10-17T05:00:16.000Z",
-      "date_kind": "updated",
-      "first_seen_at": "2026-11-08T10:20:58.094Z",
-      "topics": [
-        "IND",
-        "PRC"
-      ],
-      "verification": "원문 대조 전 · 자동 수집한 제목·게시일·링크"
     }
   ],
   "sources": [
@@ -572,8 +600,8 @@
       "name": "OpenROAD 공식 릴리스",
       "url": "https://github.com/The-OpenROAD-Project/OpenROAD/releases.atom",
       "status": "ok",
-      "checked_at": "2026-12-21T02:45:59.102Z",
-      "last_success_at": "2026-12-21T02:45:59.102Z",
+      "checked_at": "2026-12-28T03:29:34.178Z",
+      "last_success_at": "2026-12-28T03:29:34.178Z",
       "entries": 8,
       "error": null
     },
@@ -582,9 +610,9 @@
       "name": "Samsung 뉴스룸",
       "url": "https://news.samsung.com/global/feed",
       "status": "ok",
-      "checked_at": "2026-12-21T02:45:59.102Z",
-      "last_success_at": "2026-12-21T02:45:59.102Z",
-      "entries": 3,
+      "checked_at": "2026-12-28T03:29:34.178Z",
+      "last_success_at": "2026-12-28T03:29:34.178Z",
+      "entries": 5,
       "error": null
     },
     {
@@ -592,8 +620,8 @@
       "name": "Semiconductor Engineering",
       "url": "https://semiengineering.com/feed/",
       "status": "ok",
-      "checked_at": "2026-12-21T02:45:59.102Z",
-      "last_success_at": "2026-12-21T02:45:59.102Z",
+      "checked_at": "2026-12-28T03:29:34.178Z",
+      "last_success_at": "2026-12-28T03:29:34.178Z",
       "entries": 8,
       "error": null
     },
@@ -602,8 +630,8 @@
       "name": "SK hynix 뉴스룸",
       "url": "https://news.skhynix.com/feed/",
       "status": "ok",
-      "checked_at": "2026-12-21T02:45:59.102Z",
-      "last_success_at": "2026-12-21T02:45:59.102Z",
+      "checked_at": "2026-12-28T03:29:34.178Z",
+      "last_success_at": "2026-12-28T03:29:34.178Z",
       "entries": 8,
       "error": null
     },
@@ -612,8 +640,8 @@
       "name": "Yosys 공식 릴리스",
       "url": "https://github.com/YosysHQ/yosys/releases.atom",
       "status": "ok",
-      "checked_at": "2026-12-21T02:45:59.102Z",
-      "last_success_at": "2026-12-21T02:45:59.102Z",
+      "checked_at": "2026-12-28T03:29:34.178Z",
+      "last_success_at": "2026-12-28T03:29:34.178Z",
       "entries": 8,
       "error": null
     }
