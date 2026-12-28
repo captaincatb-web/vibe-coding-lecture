@@ -68,17 +68,28 @@
 .tr-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 16px; border-top: 1px solid var(--line); }
 .tr-foot[hidden] { display: none; }
 .tr-foot .btn { min-height: 44px; } .tr-foot .btn:disabled { opacity: .4; cursor: default; }
-.tr-pos { display: grid; flex: 0 1 260px; justify-items: center; gap: 6px; color: var(--muted); font-size: 13.5px; font-variant-numeric: tabular-nums; }
-.tr-track { width: 100%; height: 3px; overflow: hidden; border-radius: 2px; background: var(--line); }
-.tr-track span { display: block; height: 100%; transform-origin: 0 50%; background: var(--accent); transition: transform .3s; }
+.tr-pos { display: grid; flex: 0 1 260px; justify-items: center; gap: 2px; color: var(--muted); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.tr-slide { width: 100%; height: 24px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.tr-foot .btn { padding: 0 14px; white-space: nowrap; }
+.tr-jump { display: flex; gap: 6px; margin: 0; }
+.tr-jump input { box-sizing: border-box; width: 5.2em; min-height: 44px; padding: 0 8px; border: 1px solid var(--muted); border-radius: 6px; background: var(--paper); color: var(--fg); font: inherit; font-size: 16px; text-align: center; }
+.tr-jump input::placeholder { color: var(--muted); opacity: 1; font-size: 14px; }
+.tr-jump input:focus-visible, .tr-slide:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.is-spread .tr-totoc { display: none; }
 @media (max-width: 760px) {
-  .is-paged .tr-view { height: max(500px, calc(100dvh - 392px)); margin: 24px 20px 12px; }
+  .is-paged .tr-view { height: max(500px, calc(100dvh - 444px)); margin: 24px 20px 12px; }
   .is-paged .tr-flow { line-height: 1.8; }
   .is-paged .tr-cover { padding: 30px 24px; }
-  .tr-foot { padding: 8px 10px; }
+  .tr-foot { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; padding: 8px 10px; }
+  .tr-foot[hidden] { display: none; }
+  .tr-first, .tr-prev, .tr-next, .tr-last { grid-row: 2; }
+  .tr-foot .btn { padding: 0 6px; }
+  .tr-first { grid-column: 1 / 4; } .tr-prev { grid-column: 4 / 7; } .tr-next { grid-column: 7 / 10; } .tr-last { grid-column: 10 / 13; }
+  .tr-totoc { grid-column: 1 / 3; grid-row: 1; } .tr-pos { grid-column: 3 / 8; grid-row: 1; gap: 0; } .tr-jump { grid-column: 8 / 13; grid-row: 1; }
+  .tr-jump input { flex: 1; min-width: 0; }
   .next-card { grid-template-columns: minmax(0, 1fr); }
 }
-@media (prefers-reduced-motion: reduce) { .is-paged .tr-view.fwd, .is-paged .tr-view.back { animation: none; } .tr-track span { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .is-paged .tr-view.fwd, .is-paged .tr-view.back { animation: none; } }
 @media print { .is-paged .tr-view { height: auto; overflow: visible; } .is-paged .tr-flow { columns: auto !important; transform: none !important; } .tr-bar, .tr-foot { display: none; } }
 .is-paged .nt-src { break-before: column; }
 .nt-body .rt td:nth-child(2) { min-width: 5.2em; }
@@ -99,3 +110,12 @@
 .nt-bar { display: block; height: 6px; overflow: hidden; border-radius: 3px; background: var(--line); } .nt-bar i { display: block; height: 100%; transform-origin: 0 50%; background: var(--accent); }
 .is-paged .nt-ch figure img { max-height: max(170px, calc(var(--tr-h, 500px) - 290px)); }
 .nt-body .rt :is(th, td):first-child { min-width: 5.6em; }
+/* 칸이 많은 표: 좁은 화면에서는 줄마다 카드로 */
+@media (max-width: 760px) {
+  .nt-body .rt-card, .rt-card :is(tbody, tr, td) { display: block; }
+  .rt-card thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rt-card tr { margin: 0 0 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; break-inside: avoid; }
+  .nt-body .rt-card td { display: flow-root; min-width: 0; padding: 4px 0 4px 7em; border: 0; font-size: 14.5px; }
+  .nt-body .rt-card td::before { content: attr(data-l); float: left; width: 6.4em; margin-left: -7em; color: var(--muted); }
+  .nt-body .rt-card td:first-child { min-width: 0; padding-left: 0; font-weight: 700; } .nt-body .rt-card td:first-child::before { content: none; }
+}
