@@ -2046,6 +2046,7 @@ dl.facts dd { margin: 0; }
     if (all || active === "process") h += pg.index();
     var NT = window.SiliconNextTech;
     if (NT && (all || active === "books")) h += '<h2 class="sec-t">메모리 교과서</h2><p class="cap">HBM의 구조를 먼저 읽고, zHBM에서 메모리의 위치와 연결 방법이 어떻게 달라지는지 비교해 보세요.</p>' + NT.keys().map(function (k) { var x = NT.get(k); return '<a class="next-card" href="#n-' + k + '"><img src="img/' + k + '/structure.webp" width="1000" height="800" alt="" loading="lazy"><span><b>' + esc(x.t) + '</b><p>' + esc(x.s) + '</p><em>' + x.chapters.length + '개 장 · 그림과 함께 읽기 →</em></span></a>'; }).join("");
+    if (active === "books") h += pg.readingPaths();
     if (all || active === "labs") h += window.SiliconMemoryLabs.cards();
     if (all || active === "parts") {
     h += '<h2 class="sec-t">품목군 산업 분석</h2><p class="cap">소재·부품·장비 품목군별 정의, 시장 구조, 국산화 수준, HBM 연관성, 진입장벽</p><div class="kchips">' + Object.keys(GA).map(function (k) { return '<a class="kchip p" href="#g-' + k + '">' + esc(groupOf[k].name) + "</a>"; }).join("") + "</div>";

@@ -196,3 +196,12 @@ button.pg-book {float:right;margin:0 0 5px 10px;font-size:13px;padding:7px 12px}
 .pg-crumb ~ * .mchip {--spine-fg:var(--fg);color:var(--fg);background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--c);padding:6px 9px;flex-wrap:wrap;max-width:100%;overflow-wrap:anywhere}
 .pg-crumb ~ * .mchip small {color:var(--muted);font-size:12px}
 .pg-crumb ~ * .mchip:is(:hover,:focus-visible) {filter:none;background:var(--accent-soft)}
+.pg-read details {border-bottom:1px solid var(--line);padding:3px 0}
+.pg-read summary {cursor:pointer;padding:14px 0;font-size:17px;font-weight:700}
+.pg-read summary::marker {color:var(--accent)}
+.pg-read summary .pg-k {margin-left:6px}
+.pg-read p {margin:0 0 4px}
+.pg-read .pg-links {padding:8px 0 16px}
+.pg-read .pg-links a {padding:6px 0}
+.pg-read .pg-links a:last-child {background:var(--accent-soft);padding:7px 12px;border-radius:6px}
+@media(max-width:540px){.pg-read .pg-links {gap:6px 12px}.pg-read summary {font-size:16px}}
